@@ -1,19 +1,19 @@
-# OccuDeploy C++ Runtime
+# OccuDeploy C++ 运行时
 
-JPEG/标定到 Occupancy logits 的执行链：
+从 JPEG 和解码后的标定，到占用网络输出，执行顺序如下：
 
 ```text
-libjpeg → CUDA resize/crop/normalize
-→ TRT stereo_ref / 双输出 image encoder
-→ CUDA cost volume + camera geometry + CUB ranks
-→ TRT DepthNet → 动态 (P,I) VoxelPool IPluginV3
-→ TRT pre_process（双帧 channel offset）
-→ TRT BEV encoder + occupancy head
+JPEG 解码 → CUDA 缩放、裁剪、归一化
+→ TensorRT 立体参考支路 / 双输出图像编码器
+→ CUDA 立体代价体、相机几何、CUB 排序
+→ TensorRT 深度网络 → 动态尺寸的体素池化插件
+→ TensorRT 预处理（两帧特征写到通道偏移）
+→ TensorRT 鸟瞰编码器与占用头
 ```
 
-`EngineRunner` 支持 optimization profile、`setInputShape`、capacity buffer 与外部 device pointer；`OccPipeline::infer()` 热路径不分配显存。时序状态机为 `extra_ref → adj0 → key`。
+`EngineRunner` 负责优化配置、输入形状、缓存池和外部设备指针。流水线在推理过程中不再申请显存。三帧状态顺序为：额外参考帧、相邻帧、当前关键帧。
 
-延迟由同一全链计时器分层：L0 为 device 预处理 tensor→logits；L1 含 host RGB 与 CUDA 预处理；L2 含 JPEG 解码。
+延时用同一只计时器分层：从设备侧预处理张量到网络输出；再加上主机图像拷贝与 CUDA 预处理；再加上 JPEG 文件读取和解码。
 
 ## 构建
 
@@ -24,12 +24,12 @@ cmake --preset x86-release \
 cmake --build --preset x86-release -j
 ```
 
-无 TensorRT 时根 `CMakeLists.txt` 不编译 `runtime/`。`*.engine` 须在目标机重建。
+找不到 TensorRT 时，根目录的 CMake 不会编译运行时。引擎文件必须在目标机器上重新生成。
 
-## API
+## 接口
 
-- `occudeploy::EngineRunner`：动态 shape、buffer 池、enqueue
-- `occudeploy::GeometryRanks`：预分配 CUB compact/sort/RLE/scan
-- `launch_cost_volume` / `launch_image_preprocess`
-- `occudeploy::OccPipeline`：三帧 GPU 链
+- `EngineRunner`：动态形状、缓存池、入队执行
+- `GeometryRanks`：预先分配的 CUB 压缩、排序、游程和扫描
+- 立体代价体与图像预处理的 CUDA 入口
+- `OccPipeline`：三帧 GPU 流水线
 - `BoundedQueue`：有界队列与断流

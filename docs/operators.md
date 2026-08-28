@@ -1,12 +1,12 @@
 # 导出边界与算子分工
 
-图像 backbone / FPN、BEV encoder、Occupancy head 导出为 ONNX 并构建 TensorRT engine。下列部分不进入静态 ONNX 全图。
+图像骨干和特征金字塔、鸟瞰编码器、占用头导出为 ONNX，再构建 TensorRT 引擎。下面几部分不放进一张静态的完整 ONNX 图。
 
-| 模块 | 放置 | 原因 |
+| 模块 | 实现位置 | 原因 |
 |---|---|---|
-| BEVPoolV2 | `IPluginV3` + CUDA | 动态 `(P,I)` 稀疏聚合 |
-| ranks / interval | C++ CUB | 依赖每帧几何，非固定图 |
-| 立体 cost volume | CUDA `grid_sample` | 位姿相关的 `gen_grid` |
-| 4D `shift_feature` | Runtime 帧管理 | 时序位姿 |
+| 鸟瞰池化 BEVPoolV2 | TensorRT 插件加 CUDA | 每帧点数和区间数会变，属于稀疏聚合 |
+| 排序索引与区间 | C++ 中的 CUB | 依赖当帧几何，不是固定计算图 |
+| 立体代价体 | CUDA 网格采样 | 网格由位姿生成 |
+| 时序特征平移 | 运行时的帧管理 | 依赖相邻时刻位姿 |
 
-DepthNet CNN 在 `use_dcn=False` 时为标准 Conv/BN/ReLU/SE/ASPP，可走 TRT。导出时必须带立体代价体通道；`stereo_metas=None` 会得到错误的输入通道数（缺少代价体维）。
+深度网络在关闭可变形卷积时，主体是普通卷积、批归一化、ReLU、通道注意力和空洞金字塔，可以交给 TensorRT。导出时必须带上立体代价体通道；如果把立体元数据设为空，输入通道会少一截。

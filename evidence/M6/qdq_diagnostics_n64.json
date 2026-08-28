@@ -1,0 +1,281 @@
+{
+  "stamp": "2026-08-05T20:37:04.687540",
+  "manifest": "export/m6_calib/val_holdout8/manifest.json",
+  "variant": "int8_minmax_n64",
+  "ort_available_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "segments": {
+    "main_encoder": {
+      "stages": {
+        "fp32_to_fp16": {
+          "max_abs": 0.15858888626098633,
+          "relative_rms": 0.0033371122551099047,
+          "cosine": 0.9999944535929307,
+          "argmax_agreement": 0.9952053493923612
+        },
+        "fp32_to_ort_qdq": {
+          "max_abs": 7.466052055358887,
+          "relative_rms": 0.191370295268856,
+          "cosine": 0.9816315045041011,
+          "argmax_agreement": 0.6959364149305556
+        },
+        "fp32_to_trt": {
+          "max_abs": 6.863267540931702,
+          "relative_rms": 0.15403965840741557,
+          "cosine": 0.9880909663017422,
+          "argmax_agreement": 0.7324761284722222
+        },
+        "ort_qdq_to_trt": {
+          "max_abs": 6.44140625,
+          "relative_rms": 0.19951910691530453,
+          "cosine": 0.9800715827999215,
+          "argmax_agreement": 0.6719902886284722
+        }
+      },
+      "outputs": {
+        "fp32_to_fp16": {
+          "img_feat": {
+            "max_abs": 0.15858888626098633,
+            "relative_rms": 0.0033371122551099047,
+            "cosine": 0.9999944535929307,
+            "argmax_agreement": 0.9946017795138888
+          },
+          "stereo_feat": {
+            "max_abs": 0.012402832508087158,
+            "relative_rms": 0.0021082925880381827,
+            "cosine": 0.9999977815652294,
+            "argmax_agreement": 0.9952053493923612
+          }
+        },
+        "fp32_to_ort_qdq": {
+          "img_feat": {
+            "max_abs": 7.466052055358887,
+            "relative_rms": 0.191370295268856,
+            "cosine": 0.9816315045041011,
+            "argmax_agreement": 0.6959364149305556
+          },
+          "stereo_feat": {
+            "max_abs": 0.5341293215751648,
+            "relative_rms": 0.1585873462892091,
+            "cosine": 0.9874625535789169,
+            "argmax_agreement": 0.6553548177083334
+          }
+        },
+        "fp32_to_trt": {
+          "img_feat": {
+            "max_abs": 6.863267540931702,
+            "relative_rms": 0.15403965840741557,
+            "cosine": 0.9880909663017422,
+            "argmax_agreement": 0.7324761284722222
+          },
+          "stereo_feat": {
+            "max_abs": 0.4363551437854767,
+            "relative_rms": 0.12493692660741114,
+            "cosine": 0.9921989605400416,
+            "argmax_agreement": 0.7103610568576388
+          }
+        },
+        "ort_qdq_to_trt": {
+          "img_feat": {
+            "max_abs": 6.44140625,
+            "relative_rms": 0.19951910691530453,
+            "cosine": 0.9800715827999215,
+            "argmax_agreement": 0.6619466145833334
+          },
+          "stereo_feat": {
+            "max_abs": 0.56439208984375,
+            "relative_rms": 0.15969598762058,
+            "cosine": 0.9872223776003971,
+            "argmax_agreement": 0.6719902886284722
+          }
+        }
+      },
+      "saturation": {
+        "596": {
+          "scale_min": 0.039031982421875,
+          "scale_max": 0.039031982421875,
+          "activation_abs_max": 3.294921875,
+          "saturation_fraction": 0.0
+        },
+        "810": {
+          "scale_min": 0.04388427734375,
+          "scale_max": 0.04388427734375,
+          "activation_abs_max": 3.59375,
+          "saturation_fraction": 0.0
+        },
+        "819": {
+          "scale_min": 0.0516357421875,
+          "scale_max": 0.0516357421875,
+          "activation_abs_max": 3.75,
+          "saturation_fraction": 0.0
+        },
+        "599": {
+          "scale_min": 0.0163116455078125,
+          "scale_max": 0.0163116455078125,
+          "activation_abs_max": 1.580078125,
+          "saturation_fraction": 0.0
+        },
+        "813": {
+          "scale_min": 0.0189361572265625,
+          "scale_max": 0.0189361572265625,
+          "activation_abs_max": 1.77734375,
+          "saturation_fraction": 0.0
+        },
+        "602": {
+          "scale_min": 0.0189361572265625,
+          "scale_max": 0.0189361572265625,
+          "activation_abs_max": 1.6474609375,
+          "saturation_fraction": 0.0
+        },
+        "816": {
+          "scale_min": 0.0212554931640625,
+          "scale_max": 0.0212554931640625,
+          "activation_abs_max": 2.6953125,
+          "saturation_fraction": 0.0
+        },
+        "608": {
+          "scale_min": 0.0322265625,
+          "scale_max": 0.0322265625,
+          "activation_abs_max": 3.88671875,
+          "saturation_fraction": 0.0
+        }
+      },
+      "inspector": "evidence/M6/inspector_int8_minmax_n64_main_encoder.json",
+      "inspector_int8_mentions": 216,
+      "inspected_layers": 75,
+      "compute_layers": 56,
+      "int8_compute_layers": 54,
+      "int8_compute_layer_ratio": 0.9642857142857143,
+      "engine_bytes": 297582180,
+      "device_memory_bytes": 87588864
+    },
+    "stereo_ref": {
+      "stages": {
+        "fp32_to_fp16": {
+          "max_abs": 0.014644622802734375,
+          "relative_rms": 0.0021055273766841607,
+          "cosine": 0.9999977872467526,
+          "argmax_agreement": 0.9950629340277778
+        },
+        "fp32_to_ort_qdq": {
+          "max_abs": 0.5251051485538483,
+          "relative_rms": 0.1459396526998997,
+          "cosine": 0.9893734325938631,
+          "argmax_agreement": 0.6865573459201388
+        },
+        "fp32_to_trt": {
+          "max_abs": 0.4076910614967346,
+          "relative_rms": 0.11526500548292964,
+          "cosine": 0.993369226130284,
+          "argmax_agreement": 0.7402208116319444
+        },
+        "ort_qdq_to_trt": {
+          "max_abs": 0.51416015625,
+          "relative_rms": 0.1412397575576827,
+          "cosine": 0.9900226463846401,
+          "argmax_agreement": 0.6910196940104166
+        }
+      },
+      "outputs": {
+        "fp32_to_fp16": {
+          "stereo_feat": {
+            "max_abs": 0.014644622802734375,
+            "relative_rms": 0.0021055273766841607,
+            "cosine": 0.9999977872467526,
+            "argmax_agreement": 0.9950629340277778
+          }
+        },
+        "fp32_to_ort_qdq": {
+          "stereo_feat": {
+            "max_abs": 0.5251051485538483,
+            "relative_rms": 0.1459396526998997,
+            "cosine": 0.9893734325938631,
+            "argmax_agreement": 0.6865573459201388
+          }
+        },
+        "fp32_to_trt": {
+          "stereo_feat": {
+            "max_abs": 0.4076910614967346,
+            "relative_rms": 0.11526500548292964,
+            "cosine": 0.993369226130284,
+            "argmax_agreement": 0.7402208116319444
+          }
+        },
+        "ort_qdq_to_trt": {
+          "stereo_feat": {
+            "max_abs": 0.51416015625,
+            "relative_rms": 0.1412397575576827,
+            "cosine": 0.9900226463846401,
+            "argmax_agreement": 0.6910196940104166
+          }
+        }
+      },
+      "saturation": {
+        "594": {
+          "scale_min": 0.03851318359375,
+          "scale_max": 0.03851318359375,
+          "activation_abs_max": 3.861328125,
+          "saturation_fraction": 0.0
+        },
+        "630": {
+          "scale_min": 0.037353515625,
+          "scale_max": 0.037353515625,
+          "activation_abs_max": 3.90234375,
+          "saturation_fraction": 0.0
+        },
+        "639": {
+          "scale_min": 0.049224853515625,
+          "scale_max": 0.049224853515625,
+          "activation_abs_max": 5.03125,
+          "saturation_fraction": 0.0
+        },
+        "597": {
+          "scale_min": 0.0160369873046875,
+          "scale_max": 0.0160369873046875,
+          "activation_abs_max": 1.6806640625,
+          "saturation_fraction": 0.0
+        },
+        "633": {
+          "scale_min": 0.017425537109375,
+          "scale_max": 0.017425537109375,
+          "activation_abs_max": 1.818359375,
+          "saturation_fraction": 0.0
+        },
+        "600": {
+          "scale_min": 0.0166168212890625,
+          "scale_max": 0.0166168212890625,
+          "activation_abs_max": 1.8125,
+          "saturation_fraction": 0.0
+        },
+        "636": {
+          "scale_min": 0.0212554931640625,
+          "scale_max": 0.0212554931640625,
+          "activation_abs_max": 2.646484375,
+          "saturation_fraction": 0.0
+        },
+        "606": {
+          "scale_min": 0.032623291015625,
+          "scale_max": 0.032623291015625,
+          "activation_abs_max": 3.771484375,
+          "saturation_fraction": 0.0
+        }
+      },
+      "inspector": "evidence/M6/inspector_int8_minmax_n64_stereo_ref.json",
+      "inspector_int8_mentions": 40,
+      "inspected_layers": 19,
+      "compute_layers": 11,
+      "int8_compute_layers": 9,
+      "int8_compute_layer_ratio": 0.8181818181818182,
+      "engine_bytes": 156403764,
+      "device_memory_bytes": 123273216
+    }
+  },
+  "thresholds": {
+    "min_cosine": 0.98,
+    "max_saturation": 0.05
+  },
+  "pass": true
+}

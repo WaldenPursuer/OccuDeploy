@@ -1,0 +1,35 @@
+load checkpoint from local path: ../../data/checkpoints/bevdet_occ/bevdet-occ-r50-4d-stereo_384704-24e.pth
+[                                                  ] 0/2, elapsed: 0s, ETA:[>>>>>>>>>>>>>>>>>                  ] 1/2, 1.6 task/s, elapsed: 1s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 2/2, 1.6 task/s, elapsed: 1s, ETA:     0s/home/q/test/OccuDeploy/third_party/BEVDet/mmdet3d/datasets/pipelines/loading.py:1081: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at  ../torch/csrc/utils/tensor_new.cpp:201.)
+  gt_boxes, gt_labels = torch.Tensor(gt_boxes), torch.tensor(gt_labels)
+/home/q/test/OccuDeploy/third_party/BEVDet/mmdet3d/models/necks/view_transformer.py:218: UserWarning: torch.range is deprecated and will be removed in a future release because its behavior is inconsistent with Python's range builtin. Instead, use torch.arange, which produces values in [start, end).
+  ranks_depth = torch.range(
+/home/q/test/OccuDeploy/third_party/BEVDet/mmdet3d/models/necks/view_transformer.py:220: UserWarning: torch.range is deprecated and will be removed in a future release because its behavior is inconsistent with Python's range builtin. Instead, use torch.arange, which produces values in [start, end).
+  ranks_feat = torch.range(
+/home/q/test/OccuDeploy/third_party/BEVDet/mmdet3d/models/necks/view_transformer.py:228: UserWarning: torch.range is deprecated and will be removed in a future release because its behavior is inconsistent with Python's range builtin. Instead, use torch.arange, which produces values in [start, end).
+  batch_idx = torch.range(0, B - 1).reshape(B, 1). \
+
+Starting Evaluation...
+  0%|          | 0/2 [00:00<?, ?it/s]100%|██████████| 2/2 [00:00<00:00, 114.38it/s]
+===> per class IoU of 2 samples:
+===> others - IoU = nan
+===> barrier - IoU = nan
+===> bicycle - IoU = nan
+===> bus - IoU = nan
+===> car - IoU = 60.28
+===> construction_vehicle - IoU = nan
+===> motorcycle - IoU = nan
+===> pedestrian - IoU = 20.4
+===> traffic_cone - IoU = 14.29
+===> trailer - IoU = nan
+===> truck - IoU = nan
+===> driveable_surface - IoU = 73.04
+===> other_flat - IoU = 19.77
+===> sidewalk - IoU = 31.45
+===> terrain - IoU = 37.67
+===> manmade - IoU = 41.3
+===> vegetation - IoU = 11.8
+===> mIoU of 2 samples: 34.44
+(['others', 'barrier', 'bicycle', 'bus', 'car', 'construction_vehicle', 'motorcycle', 'pedestrian', 'traffic_cone', 'trailer', 'truck', 'driveable_surface', 'other_flat', 'sidewalk', 'terrain', 'manmade', 'vegetation', 'free'], array([       nan,        nan,        nan,        nan, 0.60276243,
+              nan,        nan, 0.2039801 , 0.14285714,        nan,
+              nan, 0.73039882, 0.19770115, 0.31454643, 0.37672135,
+       0.41300145, 0.11797148, 0.91294995]), 2)

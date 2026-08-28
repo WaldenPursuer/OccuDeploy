@@ -1,0 +1,5 @@
+[OccPipeline] loaded depthnet_cnn (export/engines/seg_depthnet_stereo_cnn_fp32.engine)
+device=NVIDIA GeForce RTX 4090 sm_89
+pipeline: backbone=no depthnet_cnn=yes voxel_pool=no pre_process=no bev=no e2e_occ=false (cost_volume/ranks host)
+[depthnet_cnn] L0 p50/p95/p99 = 1.588 / 1.601 / 1.634 ms | L1 p50/p95/p99 = 4.043 / 4.293 / 4.584 ms
+wrote evidence/M5/soak_depthnet_30min.json

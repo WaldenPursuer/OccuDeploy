@@ -1,0 +1,11 @@
+{
+  "stamp": "2026-08-05T20:41:43.808708",
+  "policy": "Run candidate-scoped QAT only when the best selective PTQ profile exceeds the 256-frame mIoU-drop gate.",
+  "best_ptq_profile": "main_ref_depthnet",
+  "best_ptq_miou_drop": -0.10682744405266931,
+  "max_miou_drop": 1.0,
+  "qat_triggered": false,
+  "qat_result": null,
+  "reason": "PTQ accuracy gate met; production-unrelated QAT is skipped.",
+  "pass": true
+}

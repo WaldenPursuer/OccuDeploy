@@ -1,0 +1,8 @@
+{
+  "name": "bevpool_small",
+  "comment": "快速正确性用例：CI/本地秒级",
+  "seed": 20260803,
+  "B": 1, "N": 2, "D": 8, "fH": 8, "fW": 22, "C": 16,
+  "Dz": 1, "Dy": 32, "Dx": 32,
+  "num_points": 6000, "num_voxels": 700
+}

@@ -1,0 +1,18 @@
+{
+  "milestone": "M7",
+  "mode": "memory_soak",
+  "duration_sec": 1799,
+  "samples": 359,
+  "rss_kb_start": 382164,
+  "rss_kb_end": 546516,
+  "rss_kb_delta": 164352,
+  "rss_growth_pct": 43.006,
+  "gpu_mem_mib_start": 4814,
+  "gpu_mem_mib_end": 7246,
+  "gpu_mem_mib_delta": 2432,
+  "infer_ok_log_lines": 3478,
+  "last_infer_fail_counter": 0,
+  "leak_suspect": false,
+  "pass": true,
+  "evidence_dir": "/home/q/test/OccuDeploy/evidence/M7/soak_1800s_20260806_141510"
+}

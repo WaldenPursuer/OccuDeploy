@@ -1,0 +1,18 @@
+[fp16] main_encoder: 1.973 ms, 112033836 bytes
+[fp16] stereo_ref: 0.706 ms, 62261660 bytes
+[fp16] depthnet: 0.527 ms, 13232692 bytes
+[fp16] preprocess: 0.817 ms, 192596 bytes
+[fp16] bev_occ: 5.390 ms, 8619828 bytes
+[int8_minmax_n8] main_encoder: 1.328 ms, 302917700 bytes
+[int8_minmax_n8] stereo_ref: 0.837 ms, 173682076 bytes
+[int8_minmax_n8] depthnet: 0.355 ms, 8905556 bytes
+[int8_minmax_n8] preprocess: 0.729 ms, 61597572 bytes
+[int8_minmax_n8] bev_occ: 2.945 ms, 77635604 bytes
+{
+  "variants": [
+    "fp16",
+    "int8_minmax_n8"
+  ],
+  "pass": true,
+  "evidence": "evidence/M6/engine_build_full_int8_counterexample_20260806.json"
+}

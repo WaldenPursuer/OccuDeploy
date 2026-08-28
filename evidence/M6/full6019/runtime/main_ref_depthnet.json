@@ -1,0 +1,18 @@
+{
+  "e2e_occupancy_full_cpp": true,
+  "frames": 6019,
+  "hardware": {"gpu": "NVIDIA GeForce RTX 4090", "compute_capability": "8.9", "cuda_driver": 13000, "cuda_runtime": 12040},
+  "logits_max_abs": 0,
+  "argmax_agreement_mean": 1,
+  "argmax_agreement_min": 1,
+  "max_abs_tolerance": 1e+09,
+  "agreement_tolerance": 0,
+  "prediction_dir": "evidence/M6/full6019/predictions/main_ref_depthnet",
+  "prediction_only": true,
+  "l0_ms": {"p50": 26.9503, "p95": 27.3581, "p99": 27.4132},
+  "stream_l0_ms": {"p50": 25.9823, "p95": 27.1212, "p99": 27.3871, "samples": 6019},
+  "l1_ms": {"p50": 31.7796, "p95": 31.7796, "p99": 31.7796},
+  "l2_ms": {"p50": 62.3839, "p95": 62.3839, "p99": 62.3839},
+  "soak": {"seconds": 0, "warmup_iterations": 0, "iterations": 0, "p99_ms": 0, "first_p99_ms": 0, "last_p99_ms": 0, "p99_drift_ratio": 0, "free_memory_before": 0, "free_memory_after": 0},
+  "pass": true
+}

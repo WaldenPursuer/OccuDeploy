@@ -1,0 +1,132 @@
+{
+  "stamp": "2026-08-05T20:31:59.288162",
+  "tensorrt": "11.2.1.2",
+  "onnxruntime": "1.19.2",
+  "calibration_manifest": "export/m6_calib/train_stratified64/manifest.json",
+  "calibration_samples": 64,
+  "quant_base": "fp16",
+  "nodes_config": "quantization/m6_profiles.json",
+  "profile_name": "depthnet_rollback",
+  "variants": {
+    "int8_minmax_n64_depthnet_rollback": {
+      "segments": {
+        "depthnet": {
+          "onnx_bytes": 6761847,
+          "quantize_nodes": 33,
+          "dequantize_nodes": 52,
+          "folded_int32_bias_dq": 0,
+          "default_opset": 19,
+          "scale_tensors": 85,
+          "scale_min": 0.0002589225769042969,
+          "scale_max": 0.41357421875,
+          "zero_point_tensors": 85,
+          "all_zero_points_zero": true,
+          "io_contract_preserved": true,
+          "graph_strategy": "FP16 base + explicit signed-symmetric QDQ",
+          "quant_base": "fp16",
+          "preprocessed_source": "export/m6_quant_rework/preprocessed/fp16/seg_depthnet_stereo_deploy_fp32.onnx",
+          "nodes_to_exclude": [
+            "Conv_2",
+            "Conv_67",
+            "Conv_69"
+          ],
+          "nodes_to_quantize": [
+            "Conv_11",
+            "Conv_13",
+            "Conv_16",
+            "Conv_24",
+            "Conv_26",
+            "Conv_29",
+            "Conv_30",
+            "Conv_32",
+            "Conv_34",
+            "Conv_35",
+            "Conv_38",
+            "Conv_40",
+            "Conv_43",
+            "Conv_45",
+            "Conv_48",
+            "Conv_50",
+            "Conv_52",
+            "Conv_54",
+            "Conv_57"
+          ],
+          "reused_onnx": false,
+          "onnx": "export/m6_quant_rework/int8_minmax_n64_depthnet_rollback/seg_depthnet_stereo_deploy_fp32_int8_minmax_n64_depthnet_rollback.onnx",
+          "engine": "export/engines_rework/int8_minmax_n64_depthnet_rollback/seg_depthnet_stereo_deploy_fp32.engine",
+          "engine_bytes": 9662860,
+          "reused_engine": false,
+          "build_and_benchmark_seconds": 143.27351372409612,
+          "latency_ms": {
+            "p50": 0.37352000176906586,
+            "p95": 0.4221055954694748,
+            "p99": 0.4236390471458435,
+            "mean": 0.37825600306193036,
+            "iterations": 30
+          },
+          "device_memory_bytes": 17845248,
+          "io": [
+            {
+              "name": "img_feat",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                256,
+                24,
+                44
+              ]
+            },
+            {
+              "name": "mlp_input",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                27
+              ]
+            },
+            {
+              "name": "cost_volume",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                88,
+                96,
+                176
+              ]
+            },
+            {
+              "name": "depth",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                88,
+                24,
+                44
+              ]
+            },
+            {
+              "name": "feat_bnhwc",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                24,
+                44,
+                32
+              ]
+            }
+          ]
+        }
+      },
+      "pass": true
+    }
+  },
+  "pass": true
+}

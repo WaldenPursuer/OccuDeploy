@@ -1,0 +1,23 @@
+{
+  "case": "real_val_0024",
+  "source": "real_val_geometry",
+  "note": "bevdet-occ-r50-4d-stereo_384704 camera-only val",
+  "python": "3.8.20",
+  "numpy": "1.21.6",
+  "torch": "1.10.0+cu113",
+  "files": {
+    "depth_fp32.bin": "9d2618ff51e697611dbe9193401e39efb306dd538f88cb0f1b7cce209bc1e028",
+    "feat_fp32.bin": "a1c4832fffbcc856b0bd5655999dbc1070441321eea718427edee2f92f06cf9d",
+    "depth_fp16.bin": "4afa187090b4baa747b14c82ce06251c45ade9386e1ccdd78b600ff065bdef82",
+    "feat_fp16.bin": "3cf955ffbf818e091ff799c6891207cb786de6969ddcc776767d18eb382c0bd3",
+    "ranks_depth_i32.bin": "839d0f143904b9239f0dc732155e1d75365fa368849a94dd0e518b58d38d0f98",
+    "ranks_feat_i32.bin": "5b8bc4790f65297c16f8de6672265b2f967689242207fbc75c687ab119510b04",
+    "ranks_bev_i32.bin": "83fbc7caf7baa1374ef01aa2833926bbddd87a8b789f9e817a29895856303015",
+    "interval_starts_i32.bin": "bbe3a1558bcfa9184867768ba60ed8a29ec355c3927db3ff5f27ee6a9fe21f03",
+    "interval_lengths_i32.bin": "f8a939cb2dadbdc3d45322962e6cf36fbfedb79a0e02a09837fc423fa2418cde",
+    "out_ref_fp32.bin": "22f19718f3ec2ace9b314d2468d167c379e04c6806bfbe243078de0fd94d1a9e",
+    "meta.txt": "66f4e618cab09b75df3758fcd32a36c6e96c457e3f3e95d68e97055f6466d27c"
+  },
+  "semantics": "out[rb[p],:] += depth.flat[rd[p]] * feat.flat2d[rf[p],:]",
+  "reference_accumulation": "float64 np.add.reduceat over sorted segments"
+}

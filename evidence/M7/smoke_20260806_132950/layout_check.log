@@ -1,0 +1,3 @@
+share_dir=/home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros
+occu_deploy_ros occupancy_node
+layout_ok=1

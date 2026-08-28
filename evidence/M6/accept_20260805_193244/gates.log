@@ -1,0 +1,3 @@
+M6_GATES_PASS
+FP16 is the measured production Pareto recommendation.
+Full INT8 accuracy failure is an accepted experimental result.

@@ -1,0 +1,45 @@
+# OccuDeploy M3 asset manifest
+# generated: 2026-08-05T09:34:05+08:00
+# host: q-Z790-EAGLE-AX
+
+## layout
+data/nuscenes/                 # mini + trainval meta; gts -> occ3d/trainval/gts
+data/nuscenes/samples/CAM_*    # -> occ3d/trainval/imgs/CAM_*
+data/nuscenes/samples/LIDAR_*  # -> samples_native_mini (mini only; trainval lidar absent)
+data/occ3d/mini|trainval       # Occ3D annotations/gts/imgs
+data/checkpoints/bevdet_occ/   # softlinks to downloads
+third_party/BEVDet              # commit f71858d02eb0fbd09860150ade67558d7984b1be (dev2.1)
+
+## directory sizes
+7.5G	/home/q/test/OccuDeploy/data/nuscenes
+447M	/home/q/test/OccuDeploy/data/occ3d/mini
+33G	/home/q/test/OccuDeploy/data/occ3d/trainval
+12K	/home/q/test/OccuDeploy/data/checkpoints
+40G	/home/q/test/OccuDeploy/data/downloads
+
+## key SHA256
+# checkpoint SHA256 2026-08-05T09:28:39+08:00
+260d44a0f5cca22428598904fd5a01428aa18860a0aa8e5ef9147432fb440986  /home/q/test/OccuDeploy/data/downloads/bevdet-dev2.1/bevdet-occ-r50-4d-stereo_384704-24e.pth
+1a59ede2e114681017d80a01d4e544d1a1708d46b57bab91a75a8208f6764f04  /home/q/test/OccuDeploy/data/downloads/bevdet-dev2.1/bevdet-r50-4d-stereo-cbgs.pth
+
+943037abbb3b26b3070dc76504a43eb440503b00baf9ac2f1538d9c03fc9298f  /home/q/test/OccuDeploy/data/downloads/v1.0-mini.tgz
+db48746b10e3544d5ef619eaa3d687e3960626fe1b4422ed856711da5aa7325b  /home/q/test/OccuDeploy/data/downloads/v1.0-trainval_meta.tgz
+de350a3e5dce520a57ad4dbc4a6e894ebcb098124afae4218324fed4684d1280  /home/q/test/OccuDeploy/data/downloads/Occupancy3D-nuScenes-mini/annotations.json
+e4557314b59516e299d9925b59e4dc4756e8c6517cfe631c92f68021869870e2  /home/q/test/OccuDeploy/data/downloads/Occupancy3D-nuScenes-mini/gts.tar.gz
+e83bc6b27486e5e08f43a40526852feb4068830e96c4d7264af004d525458491  /home/q/test/OccuDeploy/data/downloads/Occupancy3D-nuScenes-mini/imgs.tar.gz
+87cc81f04ef1cd82bd72647c32110b84de8e5620652ecb2b5beae83ee65a1ba2  /home/q/test/OccuDeploy/data/downloads/CVPR23-Occupancy/annotations.json
+0635d1383d8b99cce26a0344ec3ca3c4346f53907a06e82ea525acf7b1abba53  /home/q/test/OccuDeploy/data/downloads/CVPR23-Occupancy/gts.tar.gz
+# CVPR imgs.tar.gz skipped full hash (29G); size follows:
+30684387241 /home/q/test/OccuDeploy/data/downloads/CVPR23-Occupancy/imgs.tar.gz
+
+## structure checks
+v1.0-mini json count: 13
+v1.0-trainval json count: 13
+trainval gts scenes: 850
+CAM_FRONT images: 34149
+BEVDet commit: f71858d02eb0fbd09860150ade67558d7984b1be
+
+## notes
+- Trainval camera images come from Occ3D (no nuScenes file blobs downloaded).
+- Trainval LiDAR/Radar files are NOT present; occupancy eval pipeline must skip LoadPointsFromFile or use mini-only for lidar-dependent steps.
+- Official reference mIoU 37.3 must NOT be claimed as local result until tools/test.py evidence exists.

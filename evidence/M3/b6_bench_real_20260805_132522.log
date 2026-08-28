@@ -1,0 +1,10 @@
+device=NVIDIA GeForce RTX 4090 sm_89  case P=271918 I=163771 C=32 out_voxels=640000
+[atomic_fp32  ] max_abs_err=4.768e-07 tol=1e-04 PASS
+  bench iters=200 mean=0.0605 ms p50=0.0604 p95=0.0606 p99=0.0617
+[segment_fp32 ] max_abs_err=4.768e-07 tol=1e-04 PASS
+  bench iters=200 mean=0.0597 ms p50=0.0594 p95=0.0604 p99=0.0606
+[atomic_fp16  ] max_abs_err=1.470e-03 tol=5e-02 PASS
+  bench iters=200 mean=0.0577 ms p50=0.0576 p95=0.0584 p99=0.0585
+[segment_fp16 ] max_abs_err=1.470e-03 tol=5e-02 PASS
+  bench iters=200 mean=0.0577 ms p50=0.0576 p95=0.0584 p99=0.0584
+json written: /home/q/test/OccuDeploy/evidence/M3/b6_bench_real_20260805_132522.json

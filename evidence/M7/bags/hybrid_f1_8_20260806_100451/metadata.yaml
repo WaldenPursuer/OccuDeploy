@@ -1,0 +1,56 @@
+rosbag2_bagfile_information:
+  version: 5
+  storage_identifier: sqlite3
+  duration:
+    nanoseconds: 3642579000
+  starting_time:
+    nanoseconds_since_epoch: 1531281439754844000
+  message_count: 48
+  topics_with_message_count:
+    - topic_metadata:
+        name: /cam_back_right/compressed
+        type: sensor_msgs/msg/CompressedImage
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 8
+    - topic_metadata:
+        name: /cam_back_left/compressed
+        type: sensor_msgs/msg/CompressedImage
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 8
+    - topic_metadata:
+        name: /cam_front_right/compressed
+        type: sensor_msgs/msg/CompressedImage
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 8
+    - topic_metadata:
+        name: /cam_front/compressed
+        type: sensor_msgs/msg/CompressedImage
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 8
+    - topic_metadata:
+        name: /cam_back/compressed
+        type: sensor_msgs/msg/CompressedImage
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 8
+    - topic_metadata:
+        name: /cam_front_left/compressed
+        type: sensor_msgs/msg/CompressedImage
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 8
+  compression_format: ""
+  compression_mode: ""
+  relative_file_paths:
+    - hybrid_f1_8_20260806_100451_0.db3
+  files:
+    - path: hybrid_f1_8_20260806_100451_0.db3
+      starting_time:
+        nanoseconds_since_epoch: 1531281439754844000
+      duration:
+        nanoseconds: 3642579000
+      message_count: 48

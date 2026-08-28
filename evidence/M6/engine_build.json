@@ -1,0 +1,796 @@
+{
+  "stamp": "2026-08-05T19:32:45.646953",
+  "tensorrt": "11.2.1.2",
+  "onnxruntime": "1.19.2",
+  "calibration_manifest": "/home/q/test/OccuDeploy/export/m6_calib/train/manifest.json",
+  "calibration_samples": 8,
+  "variants": {
+    "fp32": {
+      "segments": {
+        "main_encoder": {
+          "onnx_bytes": 99447865,
+          "reused_onnx": true,
+          "onnx": "/home/q/test/OccuDeploy/export/artifacts/seg_img_encoder_stereo_main_fp32.onnx",
+          "engine": "/home/q/test/OccuDeploy/export/engines/seg_img_encoder_stereo_main_fp32.engine",
+          "engine_bytes": 127664796,
+          "reused_engine": true,
+          "build_and_benchmark_seconds": 0.4162462929962203,
+          "latency_ms": {
+            "p50": 8.444928169250488,
+            "p95": 8.694528341293335,
+            "p99": 8.737330961227418,
+            "mean": 8.37578089237213,
+            "iterations": 20
+          },
+          "device_memory_bytes": 240058368,
+          "io": [
+            {
+              "name": "images",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                3,
+                384,
+                704
+              ]
+            },
+            {
+              "name": "img_feat",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                256,
+                24,
+                44
+              ]
+            },
+            {
+              "name": "stereo_feat",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                256,
+                96,
+                176
+              ]
+            }
+          ]
+        },
+        "stereo_ref": {
+          "onnx_bytes": 898047,
+          "reused_onnx": true,
+          "onnx": "/home/q/test/OccuDeploy/export/artifacts/seg_stereo_ref_fp32.onnx",
+          "engine": "/home/q/test/OccuDeploy/export/engines/seg_stereo_ref_fp32.engine",
+          "engine_bytes": 1407828,
+          "reused_engine": true,
+          "build_and_benchmark_seconds": 0.07342976389918476,
+          "latency_ms": {
+            "p50": 1.9983359575271606,
+            "p95": 2.050201690196991,
+            "p99": 2.0836659026145936,
+            "mean": 2.0100304007530214,
+            "iterations": 20
+          },
+          "device_memory_bytes": 233574912,
+          "io": [
+            {
+              "name": "images",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                3,
+                384,
+                704
+              ]
+            },
+            {
+              "name": "stereo_feat",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                256,
+                96,
+                176
+              ]
+            }
+          ]
+        },
+        "depthnet": {
+          "onnx_bytes": 23360245,
+          "reused_onnx": true,
+          "onnx": "/home/q/test/OccuDeploy/export/artifacts/seg_depthnet_stereo_deploy_fp32.onnx",
+          "engine": "/home/q/test/OccuDeploy/export/engines/seg_depthnet_stereo_deploy_fp32.engine",
+          "engine_bytes": 39485964,
+          "reused_engine": true,
+          "build_and_benchmark_seconds": 0.08559395093470812,
+          "latency_ms": {
+            "p50": 1.6015360355377197,
+            "p95": 1.6477696299552917,
+            "p99": 1.6501043677330016,
+            "mean": 1.6087056159973145,
+            "iterations": 20
+          },
+          "device_memory_bytes": 30425088,
+          "io": [
+            {
+              "name": "img_feat",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                256,
+                24,
+                44
+              ]
+            },
+            {
+              "name": "mlp_input",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                27
+              ]
+            },
+            {
+              "name": "cost_volume",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                88,
+                96,
+                176
+              ]
+            },
+            {
+              "name": "depth",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                88,
+                24,
+                44
+              ]
+            },
+            {
+              "name": "feat_bnhwc",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                24,
+                44,
+                32
+              ]
+            }
+          ]
+        },
+        "preprocess": {
+          "onnx_bytes": 332920,
+          "reused_onnx": true,
+          "onnx": "/home/q/test/OccuDeploy/export/artifacts/seg_pre_process_fp32.onnx",
+          "engine": "/home/q/test/OccuDeploy/export/engines/seg_pre_process_fp32.engine",
+          "engine_bytes": 378156,
+          "reused_engine": true,
+          "build_and_benchmark_seconds": 0.12316409102641046,
+          "latency_ms": {
+            "p50": 3.320655941963196,
+            "p95": 3.5877888917922975,
+            "p99": 3.6609432840347287,
+            "mean": 3.2607199907302857,
+            "iterations": 20
+          },
+          "device_memory_bytes": 163840000,
+          "io": [
+            {
+              "name": "bev_pool",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                32,
+                16,
+                200,
+                200
+              ]
+            },
+            {
+              "name": "bev_preprocessed",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                32,
+                16,
+                200,
+                200
+              ]
+            }
+          ]
+        },
+        "bev_occ": {
+          "onnx_bytes": 16642354,
+          "reused_onnx": true,
+          "onnx": "/home/q/test/OccuDeploy/export/artifacts/seg_bev_encoder_occ.onnx",
+          "engine": "/home/q/test/OccuDeploy/export/engines/seg_bev_encoder_occ_fp32.engine",
+          "engine_bytes": 17078372,
+          "reused_engine": true,
+          "build_and_benchmark_seconds": 0.4815078940009698,
+          "latency_ms": {
+            "p50": 16.184831619262695,
+            "p95": 16.784947013854982,
+            "p99": 16.793508262634276,
+            "mean": 16.11963996887207,
+            "iterations": 20
+          },
+          "device_memory_bytes": 1152000000,
+          "io": [
+            {
+              "name": "bev_feat",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                64,
+                16,
+                200,
+                200
+              ]
+            },
+            {
+              "name": "occ_logits",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                200,
+                200,
+                16,
+                18
+              ]
+            }
+          ]
+        }
+      },
+      "pass": true
+    },
+    "fp16": {
+      "segments": {
+        "main_encoder": {
+          "onnx_bytes": 49735766,
+          "reused_onnx": true,
+          "onnx": "/home/q/test/OccuDeploy/export/m6_quant/fp16/seg_img_encoder_stereo_main_fp32_fp16.onnx",
+          "engine": "/home/q/test/OccuDeploy/export/engines/fp16/seg_img_encoder_stereo_main_fp32.engine",
+          "engine_bytes": 112021332,
+          "reused_engine": true,
+          "build_and_benchmark_seconds": 0.1118235969915986,
+          "latency_ms": {
+            "p50": 1.9846239686012268,
+            "p95": 2.020607888698578,
+            "p99": 2.0244991183280945,
+            "mean": 1.990614402294159,
+            "iterations": 20
+          },
+          "device_memory_bytes": 133005312,
+          "io": [
+            {
+              "name": "images",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                3,
+                384,
+                704
+              ]
+            },
+            {
+              "name": "img_feat",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                256,
+                24,
+                44
+              ]
+            },
+            {
+              "name": "stereo_feat",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                256,
+                96,
+                176
+              ]
+            }
+          ]
+        },
+        "stereo_ref": {
+          "onnx_bytes": 451373,
+          "reused_onnx": true,
+          "onnx": "/home/q/test/OccuDeploy/export/m6_quant/fp16/seg_stereo_ref_fp32_fp16.onnx",
+          "engine": "/home/q/test/OccuDeploy/export/engines/fp16/seg_stereo_ref_fp32.engine",
+          "engine_bytes": 62258620,
+          "reused_engine": true,
+          "build_and_benchmark_seconds": 0.058281797100789845,
+          "latency_ms": {
+            "p50": 0.7075360119342804,
+            "p95": 0.752025592327118,
+            "p99": 0.7738162970542908,
+            "mean": 0.712907201051712,
+            "iterations": 20
+          },
+          "device_memory_bytes": 116785152,
+          "io": [
+            {
+              "name": "images",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                3,
+                384,
+                704
+              ]
+            },
+            {
+              "name": "stereo_feat",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                256,
+                96,
+                176
+              ]
+            }
+          ]
+        },
+        "depthnet": {
+          "onnx_bytes": 11688677,
+          "reused_onnx": true,
+          "onnx": "/home/q/test/OccuDeploy/export/m6_quant/fp16/seg_depthnet_stereo_deploy_fp32_fp16.onnx",
+          "engine": "/home/q/test/OccuDeploy/export/engines/fp16/seg_depthnet_stereo_deploy_fp32.engine",
+          "engine_bytes": 13198988,
+          "reused_engine": true,
+          "build_and_benchmark_seconds": 0.046657421044074,
+          "latency_ms": {
+            "p50": 0.5130079984664917,
+            "p95": 0.5403952032327652,
+            "p99": 0.5512662297487259,
+            "mean": 0.5180960029363633,
+            "iterations": 20
+          },
+          "device_memory_bytes": 27070464,
+          "io": [
+            {
+              "name": "img_feat",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                256,
+                24,
+                44
+              ]
+            },
+            {
+              "name": "mlp_input",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                27
+              ]
+            },
+            {
+              "name": "cost_volume",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                88,
+                96,
+                176
+              ]
+            },
+            {
+              "name": "depth",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                88,
+                24,
+                44
+              ]
+            },
+            {
+              "name": "feat_bnhwc",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                24,
+                44,
+                32
+              ]
+            }
+          ]
+        },
+        "preprocess": {
+          "onnx_bytes": 167288,
+          "reused_onnx": true,
+          "onnx": "/home/q/test/OccuDeploy/export/m6_quant/fp16/seg_pre_process_fp32_fp16.onnx",
+          "engine": "/home/q/test/OccuDeploy/export/engines/fp16/seg_pre_process_fp32.engine",
+          "engine_bytes": 200836,
+          "reused_engine": true,
+          "build_and_benchmark_seconds": 0.05643593403510749,
+          "latency_ms": {
+            "p50": 0.8251200020313263,
+            "p95": 0.8591359794139862,
+            "p99": 0.8747008073329925,
+            "mean": 0.8267039954662323,
+            "iterations": 20
+          },
+          "device_memory_bytes": 122880000,
+          "io": [
+            {
+              "name": "bev_pool",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                32,
+                16,
+                200,
+                200
+              ]
+            },
+            {
+              "name": "bev_preprocessed",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                32,
+                16,
+                200,
+                200
+              ]
+            }
+          ]
+        },
+        "bev_occ": {
+          "onnx_bytes": 8325767,
+          "reused_onnx": true,
+          "onnx": "/home/q/test/OccuDeploy/export/m6_quant/fp16/seg_bev_encoder_occ_fp16.onnx",
+          "engine": "/home/q/test/OccuDeploy/export/engines/fp16/seg_bev_encoder_occ_fp32.engine",
+          "engine_bytes": 8631532,
+          "reused_engine": true,
+          "build_and_benchmark_seconds": 0.20080991298891604,
+          "latency_ms": {
+            "p50": 5.233952045440674,
+            "p95": 5.5348734855651855,
+            "p99": 5.661726665496826,
+            "mean": 5.230444812774659,
+            "iterations": 20
+          },
+          "device_memory_bytes": 576000000,
+          "io": [
+            {
+              "name": "bev_feat",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                64,
+                16,
+                200,
+                200
+              ]
+            },
+            {
+              "name": "occ_logits",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                200,
+                200,
+                16,
+                18
+              ]
+            }
+          ]
+        }
+      },
+      "pass": true
+    },
+    "int8_minmax_n8": {
+      "segments": {
+        "main_encoder": {
+          "onnx_bytes": 25167999,
+          "reused_onnx": true,
+          "onnx": "/home/q/test/OccuDeploy/export/m6_quant/int8_minmax_n8/seg_img_encoder_stereo_main_fp32_int8_minmax_n8.onnx",
+          "engine": "/home/q/test/OccuDeploy/export/engines/int8_minmax_n8/seg_img_encoder_stereo_main_fp32.engine",
+          "engine_bytes": 62198404,
+          "reused_engine": true,
+          "build_and_benchmark_seconds": 0.10512796195689589,
+          "latency_ms": {
+            "p50": 2.076672077178955,
+            "p95": 2.685596787929535,
+            "p99": 2.7006266283988953,
+            "mean": 2.2123728156089784,
+            "iterations": 20
+          },
+          "device_memory_bytes": 240058368,
+          "io": [
+            {
+              "name": "images",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                3,
+                384,
+                704
+              ]
+            },
+            {
+              "name": "img_feat",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                256,
+                24,
+                44
+              ]
+            },
+            {
+              "name": "stereo_feat",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                256,
+                96,
+                176
+              ]
+            }
+          ]
+        },
+        "stereo_ref": {
+          "onnx_bytes": 274857,
+          "reused_onnx": true,
+          "onnx": "/home/q/test/OccuDeploy/export/m6_quant/int8_minmax_n8/seg_stereo_ref_fp32_int8_minmax_n8.onnx",
+          "engine": "/home/q/test/OccuDeploy/export/engines/int8_minmax_n8/seg_stereo_ref_fp32.engine",
+          "engine_bytes": 35269772,
+          "reused_engine": true,
+          "build_and_benchmark_seconds": 0.06206058501265943,
+          "latency_ms": {
+            "p50": 1.195472002029419,
+            "p95": 1.2892704367637635,
+            "p99": 1.2900972437858582,
+            "mean": 1.2088784098625183,
+            "iterations": 20
+          },
+          "device_memory_bytes": 240058368,
+          "io": [
+            {
+              "name": "images",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                3,
+                384,
+                704
+              ]
+            },
+            {
+              "name": "stereo_feat",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                256,
+                96,
+                176
+              ]
+            }
+          ]
+        },
+        "depthnet": {
+          "onnx_bytes": 5914183,
+          "reused_onnx": true,
+          "onnx": "/home/q/test/OccuDeploy/export/m6_quant/int8_minmax_n8/seg_depthnet_stereo_deploy_fp32_int8_minmax_n8.onnx",
+          "engine": "/home/q/test/OccuDeploy/export/engines/int8_minmax_n8/seg_depthnet_stereo_deploy_fp32.engine",
+          "engine_bytes": 8905260,
+          "reused_engine": true,
+          "build_and_benchmark_seconds": 0.043751311022788286,
+          "latency_ms": {
+            "p50": 0.4106239974498749,
+            "p95": 0.44103678613901137,
+            "p99": 0.4519321611523628,
+            "mean": 0.4192623972892761,
+            "iterations": 20
+          },
+          "device_memory_bytes": 26357760,
+          "io": [
+            {
+              "name": "img_feat",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                256,
+                24,
+                44
+              ]
+            },
+            {
+              "name": "mlp_input",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                27
+              ]
+            },
+            {
+              "name": "cost_volume",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                88,
+                96,
+                176
+              ]
+            },
+            {
+              "name": "depth",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                88,
+                24,
+                44
+              ]
+            },
+            {
+              "name": "feat_bnhwc",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                24,
+                44,
+                32
+              ]
+            }
+          ]
+        },
+        "preprocess": {
+          "onnx_bytes": 87166,
+          "reused_onnx": true,
+          "onnx": "/home/q/test/OccuDeploy/export/m6_quant/int8_minmax_n8/seg_pre_process_fp32_int8_minmax_n8.onnx",
+          "engine": "/home/q/test/OccuDeploy/export/engines/int8_minmax_n8/seg_pre_process_fp32.engine",
+          "engine_bytes": 102544372,
+          "reused_engine": true,
+          "build_and_benchmark_seconds": 0.0967755860183388,
+          "latency_ms": {
+            "p50": 0.8973599970340729,
+            "p95": 0.9482752084732056,
+            "p99": 0.9490534543991089,
+            "mean": 0.9038319975137711,
+            "iterations": 20
+          },
+          "device_memory_bytes": 184320000,
+          "io": [
+            {
+              "name": "bev_pool",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                32,
+                16,
+                200,
+                200
+              ]
+            },
+            {
+              "name": "bev_preprocessed",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                32,
+                16,
+                200,
+                200
+              ]
+            }
+          ]
+        },
+        "bev_occ": {
+          "onnx_bytes": 4196792,
+          "reused_onnx": true,
+          "onnx": "/home/q/test/OccuDeploy/export/m6_quant/int8_minmax_n8/seg_bev_encoder_occ_int8_minmax_n8.onnx",
+          "engine": "/home/q/test/OccuDeploy/export/engines/int8_minmax_n8/seg_bev_encoder_occ_fp32.engine",
+          "engine_bytes": 146770372,
+          "reused_engine": true,
+          "build_and_benchmark_seconds": 0.2631485390011221,
+          "latency_ms": {
+            "p50": 5.256175994873047,
+            "p95": 5.554360127449036,
+            "p99": 5.671460862159729,
+            "mean": 5.15940477848053,
+            "iterations": 20
+          },
+          "device_memory_bytes": 660590592,
+          "io": [
+            {
+              "name": "bev_feat",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                64,
+                16,
+                200,
+                200
+              ]
+            },
+            {
+              "name": "occ_logits",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                200,
+                200,
+                16,
+                18
+              ]
+            }
+          ]
+        }
+      },
+      "pass": true
+    }
+  },
+  "pass": true
+}

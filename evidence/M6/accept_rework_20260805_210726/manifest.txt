@@ -1,0 +1,10 @@
+# M6 INT8 rework acceptance
+timestamp: 20260805_210726
+mode: --quick
+exit_code: 0
+calibration: train/scene-stratified/64
+development: val/scene-stratified/256
+final_validation: val/sequential/6019
+
+6e3aaab6a00b8cd7e61dceef17671079ec6bf8a76ac39d599af774d3a5202476  /home/q/test/OccuDeploy/evidence/M6/accept_rework_20260805_210726/cmake_build.log
+5676686e61c9f6cbb11d937cbbf187c2e2b5edca40886c28c9cadec629240ee8  /home/q/test/OccuDeploy/evidence/M6/accept_rework_20260805_210726/gates.log

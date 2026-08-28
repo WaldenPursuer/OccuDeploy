@@ -1,0 +1,37 @@
+Starting >>> occu_deploy_ros
+Consolidate compiler generated dependencies of target occupancy_node_component
+[ 50%] Built target occupancy_node
+[100%] Built target occupancy_node_component
+-- Install configuration: ""
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/lib/occu_deploy_ros/occupancy_node
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/lib/liboccupancy_node_component.so
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/include
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/include/occu_deploy_ros
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/include/occu_deploy_ros/frame_group.hpp
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/include/occu_deploy_ros/voxel_msgs.hpp
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/launch
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/launch/occupancy.launch.py
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/launch/playback.launch.py
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/config
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/config/params_main_ref_depthnet.yaml
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/rviz
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/rviz/occu_deploy.rviz
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/ament_index/resource_index/package_run_dependencies/occu_deploy_ros
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/ament_index/resource_index/parent_prefix_path/occu_deploy_ros
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/environment/ament_prefix_path.sh
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/environment/path.sh
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/environment/path.dsv
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/local_setup.bash
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/local_setup.sh
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/local_setup.zsh
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/local_setup.dsv
+-- Installing: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/package.dsv
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/ament_index/resource_index/packages/occu_deploy_ros
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/ament_index/resource_index/rclcpp_components/occu_deploy_ros
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/cmake/occu_deploy_rosConfig.cmake
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/cmake/occu_deploy_rosConfig-version.cmake
+-- Up-to-date: /home/q/test/OccuDeploy/install/occu_deploy_ros/share/occu_deploy_ros/package.xml
+Finished <<< occu_deploy_ros [0.07s]
+
+Summary: 1 package finished [0.13s]

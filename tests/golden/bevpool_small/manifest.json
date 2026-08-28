@@ -1,0 +1,36 @@
+{
+  "case": "bevpool_small",
+  "config": {
+    "name": "bevpool_small",
+    "comment": "\u5feb\u901f\u6b63\u786e\u6027\u7528\u4f8b\uff1aCI/\u672c\u5730\u79d2\u7ea7",
+    "seed": 20260803,
+    "B": 1,
+    "N": 2,
+    "D": 8,
+    "fH": 8,
+    "fW": 22,
+    "C": 16,
+    "Dz": 1,
+    "Dy": 32,
+    "Dx": 32,
+    "num_points": 6000,
+    "num_voxels": 700
+  },
+  "python": "3.10.20",
+  "numpy": "1.24.4",
+  "files": {
+    "depth_fp32.bin": "5bd28adc3cb2a6b9aca86fbdbcd42065b3e4b1abbd8fccdb2ad3fe1d6222babb",
+    "feat_fp32.bin": "b7841c7019463197a452ee7b583d411f146ae5f3159bcdfac2b2464781df76fa",
+    "depth_fp16.bin": "8965c2b3872fdbb1f324dabc7f93c678c819fcafc822d8fd726579837a5db74a",
+    "feat_fp16.bin": "efd5917ae54ace1143daee71662bb295ceddd739c86670c7a9ba7af92eb352fd",
+    "ranks_depth_i32.bin": "5363c122a60ed53dfbfe11c35bfb0b31808177b538a463c5a0fde53086d193fa",
+    "ranks_feat_i32.bin": "0c1bf6cff0bd5720eb85b38a26515e25b866b73fe6ca481e8f7c5e438c919318",
+    "ranks_bev_i32.bin": "2d06a31dc4ebad4c409f2fa9d29b2dd1bec921ae051bf59ebcc5c24d377c2b62",
+    "interval_starts_i32.bin": "1e73e530acab186e03042b12a7697c567fa13a3ee01fcb4fbe7a0d2210a59fd4",
+    "interval_lengths_i32.bin": "6fa5cbaafc4889995600bc4e1c8577a856bab297d5803c76fffe7e8e12954a3f",
+    "out_ref_fp32.bin": "c143998c261a29c8b8fddb83f26de653b4307e5f23f6b1566c460e6cfdaf54e1",
+    "meta.txt": "14bc65a38344687abd464f4e059eebdb2fa829095bd7e42c97e5366cc44d3543"
+  },
+  "semantics": "out[rb[p],:] += depth.flat[rd[p]] * feat.flat2d[rf[p],:]",
+  "reference_accumulation": "float64 np.add.reduceat over sorted segments"
+}

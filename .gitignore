@@ -1,0 +1,64 @@
+# Build / install / logs
+build/
+install/
+log/
+ros2/log/
+cmake-build-*/
+CMakeFiles/
+compile_commands.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Datasets, checkpoints, raw downloads (license + size)
+data/
+
+# TensorRT serialized engines/plans (must rebuild per device)
+*.plan
+*.engine
+
+# Large regenerable export artifacts
+export/m6_calib/
+export/m6_quant/
+export/m6_quant_rework/
+export/m6_compact/
+export/engines/
+export/engines_rework/
+export/hybrid_io/
+export/artifacts/
+export/__pycache__/
+
+# Vendored upstream clones (fetch via scripts/fetch_third_party.sh)
+third_party/BEVDet/
+third_party/TensorRT-OSS/
+third_party/trt_libs/
+
+# Golden binaries (rebuild with gen_golden.py); keep meta/manifest
+tests/golden/*/*.bin
+
+# Evidence: keep text/JSON summaries; drop bulky binaries
+evidence/**/*.db3
+evidence/**/*.ncu-rep
+evidence/**/*.nsys-rep
+evidence/**/*.sqlite
+evidence/M6/predictions/
+evidence/M6/**/predictions/
+evidence/M6/full6019/predictions/
+evidence/M6/dev256/predictions/
+evidence/M7/bags/**/*.db3
+
+# Local agent / editor scratch
+*.log.swp
+.cursor/

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "target": {
+    "vendor": "NVIDIA",
+    "model": "Jetson Orin NX 16GB Super",
+    "module_memory_gib": 16,
+    "storage_gib": 256,
+    "compute_capability": "8.7",
+    "cuda_architecture": 87,
+    "jetpack_minimum": "6.2",
+    "native_architecture": "aarch64"
+  },
+  "software": {
+    "os": "Ubuntu 22.04 (Jetson Linux)",
+    "ros": "Humble",
+    "tensorrt": "JetPack bundled",
+    "engine_policy": "rebuild_on_target",
+    "production_profile": "main_ref_depthnet"
+  },
+  "power_modes": {
+    "required_watts": [15, 25, 40],
+    "super_mode": "measure_as_upper_bound"
+  },
+  "planned_kpi": {
+    "measured": false,
+    "primary": {
+      "power_mode_watts": 25,
+      "precision": "selective_int8",
+      "l0_p50_max_ms": 300.0,
+      "int8_vs_device_fp16_miou_drop_max": 1.0,
+      "peak_unified_memory_max_gib": 12.0
+    },
+    "latency_bands_ms": {
+      "fp16_25w_l0_p50": [180.0, 350.0],
+      "selective_int8_25w_l0_p50": [150.0, 300.0],
+      "fp16_40w_super_l0_p50": [120.0, 280.0],
+      "selective_int8_40w_super_l0_p50": [100.0, 250.0]
+    },
+    "stability": {
+      "soak_seconds": 1800,
+      "p99_absolute_drift_ratio_max": 0.10,
+      "oom_allowed": false,
+      "sustained_throttle_allowed_at_25w": false
+    }
+  },
+  "desktop_reference": {
+    "hardware": "RTX 4090",
+    "selective_int8_l0_p50_ms": 26.9503,
+    "fp16_to_int8_miou_drop": 0.07035140395139905,
+    "evidence": "evidence/M6/M6_INT8_FINAL.json",
+    "not_a_jetson_measurement": true
+  }
+}

@@ -1,0 +1,16 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1785994232.457089854] [rosbag2_storage]: Opened database '/home/q/test/OccuDeploy/evidence/M7/bags/hybrid_f1_8_20260806_133014/hybrid_f1_8_20260806_133014_0.db3' for READ_ONLY.
+[INFO] [1785994232.457117953] [rosbag2_player]: Set rate to 4
+[INFO] [1785994232.459166566] [rosbag2_player]: Adding keyboard callbacks.
+[INFO] [1785994232.459183321] [rosbag2_player]: Press SPACE for Pause/Resume
+[INFO] [1785994232.459187675] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message
+[INFO] [1785994232.459190980] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%
+[INFO] [1785994232.459194026] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%
+[INFO] [1785994232.459353417] [rosbag2_storage]: Opened database '/home/q/test/OccuDeploy/evidence/M7/bags/hybrid_f1_8_20260806_133014/hybrid_f1_8_20260806_133014_0.db3' for READ_ONLY.
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1785994233.614299815] [rosbag2_storage]: Opened database '/home/q/test/OccuDeploy/evidence/M7/bags/hybrid_f1_8_20260806_133014/hybrid_f1_8_20260806_133014_0.db3' for READ_ONLY.
+[INFO] [1785994233.614329163] [rosbag2_player]: Set rate to 4
+[INFO] [1785994233.616304139] [rosbag2_player]: Adding keyboard callbacks.
+[INFO] [1785994233.616320071] [rosbag2_player]: Press SPACE for Pause/Resume
+[INFO] [1785994233.616324548] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message
+[INFO] [1785994233.616328127] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%
+[INFO] [1785994233.616331276] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%
+[INFO] [1785994233.616489506] [rosbag2_storage]: Opened database '/home/q/test/OccuDeploy/evidence/M7/bags/hybrid_f1_8_20260806_133014/hybrid_f1_8_20260806_133014_0.db3' for READ_ONLY.

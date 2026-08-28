@@ -1,0 +1,2 @@
+bev_pool_v2 callable <function bev_pool_v2 at 0x71d6de4f38b0>
+ext ok <module 'mmdet3d.ops.bev_pool_v2.bev_pool_v2_ext' from '/home/q/test/OccuDeploy/third_party/BEVDet/mmdet3d/ops/bev_pool_v2/bev_pool_v2_ext.cpython-38-x86_64-linux-gnu.so'>

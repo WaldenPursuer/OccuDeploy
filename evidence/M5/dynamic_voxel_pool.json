@@ -1,0 +1,148 @@
+{
+  "stamp": "2026-08-05T18:03:36.089431",
+  "engine": "/home/q/test/OccuDeploy/export/engines/voxel_pool_dynamic_fp32.engine",
+  "engine_bytes": 7764,
+  "profile": {
+    "P": {
+      "min": 1,
+      "opt": 271965,
+      "max": 557568
+    },
+    "I": {
+      "min": 1,
+      "opt": 163709,
+      "max": 557568
+    }
+  },
+  "unique_shapes": 17,
+  "cases": [
+    {
+      "case": "frame_0000/pool_adj0",
+      "P": 271922,
+      "I": 163626,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0000/pool_key",
+      "P": 271922,
+      "I": 163626,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0001/pool_adj0",
+      "P": 272709,
+      "I": 164782,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0001/pool_key",
+      "P": 271960,
+      "I": 163585,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0002/pool_adj0",
+      "P": 272789,
+      "I": 164583,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0002/pool_key",
+      "P": 271971,
+      "I": 163706,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0003/pool_adj0",
+      "P": 273255,
+      "I": 165094,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0003/pool_key",
+      "P": 271952,
+      "I": 163558,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0004/pool_adj0",
+      "P": 273166,
+      "I": 164488,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0004/pool_key",
+      "P": 271923,
+      "I": 163712,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0005/pool_adj0",
+      "P": 273084,
+      "I": 164677,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0005/pool_key",
+      "P": 271905,
+      "I": 163576,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0006/pool_adj0",
+      "P": 273150,
+      "I": 164851,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0006/pool_key",
+      "P": 271921,
+      "I": 163581,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0007/pool_adj0",
+      "P": 273091,
+      "I": 164877,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0007/pool_key",
+      "P": 271939,
+      "I": 163705,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0008/pool_adj0",
+      "P": 273207,
+      "I": 164752,
+      "max_abs": 0.0,
+      "pass": true
+    },
+    {
+      "case": "frame_0008/pool_key",
+      "P": 271891,
+      "I": 163585,
+      "max_abs": 0.0,
+      "pass": true
+    }
+  ],
+  "max_abs": 0.0,
+  "pass": true
+}

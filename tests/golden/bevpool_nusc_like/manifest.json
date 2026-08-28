@@ -1,0 +1,36 @@
+{
+  "case": "bevpool_nusc_like",
+  "config": {
+    "name": "bevpool_nusc_like",
+    "comment": "\u63a5\u8fd1 BEVDet R50 nuScenes \u89c4\u6a21\u7684\u6027\u80fd\u7528\u4f8b\uff1a6 \u76f8\u673a\u3001D=59\u3001feat 16x44x80\u3001BEV 200x200\uff1b\u70b9\u6570/\u975e\u7a7a\u4f53\u7d20\u6bd4\u4f8b\u53c2\u7167\u516c\u5f00\u5b9e\u73b0\u7684\u91cf\u7ea7\uff0c\u771f\u5b9e\u51e0\u4f55\u5728 M3 \u7528 nuScenes \u6807\u5b9a\u66ff\u6362",
+    "seed": 20260803,
+    "B": 1,
+    "N": 6,
+    "D": 59,
+    "fH": 16,
+    "fW": 44,
+    "C": 80,
+    "Dz": 1,
+    "Dy": 200,
+    "Dx": 200,
+    "num_points": 270000,
+    "num_voxels": 26000
+  },
+  "python": "3.10.20",
+  "numpy": "1.24.4",
+  "files": {
+    "depth_fp32.bin": "c309cab8cdf0806b8ada2c07787029e1b37e5b3ed67c6a5fb068181eb75e04be",
+    "feat_fp32.bin": "b3f007e87e2a76e0f2bc3fcf52dfb5007586db949768de655b5e3e281b07f203",
+    "depth_fp16.bin": "a927846226edb5b93e6613f68b75201928c9592ed3406f500ee69c306c1eb796",
+    "feat_fp16.bin": "398de2129acd76ee5b1b7709727bb046fac489463ab18531a3e05f06049c1bf9",
+    "ranks_depth_i32.bin": "729c3e76fbd5610ed943e850af28d08aaa7a26d1cd0afe5fb1dd5917ee174cc4",
+    "ranks_feat_i32.bin": "dc635df538212e34600166504b10dc541da9e81677b0645eb16e3eff318d9e05",
+    "ranks_bev_i32.bin": "1d01cdd21476e71fed751754932c7d95ab9d01b8399914b8b70b14a31e2fb2e1",
+    "interval_starts_i32.bin": "85f7a5f7809e584b4de6d28de043968d1a34612be39e7a7759fd7a276c2c30af",
+    "interval_lengths_i32.bin": "3ec2ff687785c615b9e2c2b4be89aef334dec5e2b14e5ea41dca1e2a3256c2bb",
+    "out_ref_fp32.bin": "0239fae0703af78ec0d504788f3fb74f64be186286b0296dd0e6806ad5fd79d9",
+    "meta.txt": "87258fa055494d843b8b8f2b093583e1c22293850350b85ed837292de791fafd"
+  },
+  "semantics": "out[rb[p],:] += depth.flat[rd[p]] * feat.flat2d[rf[p],:]",
+  "reference_accumulation": "float64 np.add.reduceat over sorted segments"
+}

@@ -1,0 +1,194 @@
+Generating SQLite file evidence/M5/nsys_full_cpp.sqlite from evidence/M5/nsys_full_cpp.nsys-rep
+Processing [evidence/M5/nsys_full_cpp.sqlite] with [/usr/local/cuda-12.4/nsight-systems-2023.4.4/host-linux-x64/reports/nvtx_sum.py]... 
+
+ ** NVTX Range Summary (nvtx_sum):
+
+ Time (%)  Total Time (ns)  Instances    Avg (ns)      Med (ns)    Min (ns)   Max (ns)   StdDev (ns)    Style                                           Range                                       
+ --------  ---------------  ---------  ------------  ------------  --------  ----------  ------------  --------  -----------------------------------------------------------------------------------
+     56.6      236,111,011         10  23,611,101.1  20,267,169.0   267,452  39,118,306  12,098,228.5  PushPop   m5/geometry_ranks_cuda                                                             
+     14.1       58,711,189         50   1,174,223.8      93,669.5     7,429  33,031,275   5,118,839.7  PushPop   TensorRT:ExecutionContext::enqueueV3                                               
+      8.0       33,258,801          5   6,651,760.2      48,213.0    42,236  33,040,277  14,751,638.5  PushPop   m5/stereo_ref_trt                                                                  
+      7.9       33,025,381         30   1,100,846.0       3,491.5     2,268  32,906,808   6,007,187.7  PushPop   TensorRT:Conv_1 + Relu_2                                                           
+      3.7       15,473,776         10   1,547,377.6      97,704.5    94,195  14,514,202   4,556,114.9  PushPop   m5/depthnet_trt                                                                    
+      2.9       11,982,074         10   1,198,207.4       3,300.5     3,025  11,948,720   3,777,345.2  PushPop   TensorRT:Reshape_104 + Transpose_105                                               
+      2.2        8,985,636         10     898,563.6     198,984.0   187,758   7,121,117   2,186,481.6  PushPop   m5/main_encoder_trt                                                                
+      1.6        6,707,005         20     335,350.3       1,263.0       173   6,675,674   1,492,358.4  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_57 + Relu_58             
+      0.8        3,345,515          4     836,378.8     788,953.5   566,361   1,201,247     319,773.9  StartEnd  myelinGraphDeserializeBinary                                                       
+      0.5        2,220,250         10     222,025.0       2,846.0     2,529   2,193,950     692,864.0  PushPop   TensorRT:Slice_75                                                                  
+      0.4        1,686,472          4     421,618.0     401,081.0    98,221     786,089     342,253.6  StartEnd  myelin-exec:myelinGraphLoadPersistent                                              
+      0.2          713,703          5     142,740.6     113,195.0   105,388     261,226      66,510.6  PushPop   m5/bev_occ_trt                                                                     
+      0.1          260,952         35       7,455.8       2,781.0     1,642      34,857       7,764.0  StartEnd  myelin-exec:myelinGraphExecute                                                     
+      0.1          243,377         10      24,337.7      13,063.0     9,428     127,589      36,351.1  PushPop   m5/voxel_pool_dynamic_trt                                                          
+      0.0          187,618         10      18,761.8      13,399.0    10,874      45,424      11,434.2  PushPop   TensorRT:{ForeignNode[cnn.net.context_mlp.fc1.weight...Unsqueeze_8 + Unsqueeze_10]}
+      0.0          172,145         10      17,214.5       6,297.5     4,717     116,076      34,752.8  PushPop   TensorRT:(Unnamed Layer* 0) [PluginV3_V3ONE]                                       
+      0.0          161,447          4      40,361.8      41,039.0    14,241      65,128      24,847.2  StartEnd  myelin-exec:myelinGraphUnloadPersistent                                            
+      0.0          137,007         10      13,700.7      12,286.5    10,407      25,579       4,381.2  PushPop   m5/preprocess_trt                                                                  
+      0.0          110,953         10      11,095.3       4,469.0     3,944      67,594      19,889.4  PushPop   m5/cost_volume_cuda                                                                
+      0.0          108,580          5      21,716.0      21,714.0    19,398      24,326       1,926.1  PushPop   TensorRT:{ForeignNode[Relu_44...Add_50]}                                           
+      0.0           83,852         15       5,590.1       2,820.0     2,012      21,870       5,797.0  PushPop   TensorRT:Conv_6 + Relu_7                                                           
+      0.0           69,212         15       4,614.1       2,968.0     2,518      23,664       5,325.3  PushPop   TensorRT:Conv_4 + Relu_5                                                           
+      0.0           61,735         20       3,086.8       2,765.0     2,169       4,745         788.8  PushPop   TensorRT:Conv_12 + Relu_13                                                         
+      0.0           59,427         15       3,961.8       2,742.0     2,435      19,968       4,449.6  PushPop   TensorRT:Conv_35 + Add_36 + Relu_37                                                
+      0.0           58,434         20       2,921.7       2,582.5     1,744       8,308       1,567.4  PushPop   TensorRT:Conv_57 + Relu_58                                                         
+      0.0           51,694         20       2,584.7       2,325.5     2,016       4,786         664.8  PushPop   TensorRT:Conv_48 + Relu_49                                                         
+      0.0           50,491         10       5,049.1       5,046.5     3,604       6,970       1,185.3  PushPop   TensorRT:PWN(PWN(Sigmoid_14), PWN(Mul_15))                                         
+      0.0           46,580         10       4,658.0       2,877.0     2,669      19,161       5,114.1  PushPop   TensorRT:Conv_59 + Add_61 + Relu_62                                                
+      0.0           46,435         20       2,321.8       2,234.5     1,923       3,307         369.7  PushPop   TensorRT:Conv_50 + Relu_51                                                         
+      0.0           46,370         15       3,091.3       2,593.0     1,881       8,014       1,629.2  PushPop   TensorRT:MaxPool_3                                                                 
+      0.0           45,971         10       4,597.1       4,406.0     3,648       6,114         908.3  PushPop   TensorRT:PWN(PWN(Sigmoid_27), PWN(Mul_28))                                         
+      0.0           44,852         10       4,485.2       2,712.0     2,258      18,313       4,906.6  PushPop   TensorRT:Conv_30 + Add_32 + Relu_33                                                
+      0.0           44,596         15       2,973.1       2,794.0     2,292       4,291         614.4  PushPop   TensorRT:Conv_28 + Relu_29                                                         
+      0.0           44,175         20       2,208.8       2,198.0     1,830       2,929         277.2  PushPop   TensorRT:Conv_45 + Add_46 + Relu_47                                                
+      0.0           43,138         10       4,313.8       2,347.5     1,898      18,973       5,219.4  PushPop   myelin-exec:Gemm_19_myl0_2                                                         
+      0.0           43,136         15       2,875.7       2,926.0     2,339       3,645         418.2  PushPop   TensorRT:Conv_0 + Add_4 + Relu_5                                                   
+      0.0           41,036         20       2,051.8       1,999.5     1,824       2,767         221.3  PushPop   TensorRT:Conv_43 + Relu_44                                                         
+      0.0           40,770         10       4,077.0       4,092.5     3,319       4,920         524.7  PushPop   TensorRT:Conv_9                                                                    
+      0.0           40,759         15       2,717.3       2,403.0     2,032       3,805         573.9  PushPop   TensorRT:Conv_41 + Relu_42                                                         
+      0.0           40,598         15       2,706.5       2,247.0     1,863       4,345         866.7  PushPop   TensorRT:Conv_14 + Relu_15                                                         
+      0.0           39,432         15       2,628.8       2,194.0     1,923       3,980         816.5  PushPop   TensorRT:Conv_21 + Relu_22                                                         
+      0.0           38,978         15       2,598.5       2,601.0     2,175       3,049         209.9  PushPop   TensorRT:Conv_23 + Add_24 + Relu_25                                                
+      0.0           38,890         15       2,592.7       2,566.0     2,186       3,638         359.3  PushPop   TensorRT:Conv_3                                                                    
+      0.0           38,725          5       7,745.0       4,499.0     3,772      21,932       7,941.3  PushPop   TensorRT:585 copy                                                                  
+      0.0           38,280         15       2,552.0       2,488.0     2,156       2,954         266.4  PushPop   TensorRT:Conv_16 + Add_17 + Relu_18                                                
+      0.0           36,731         10       3,673.1       3,611.5     3,458       4,001         215.8  PushPop   TensorRT:Conv_121                                                                  
+      0.0           36,361         15       2,424.1       2,397.0     2,003       2,933         282.3  PushPop   TensorRT:Conv_19 + Relu_20                                                         
+      0.0           36,286         10       3,628.6       2,468.5     2,187       7,981       2,090.4  PushPop   myelin-exec:Gemm_17+Gemm_4_myl0_1                                                  
+      0.0           35,604         10       3,560.4       3,304.5     2,855       4,604         667.3  PushPop   TensorRT:Conv_106 + Relu_107                                                       
+      0.0           34,036         10       3,403.6       2,698.5     2,442       5,975       1,356.1  PushPop   TensorRT:Softmax_76                                                                
+      0.0           33,247         10       3,324.7       2,288.0     2,130      11,121       2,770.6  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_65 + Relu_66             
+      0.0           33,014         10       3,301.4       2,786.0     2,505       4,715         915.8  PushPop   TensorRT:Conv_26 + Relu_27                                                         
+      0.0           32,476         10       3,247.6       2,397.5     2,155       5,675       1,453.0  PushPop   TensorRT:Conv_63 + Relu_64                                                         
+      0.0           31,061         10       3,106.1       2,610.0     2,436       4,783         940.5  PushPop   TensorRT:Conv_54 + Relu_55                                                         
+      0.0           30,917         10       3,091.7       2,863.5     2,419       4,379         708.6  PushPop   TensorRT:Conv_9 + Add_10 + Relu_11                                                 
+      0.0           30,825         10       3,082.5       2,649.0     2,195       4,575         950.2  PushPop   TensorRT:Conv_8                                                                    
+      0.0           30,763         10       3,076.3       2,571.5     2,234       5,328       1,018.8  PushPop   TensorRT:Conv_29                                                                   
+      0.0           30,573         10       3,057.3       2,175.0     1,786       8,550       2,071.1  PushPop   TensorRT:Resize_128                                                                
+      0.0           29,360         10       2,936.0       2,925.5     2,709       3,200         169.7  PushPop   TensorRT:Conv_113 + Relu_114                                                       
+      0.0           28,718         10       2,871.8       2,553.5     2,307       4,933         778.7  PushPop   TensorRT:Conv_31                                                                   
+      0.0           28,592         10       2,859.2       2,724.0     2,598       3,671         331.8  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_93 + Relu_94             
+      0.0           28,536         10       2,853.6       2,572.5     2,287       4,065         606.8  PushPop   TensorRT:Conv_16                                                                   
+      0.0           28,413         10       2,841.3       2,483.0     2,156       4,119         746.0  PushPop   TensorRT:Conv_30                                                                   
+      0.0           28,242         10       2,824.2       2,570.5     2,378       3,969         535.4  PushPop   TensorRT:Conv_103                                                                  
+      0.0           27,641         10       2,764.1       2,562.5     2,453       3,687         422.3  PushPop   TensorRT:Conv_88 + Add_89 + Relu_90                                                
+      0.0           27,348         10       2,734.8       2,556.5     2,111       4,054         634.8  PushPop   TensorRT:Conv_98 + Relu_99                                                         
+      0.0           26,638         10       2,663.8       2,254.5     2,061       4,006         755.9  PushPop   TensorRT:Conv_11 + Relu_12                                                         
+      0.0           26,514         10       2,651.4       2,581.0     2,500       3,087         178.8  PushPop   TensorRT:Conv_67 + Add_68 + Relu_69                                                
+      0.0           26,464         10       2,646.4       2,330.5     2,096       3,664         601.2  PushPop   TensorRT:Conv_100 + Relu_101                                                       
+      0.0           26,329         10       2,632.9       2,501.5     2,346       3,777         427.6  PushPop   TensorRT:Conv_60                                                                   
+      0.0           26,208         10       2,620.8       2,581.5     2,418       3,009         185.7  PushPop   TensorRT:Conv_74 + Add_75 + Relu_76                                                
+      0.0           25,826         10       2,582.6       2,426.5     2,327       3,488         349.5  PushPop   TensorRT:Conv_95 + Add_96 + Relu_97                                                
+      0.0           25,419         10       2,541.9       2,375.5     2,255       4,205         589.6  PushPop   TensorRT:Conv_38 + Add_39 + Relu_40                                                
+      0.0           25,378         10       2,537.8       2,136.5     1,858       4,284         809.8  PushPop   TensorRT:GlobalAveragePool_56                                                      
+      0.0           25,113         10       2,511.3       2,081.0     1,819       3,834         735.3  PushPop   TensorRT:Resize_65                                                                 
+      0.0           24,971         10       2,497.1       2,012.0     1,601       4,336       1,061.0  PushPop   myelin-exec:__myl_ReshMulAdd_myl0_0                                                
+      0.0           24,906         10       2,490.6       2,434.0     2,304       2,874         185.7  PushPop   TensorRT:Conv_81 + Add_82 + Relu_83                                                
+      0.0           24,801         10       2,480.1       2,264.0     2,148       4,174         616.6  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 1 to Conv_59 + Add_61 + Relu_62    
+      0.0           24,332         10       2,433.2       2,364.5     2,163       2,814         226.7  PushPop   TensorRT:Conv_55 + Relu_56                                                         
+      0.0           24,299         10       2,429.9       2,347.0     2,027       3,768         512.9  PushPop   TensorRT:Conv_52 + Add_53 + Relu_54                                                
+      0.0           24,070         10       2,407.0       2,372.5     2,130       2,742         217.2  PushPop   TensorRT:Conv_34 + Relu_35                                                         
+      0.0           23,635         10       2,363.5       2,378.5     2,171       2,580         119.3  PushPop   TensorRT:Conv_102 + Add_104 + Relu_105                                             
+      0.0           23,415         10       2,341.5       2,200.5     2,086       3,532         428.4  PushPop   TensorRT:Reformatting CopyNode for Output Tensor 0 to Conv_45 + Add_46 + Relu_47   
+      0.0           23,038         10       2,303.8       2,267.5     2,043       2,846         239.3  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_79 + Relu_80             
+      0.0           22,760         10       2,276.0       2,165.5     2,032       2,833         270.1  PushPop   TensorRT:Conv_52 + Relu_53                                                         
+      0.0           22,657         10       2,265.7       2,208.0     2,147       2,637         147.3  PushPop   TensorRT:219 copy                                                                  
+      0.0           22,518         10       2,251.8       2,126.0     2,058       3,152         329.9  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_74 + Add_75 + Relu_76    
+      0.0           22,481         10       2,248.1       2,134.0     1,961       3,132         346.1  PushPop   TensorRT:Conv_117 + Add_118 + Relu_119                                             
+      0.0           22,402         10       2,240.2       2,092.0     1,921       3,037         343.7  PushPop   TensorRT:Conv_32 + Relu_33                                                         
+      0.0           22,326         10       2,232.6       2,210.5     2,111       2,448         110.9  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_108 + Relu_109           
+      0.0           22,017         10       2,201.7       2,057.0     1,967       3,202         366.0  PushPop   TensorRT:Reformatting CopyNode for Output Tensor 0 to Resize_128                   
+      0.0           22,001         10       2,200.1       2,147.0     2,026       2,510         185.1  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_72 + Relu_73             
+      0.0           21,910         10       2,191.0       2,039.0     1,917       3,496         474.5  PushPop   TensorRT:Conv_65 + Relu_66                                                         
+      0.0           21,898         10       2,189.8       2,145.0     2,025       2,776         217.7  PushPop   TensorRT:224 copy                                                                  
+      0.0           21,883         10       2,188.3       2,167.0     1,952       2,630         204.3  PushPop   TensorRT:Conv_110 + Add_111 + Relu_112                                             
+      0.0           21,830         10       2,183.0       2,035.5     1,745       3,033         462.4  PushPop   TensorRT:Conv_67 + Relu_68                                                         
+      0.0           21,815         10       2,181.5       2,115.5     2,010       2,642         187.7  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_67 + Add_68 + Relu_69    
+      0.0           21,810         10       2,181.0       2,142.5     2,079       2,433         115.5  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_110 + Add_111 + Relu_112 
+      0.0           21,734         10       2,173.4       2,160.0     2,104       2,263          56.3  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Resize_128                    
+      0.0           21,725         10       2,172.5       2,175.0     1,989       2,353         124.2  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_86 + Relu_87             
+      0.0           21,645         10       2,164.5       2,080.5     1,921       3,267         394.5  PushPop   TensorRT:Conv_72 + Relu_73                                                         
+      0.0           21,567         10       2,156.7       2,005.5     1,774       3,475         498.1  PushPop   TensorRT:Conv_70 + Relu_71                                                         
+      0.0           21,535         10       2,153.5       2,013.5     1,936       3,043         357.5  PushPop   TensorRT:Conv_108 + Relu_109                                                       
+      0.0           21,479         10       2,147.9       2,127.5     1,927       2,547         179.4  PushPop   TensorRT:Conv_2 + Relu_3                                                           
+      0.0           21,427         10       2,142.7       2,141.5     2,024       2,235          65.7  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_130                      
+      0.0           21,266         35         607.6         390.0       166       2,152         482.6  StartEnd  myelin-exec:myelinGraphUnload                                                      
+      0.0           21,229         10       2,122.9       2,135.0     1,912       2,341         130.9  PushPop   TensorRT:Conv_115 + Relu_116                                                       
+      0.0           21,223         10       2,122.3       2,092.0     2,008       2,377         106.1  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_88 + Add_89 + Relu_90    
+      0.0           21,186         10       2,118.6       2,049.5     1,957       2,454         152.4  PushPop   TensorRT:Conv_40 + Add_41 + Relu_42                                                
+      0.0           21,087         10       2,108.7       2,080.0     1,979       2,427         130.8  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_117 + Add_118 + Relu_119 
+      0.0           21,065         10       2,106.5       2,086.5     2,030       2,293          72.4  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_81 + Add_82 + Relu_83    
+      0.0           21,058         10       2,105.8       2,103.0     1,864       2,477         208.4  PushPop   TensorRT:Conv_86 + Relu_87                                                         
+      0.0           21,023         10       2,102.3       2,042.0     1,822       2,565         239.2  PushPop   TensorRT:Conv_34                                                                   
+      0.0           21,010         10       2,101.0       2,092.0     2,022       2,219          52.2  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_115 + Relu_116           
+      0.0           20,910         10       2,091.0       2,074.5     1,926       2,327         150.6  PushPop   TensorRT:Conv_13                                                                   
+      0.0           20,836         10       2,083.6       2,089.0     1,848       2,295         140.8  PushPop   TensorRT:Conv_130                                                                  
+      0.0           20,508         10       2,050.8       2,100.5     1,739       2,297         213.3  PushPop   TensorRT:Conv_24 + Relu_25                                                         
+      0.0           20,462         10       2,046.2       1,908.5     1,733       2,893         364.0  PushPop   TensorRT:Conv_120 + Add_129                                                        
+      0.0           20,450         10       2,045.0       2,025.5     1,817       2,359         165.3  PushPop   TensorRT:Conv_79 + Relu_80                                                         
+      0.0           20,417         10       2,041.7       2,090.5     1,877       2,226         128.5  PushPop   TensorRT:Conv_36 + Relu_37                                                         
+      0.0           20,389          5       4,077.8       3,986.0     3,447       5,351         767.7  PushPop   myelin-exec:MatMul_46_myl35_2                                                      
+      0.0           20,328         10       2,032.8       2,022.0     1,977       2,133          50.6  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_95 + Add_96 + Relu_97    
+      0.0           20,325         10       2,032.5       1,954.5     1,817       2,645         270.1  PushPop   TensorRT:Conv_26                                                                   
+      0.0           20,229         10       2,022.9       2,004.5     1,842       2,318         166.2  PushPop   TensorRT:Conv_38 + Relu_39                                                         
+      0.0           20,051         10       2,005.1       2,025.0     1,828       2,271         129.5  PushPop   TensorRT:Conv_93 + Relu_94                                                         
+      0.0           19,809         10       1,980.9       2,012.5     1,800       2,147         136.6  PushPop   TensorRT:Conv_77 + Relu_78                                                         
+      0.0           19,600         10       1,960.0       1,859.0     1,713       2,653         293.5  PushPop   myelin-exec:Gemm_6_myl0_3                                                          
+      0.0           19,211         10       1,921.1       1,920.0     1,727       2,083         105.2  PushPop   TensorRT:Conv_91 + Relu_92                                                         
+      0.0           19,149         10       1,914.9       1,942.0     1,678       2,197         166.0  PushPop   TensorRT:Conv_84 + Relu_85                                                         
+      0.0           18,733         10       1,873.3       1,788.0     1,659       2,164         198.5  PushPop   TensorRT:Conv_69                                                                   
+      0.0           18,717         10       1,871.7       1,764.5     1,542       2,375         331.5  PushPop   myelin-exec:__myl_NegExpAddDivMul_myl9_0                                           
+      0.0           18,206         10       1,820.6       1,546.0     1,498       2,748         486.3  PushPop   myelin-exec:__myl_NegExpAddDivMul_myl8_0                                           
+      0.0           17,699          5       3,539.8       3,438.0     2,695       4,398         688.6  PushPop   TensorRT:Conv_8 + Add_10 + Relu_11                                                 
+      0.0           17,049          5       3,409.8       3,216.0     3,138       3,759         319.5  PushPop   TensorRT:Conv_20                                                                   
+      0.0           16,821          5       3,364.2       3,324.0     3,079       3,767         260.0  PushPop   TensorRT:Conv_14 + Add_15 + Relu_16                                                
+      0.0           16,539          5       3,307.8       3,040.0     2,823       4,153         542.7  PushPop   TensorRT:Conv_18 + Relu_19                                                         
+      0.0           15,502          5       3,100.4       2,723.0     2,630       4,225         673.8  PushPop   TensorRT:636 copy                                                                  
+      0.0           14,740         35         421.1         190.0        72       2,147         513.0  StartEnd  myelin-exec:myelinGraphLoad                                                        
+      0.0           14,691          5       2,938.2       2,920.0     2,747       3,206         170.1  PushPop   TensorRT:Conv_6 + Add_10 + Relu_11                                                 
+      0.0           14,516          5       2,903.2       2,607.0     2,552       3,829         540.7  PushPop   TensorRT:Conv_30 + Add_31 + Relu_32                                                
+      0.0           14,390          5       2,878.0       2,525.0     2,307       4,475         912.3  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 1 to Conv_17 + Add_21 + Relu_22    
+      0.0           13,968          5       2,793.6       2,862.0     2,544       3,023         206.4  PushPop   TensorRT:Conv_7 + Relu_8                                                           
+      0.0           13,633          5       2,726.6       2,731.0     2,467       3,003         193.2  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_20                       
+      0.0           13,557          5       2,711.4       2,690.0     2,618       2,845          86.5  PushPop   TensorRT:Conv_25 + Add_26 + Relu_27                                                
+      0.0           13,432          5       2,686.4       2,540.0     2,183       3,705         622.2  PushPop   TensorRT:Resize_38                                                                 
+      0.0           12,924          5       2,584.8       2,516.0     2,411       2,914         199.0  PushPop   TensorRT:Conv_23 + Relu_24                                                         
+      0.0           12,783          5       2,556.6       2,573.0     2,193       2,871         258.2  PushPop   TensorRT:Reformatting CopyNode for Output Tensor 0 to Conv_17 + Add_21 + Relu_22   
+      0.0           12,714          5       2,542.8       2,540.0     2,366       2,873         204.1  PushPop   TensorRT:Conv_17 + Add_21 + Relu_22                                                
+      0.0           12,703          4       3,175.8       2,709.0     1,861       5,424       1,553.8  StartEnd  myelinBinaryGraphCreate                                                            
+      0.0           12,660          5       2,532.0       2,590.0     2,313       2,671         141.5  PushPop   myelin-exec:MatMul_49_myl35_4                                                      
+      0.0           12,615          5       2,523.0       2,458.0     2,321       2,878         217.6  PushPop   TensorRT:Conv_43                                                                   
+      0.0           12,534          5       2,506.8       2,526.0     2,348       2,763         169.4  PushPop   TensorRT:Conv_33 + Relu_34                                                         
+      0.0           12,374          5       2,474.8       2,495.0     2,387       2,558          67.5  PushPop   TensorRT:641 copy                                                                  
+      0.0           12,012          5       2,402.4       2,355.0     2,221       2,595         170.6  PushPop   myelin-exec:__myl_AddExpLog1IsinSele_myl35_3                                       
+      0.0           12,008          5       2,401.6       2,367.0     2,213       2,639         181.4  PushPop   myelin-exec:__myl_Tran_myl35_1                                                     
+      0.0           11,971          5       2,394.2       2,407.0     2,101       2,675         215.3  PushPop   myelin-exec:__myl_Relu_myl35_0                                                     
+      0.0           11,292          5       2,258.4       2,187.0     1,994       2,617         238.8  PushPop   myelin-exec:__myl_Add_myl35_5                                                      
+      0.0           10,943          5       2,188.6       2,192.0     2,120       2,257          55.8  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Resize_39                     
+      0.0           10,431          5       2,086.2       2,165.0     1,874       2,319         194.7  PushPop   TensorRT:Resize_39                                                                 
+      0.0            9,165         15         611.0         366.0       209       2,914         721.9  PushPop   TensorRT:Reshape_0                                                                 
+      0.0            7,702         35         220.1         189.0        96         691         127.0  StartEnd  myelin-exec:myelinTensorGetInputMemoryBatch                                        
+      0.0            6,893         35         196.9         157.0        77       1,131         183.7  StartEnd  myelin-exec:myelinTensorGetOutputMemoryBatch                                       
+      0.0            4,218         35         120.5          77.0        62         940         148.7  StartEnd  myelin-exec:myelinTensorSetInputMemoryBatch                                        
+      0.0            3,855         10         385.5         400.5       250         545          95.8  PushPop   TensorRT:Reformatting CopyNode for Network Input bev_pool                          
+      0.0            3,644          5         728.8         433.0       308       2,103         771.3  PushPop   TensorRT:Reformatting CopyNode for Network Input bev_feat                          
+      0.0            3,606         10         360.6         347.0       258         468          78.2  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_70 + Relu_71             
+      0.0            3,545         35         101.3          77.0        63         293          53.5  StartEnd  myelin-exec:myelinTensorSetOutputMemoryBatch                                       
+      0.0            3,374         10         337.4         330.5       218         529         115.7  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_63 + Relu_64             
+      0.0            3,187         10         318.7         295.0       242         497          80.4  PushPop   TensorRT:Reformatting CopyNode for Output Tensor 0 to Conv_95 + Add_96 + Relu_97   
+      0.0            2,684         10         268.4         216.5       191         604         127.2  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_59 + Add_61 + Relu_62    
+      0.0            2,589         10         258.9         259.0       193         323          41.1  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_84 + Relu_85             
+      0.0            2,439         10         243.9         210.5       181         482          93.2  PushPop   TensorRT:ONNXTRT_ShapeShuffle_75 + Reshape_93                                      
+      0.0            2,394         10         239.4         211.0       173         411          77.4  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_77 + Relu_78             
+      0.0            2,303         10         230.3         209.5       185         413          69.2  PushPop   TensorRT:Reshape_147                                                               
+      0.0            2,276         10         227.6         200.0       165         328          62.7  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_91 + Relu_92             
+      0.0            2,130         10         213.0         198.0       176         280          41.4  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_54 + Relu_55             
+      0.0            2,038         10         203.8         196.5       181         290          31.0  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_52 + Relu_53             
+      0.0            1,955         10         195.5         183.5       174         273          31.8  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_50 + Relu_51             
+      0.0            1,855         10         185.5         174.5       169         271          31.0  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_48 + Relu_49             
+      0.0            1,539          5         307.8         304.0       264         364          36.1  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_28 + Relu_29             
+      0.0            1,462          5         292.4         289.0       288         303           6.2  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_33 + Relu_34             
+      0.0            1,341          5         268.2         252.0       202         399          80.8  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_25 + Add_26 + Relu_27    
+      0.0            1,275          5         255.0         244.0       231         292          26.4  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_35 + Add_36 + Relu_37    
+      0.0            1,227          4         306.8         200.5       139         687         256.9  StartEnd  myelin-exec:myelinGraphResolveShapes                                               
+      0.0              994          5         198.8         194.0       177         233          21.8  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 0 to Conv_30 + Add_31 + Relu_32    
+      0.0              900          5         180.0         176.0       162         220          23.6  PushPop   TensorRT:Reformatting CopyNode for Input Tensor 1 to Conv_25 + Add_26 + Relu_27    
+

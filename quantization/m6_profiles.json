@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "main_ref": {
+      "description": "INT8 image encoders; all downstream segments remain FP16",
+      "int8_segments": ["main_encoder", "stereo_ref"],
+      "segments": {
+        "main_encoder": {
+          "nodes_to_exclude": ["Conv_1", "Conv_130"]
+        },
+        "stereo_ref": {
+          "nodes_to_exclude": ["Conv_1", "Conv_23"]
+        }
+      }
+    },
+    "depthnet_rollback": {
+      "description": "Quantize only interior DepthNet convolution blocks",
+      "int8_segments": ["depthnet"],
+      "segments": {
+        "depthnet": {
+          "nodes_to_quantize": [
+            "Conv_11", "Conv_13", "Conv_16", "Conv_24", "Conv_26",
+            "Conv_29", "Conv_30", "Conv_32", "Conv_34", "Conv_35",
+            "Conv_38", "Conv_40", "Conv_43", "Conv_45", "Conv_48",
+            "Conv_50", "Conv_52", "Conv_54", "Conv_57"
+          ],
+          "nodes_to_exclude": ["Conv_2", "Conv_67", "Conv_69"]
+        }
+      }
+    },
+    "preprocess_rollback": {
+      "description": "Keep preprocess input/output convolutions FP16",
+      "int8_segments": ["preprocess"],
+      "segments": {
+        "preprocess": {
+          "nodes_to_quantize": ["Conv_1"],
+          "nodes_to_exclude": ["Conv_0", "Conv_3"]
+        }
+      }
+    },
+    "bev_encoder_rollback": {
+      "description": "Quantize BEV encoder only; keep stem, final head and predictor FP16",
+      "int8_segments": ["bev_occ"],
+      "segments": {
+        "bev_occ": {
+          "nodes_to_quantize": [
+            "Conv_1", "Conv_3", "Conv_6", "Conv_7", "Conv_9",
+            "Conv_12", "Conv_14", "Conv_17", "Conv_18", "Conv_20",
+            "Conv_23", "Conv_25", "Conv_28", "Conv_30", "Conv_33",
+            "Conv_35"
+          ],
+          "nodes_to_exclude": [
+            "Conv_0", "Conv_41", "Conv_43", "MatMul_46", "MatMul_49"
+          ]
+        }
+      }
+    },
+    "main_ref_depthnet": {
+      "description": "Image encoders plus rollback-safe DepthNet interior",
+      "int8_segments": ["main_encoder", "stereo_ref", "depthnet"],
+      "segments": {}
+    },
+    "main_ref_preprocess": {
+      "description": "Image encoders plus preprocess middle convolution",
+      "int8_segments": ["main_encoder", "stereo_ref", "preprocess"],
+      "segments": {}
+    },
+    "main_ref_bev_encoder": {
+      "description": "Image encoders plus rollback-safe BEV encoder",
+      "int8_segments": ["main_encoder", "stereo_ref", "bev_occ"],
+      "segments": {}
+    }
+  }
+}

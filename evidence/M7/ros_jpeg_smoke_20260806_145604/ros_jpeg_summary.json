@@ -1,0 +1,9 @@
+{
+  "milestone": "M7",
+  "mode": "ros_jpeg_smoke",
+  "infer_ok_ros_jpeg": 7,
+  "input_mode": "ros_jpeg",
+  "note": "Images from ROS CompressedImage (3 packs); calib from hybrid_io dump.",
+  "pass": true,
+  "evidence_dir": "/home/q/test/OccuDeploy/evidence/M7/ros_jpeg_smoke_20260806_145604"
+}

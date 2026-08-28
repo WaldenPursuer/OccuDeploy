@@ -1,0 +1,12 @@
+{
+  "device": "NVIDIA GeForce RTX 4090",
+  "case": "/home/q/test/OccuDeploy/tests/golden/real_val_median",
+  "P": 271918, "I": 163771, "C": 32,
+  "variants": {
+    "atomic_fp32": {"max_abs_err": 4.768372e-07, "pass": true, "mean_ms": 0.060459, "p50_ms": 0.060416, "p95_ms": 0.060640, "p99_ms": 0.061665},
+    "segment_fp32": {"max_abs_err": 4.768372e-07, "pass": true, "mean_ms": 0.059739, "p50_ms": 0.059392, "p95_ms": 0.060416, "p99_ms": 0.060577},
+    "atomic_fp16": {"max_abs_err": 1.470089e-03, "pass": true, "mean_ms": 0.057718, "p50_ms": 0.057600, "p95_ms": 0.058368, "p99_ms": 0.058464},
+    "segment_fp16": {"max_abs_err": 1.470089e-03, "pass": true, "mean_ms": 0.057696, "p50_ms": 0.057600, "p95_ms": 0.058368, "p99_ms": 0.058368}
+  },
+  "warmup": 50, "iters": 200
+}

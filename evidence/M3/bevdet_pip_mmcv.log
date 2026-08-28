@@ -1,0 +1,31 @@
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Looking in links: https://download.openmmlab.com/mmcv/dist/cu113/torch1.10.0/index.html
+Collecting mmcv-full==1.5.3
+  Downloading https://download.openmmlab.com/mmcv/dist/cu113/torch1.10.0/mmcv_full-1.5.3-cp38-cp38-manylinux1_x86_64.whl (48.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 48.5/48.5 MB 1.7 MB/s eta 0:00:00
+
+Collecting addict (from mmcv-full==1.5.3)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/6a/00/b08f23b7d7e1e14ce01419a467b583edbb93c6cdb8654e54a9cc579cd61f/addict-2.4.0-py3-none-any.whl (3.8 kB)
+Requirement already satisfied: numpy in /home/q/miniconda3/envs/bevdet/lib/python3.8/site-packages (from mmcv-full==1.5.3) (1.24.4)
+Collecting packaging (from mmcv-full==1.5.3)
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/df/b2/87e62e8c3e2f4b32e5fe99e0b86d576da1312593b39f47d8ceef365e95ed/packaging-26.2-py3-none-any.whl (100 kB)
+Requirement already satisfied: Pillow in /home/q/miniconda3/envs/bevdet/lib/python3.8/site-packages (from mmcv-full==1.5.3) (10.4.0)
+Collecting pyyaml (from mmcv-full==1.5.3)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/25/a2/b725b61ac76a75583ae7104b3209f75ea44b13cfd026aa535ece22b7f22e/PyYAML-6.0.3-cp38-cp38-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (806 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 806.0/806.0 kB 2.8 MB/s eta 0:00:00
+
+Collecting yapf (from mmcv-full==1.5.3)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/37/81/6acd6601f61e31cfb8729d3da6d5df966f80f374b78eff83760714487338/yapf-0.43.0-py3-none-any.whl (256 kB)
+Collecting opencv-python>=3 (from mmcv-full==1.5.3)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/cf/4c/c73f828fdbcd37eaf21d08fa852544a3ca7c2dbb3ea76873d64f2ea413d1/opencv_python-5.0.0.93-cp37-abi3-manylinux_2_28_x86_64.whl (73.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.8/73.8 MB 2.0 MB/s eta 0:00:00
+
+Collecting platformdirs>=3.5.1 (from yapf->mmcv-full==1.5.3)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/3c/a6/bc1012356d8ece4d66dd75c4b9fc6c1f6650ddd5991e421177d9f8f671be/platformdirs-4.3.6-py3-none-any.whl (18 kB)
+Collecting tomli>=2.0.1 (from yapf->mmcv-full==1.5.3)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/7b/61/cceae43728b7de99d9b847560c262873a1f6c98202171fd5ed62640b494b/tomli-2.4.1-py3-none-any.whl (14 kB)
+Installing collected packages: addict, tomli, pyyaml, platformdirs, packaging, opencv-python, yapf, mmcv-full
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+generate-parameter-library-py 0.5.0 requires jinja2, which is not installed.
+generate-parameter-library-py 0.5.0 requires typeguard, which is not installed.
+Successfully installed addict-2.4.0 mmcv-full-1.5.3 opencv-python-5.0.0.93 packaging-26.2 platformdirs-4.3.6 pyyaml-6.0.3 tomli-2.4.1 yapf-0.43.0

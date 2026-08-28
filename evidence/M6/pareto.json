@@ -1,0 +1,675 @@
+{
+  "stamp": "2026-08-05T19:34:02.747327",
+  "validation_samples": 8,
+  "max_miou_drop": 1.0,
+  "safe_segment_drop": 0.25,
+  "safe_int8_segments": [
+    "main_encoder",
+    "stereo_ref"
+  ],
+  "mixed_precision_map": {
+    "main_encoder": "int8_secondary",
+    "stereo_ref": "int8_secondary",
+    "depthnet": "fp16",
+    "preprocess": "fp16",
+    "bev_occ": "fp16"
+  },
+  "sensitivity": {
+    "main_encoder": {
+      "miou_drop": -0.06361489218518557,
+      "argmax_agreement_mean": 0.975222,
+      "l0_p50_ms": 28.9542
+    },
+    "stereo_ref": {
+      "miou_drop": 0.027948263680695362,
+      "argmax_agreement_mean": 0.992361,
+      "l0_p50_ms": 29.2112
+    },
+    "depthnet": {
+      "miou_drop": 2.226083692957257,
+      "argmax_agreement_mean": 0.950712,
+      "l0_p50_ms": 28.5292
+    },
+    "preprocess": {
+      "miou_drop": 8.498781005209388,
+      "argmax_agreement_mean": 0.52346,
+      "l0_p50_ms": 28.7769
+    },
+    "bev_occ": {
+      "miou_drop": 9.25625751610898,
+      "argmax_agreement_mean": 0.498334,
+      "l0_p50_ms": 28.1805
+    }
+  },
+  "pareto_front": [
+    "fp16",
+    "sensitivity_main_encoder"
+  ],
+  "profiles": {
+    "fp32": {
+      "name": "fp32",
+      "engines_dir": "/home/q/test/OccuDeploy/export/engines/m6_profiles/fp32",
+      "engine_bytes": 186022880,
+      "summed_engine_device_memory_bytes": 1819898368,
+      "power_watts": null,
+      "power_status": "N/A until Jetson hardware measurement",
+      "l0_ms": {
+        "p50": 64.0927,
+        "p95": 65.0688,
+        "p99": 65.1421
+      },
+      "l1_ms": {
+        "p50": 68.1707,
+        "p95": 68.1707,
+        "p99": 68.1707
+      },
+      "l2_ms": {
+        "p50": 132.859,
+        "p95": 132.859,
+        "p99": 132.859
+      },
+      "logits_max_abs": 0.072401,
+      "argmax_agreement_mean": 0.99926,
+      "argmax_agreement_min": 0.999102,
+      "miou": 24.521514729759822,
+      "miou_drop": 0.0,
+      "per_class_iou": {
+        "others": 0.0,
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": null,
+        "car": 42.44396240057845,
+        "construction_vehicle": 3.5003431708991077,
+        "motorcycle": null,
+        "pedestrian": 29.756795422031473,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.0,
+        "driveable_surface": 86.27109733326081,
+        "other_flat": 0.2232142857142857,
+        "sidewalk": 50.929674099485425,
+        "terrain": 66.3993405956916,
+        "manmade": 52.46823578421163,
+        "vegetation": 35.830057854524576,
+        "free": 90.92033641667736
+      },
+      "pass": true,
+      "precision_gate_return_code": 0,
+      "runtime_json": "/home/q/test/OccuDeploy/evidence/M6/runtime/fp32.json",
+      "precision_json": "/home/q/test/OccuDeploy/evidence/M6/precision/fp32.json"
+    },
+    "fp16": {
+      "name": "fp16",
+      "engines_dir": "/home/q/test/OccuDeploy/export/engines/m6_profiles/fp16",
+      "engine_bytes": 196319072,
+      "summed_engine_device_memory_bytes": 975740928,
+      "power_watts": null,
+      "power_status": "N/A until Jetson hardware measurement",
+      "l0_ms": {
+        "p50": 28.7239,
+        "p95": 29.2509,
+        "p99": 29.3492
+      },
+      "l1_ms": {
+        "p50": 33.7396,
+        "p95": 33.7396,
+        "p99": 33.7396
+      },
+      "l2_ms": {
+        "p50": 100.312,
+        "p95": 100.312,
+        "p99": 100.312
+      },
+      "logits_max_abs": 0.66437,
+      "argmax_agreement_mean": 0.992536,
+      "argmax_agreement_min": 0.990142,
+      "miou": 24.508861626210944,
+      "miou_drop": 0.012653103548878164,
+      "per_class_iou": {
+        "others": 0.0,
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": null,
+        "car": 42.57784214337437,
+        "construction_vehicle": 3.3997252747252746,
+        "motorcycle": null,
+        "pedestrian": 30.10057471264368,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.0,
+        "driveable_surface": 86.26334777642815,
+        "other_flat": 0.2232142857142857,
+        "sidewalk": 50.84838533114395,
+        "terrain": 66.35151407037418,
+        "manmade": 52.23342839257147,
+        "vegetation": 35.63489240618887,
+        "free": 90.87705225096097
+      },
+      "pass": true,
+      "precision_gate_return_code": 0,
+      "runtime_json": "/home/q/test/OccuDeploy/evidence/M6/runtime/fp16.json",
+      "precision_json": "/home/q/test/OccuDeploy/evidence/M6/precision/fp16.json"
+    },
+    "int8_minmax": {
+      "name": "int8_minmax",
+      "engines_dir": "/home/q/test/OccuDeploy/export/engines/m6_profiles/int8_minmax",
+      "engine_bytes": 355695944,
+      "summed_engine_device_memory_bytes": 1351385088,
+      "power_watts": null,
+      "power_status": "N/A until Jetson hardware measurement",
+      "l0_ms": {
+        "p50": 29.4533,
+        "p95": 29.6116,
+        "p99": 29.7343
+      },
+      "l1_ms": {
+        "p50": 33.8338,
+        "p95": 33.8338,
+        "p99": 33.8338
+      },
+      "l2_ms": {
+        "p50": 100.719,
+        "p95": 100.719,
+        "p99": 100.719
+      },
+      "logits_max_abs": 15.9329,
+      "argmax_agreement_mean": 0.507032,
+      "argmax_agreement_min": 0.426344,
+      "miou": 13.764822196528625,
+      "miou_drop": 10.756692533231197,
+      "per_class_iou": {
+        "others": 0.0,
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": null,
+        "car": 31.993006993006993,
+        "construction_vehicle": 9.446153846153846,
+        "motorcycle": null,
+        "pedestrian": 14.952333166081285,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.0,
+        "driveable_surface": 59.37174687243174,
+        "other_flat": 0.5720823798627002,
+        "sidewalk": 11.15381330600393,
+        "terrain": 42.285835553773964,
+        "manmade": 14.772153708355578,
+        "vegetation": 21.925207122259348,
+        "free": 45.870209599143216
+      },
+      "pass": false,
+      "precision_gate_return_code": 1,
+      "runtime_json": "/home/q/test/OccuDeploy/evidence/M6/runtime/int8_minmax.json",
+      "precision_json": "/home/q/test/OccuDeploy/evidence/M6/precision/int8_minmax.json"
+    },
+    "int8_entropy_mixed": {
+      "name": "int8_entropy_mixed",
+      "engines_dir": "/home/q/test/OccuDeploy/export/engines/m6_profiles/int8_entropy_mixed",
+      "engine_bytes": 355698904,
+      "summed_engine_device_memory_bytes": 1351385088,
+      "power_watts": null,
+      "power_status": "N/A until Jetson hardware measurement",
+      "l0_ms": {
+        "p50": 29.3811,
+        "p95": 29.7913,
+        "p99": 29.8232
+      },
+      "l1_ms": {
+        "p50": 34.0692,
+        "p95": 34.0692,
+        "p99": 34.0692
+      },
+      "l2_ms": {
+        "p50": 100.31,
+        "p95": 100.31,
+        "p99": 100.31
+      },
+      "logits_max_abs": 16.1826,
+      "argmax_agreement_mean": 0.507101,
+      "argmax_agreement_min": 0.425641,
+      "miou": 13.79298885864286,
+      "miou_drop": 10.728525871116963,
+      "per_class_iou": {
+        "others": 0.0,
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": null,
+        "car": 31.977252843394577,
+        "construction_vehicle": 9.525277435265105,
+        "motorcycle": null,
+        "pedestrian": 14.69265367316342,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.0,
+        "driveable_surface": 59.357498586205004,
+        "other_flat": 0.5841121495327103,
+        "sidewalk": 11.237201365187714,
+        "terrain": 42.556653382696254,
+        "manmade": 14.766894563450725,
+        "vegetation": 22.19728888074739,
+        "free": 45.87639845208094
+      },
+      "pass": false,
+      "precision_gate_return_code": 1,
+      "runtime_json": "/home/q/test/OccuDeploy/evidence/M6/runtime/int8_entropy_mixed.json",
+      "precision_json": "/home/q/test/OccuDeploy/evidence/M6/precision/int8_entropy_mixed.json"
+    },
+    "sensitivity_main_encoder": {
+      "name": "sensitivity_main_encoder",
+      "engines_dir": "/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_main_encoder",
+      "engine_bytes": 146514952,
+      "summed_engine_device_memory_bytes": 1082793984,
+      "power_watts": null,
+      "power_status": "N/A until Jetson hardware measurement",
+      "l0_ms": {
+        "p50": 28.9542,
+        "p95": 29.4887,
+        "p99": 29.4923
+      },
+      "l1_ms": {
+        "p50": 33.3584,
+        "p95": 33.3584,
+        "p99": 33.3584
+      },
+      "l2_ms": {
+        "p50": 98.7067,
+        "p95": 98.7067,
+        "p99": 98.7067
+      },
+      "logits_max_abs": 1.79816,
+      "argmax_agreement_mean": 0.975222,
+      "argmax_agreement_min": 0.965848,
+      "miou": 24.585129621945008,
+      "miou_drop": -0.06361489218518557,
+      "per_class_iou": {
+        "others": 0.0,
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": null,
+        "car": 42.4597364568082,
+        "construction_vehicle": 3.560424512153372,
+        "motorcycle": null,
+        "pedestrian": 29.754385964912284,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.0,
+        "driveable_surface": 86.40864904151904,
+        "other_flat": 0.2232142857142857,
+        "sidewalk": 51.25840671150246,
+        "terrain": 66.82874604095106,
+        "manmade": 52.24194920572934,
+        "vegetation": 36.041432109885164,
+        "free": 90.94648279455222
+      },
+      "pass": true,
+      "precision_gate_return_code": 0,
+      "runtime_json": "/home/q/test/OccuDeploy/evidence/M6/runtime/sensitivity_main_encoder.json",
+      "precision_json": "/home/q/test/OccuDeploy/evidence/M6/precision/sensitivity_main_encoder.json"
+    },
+    "sensitivity_stereo_ref": {
+      "name": "sensitivity_stereo_ref",
+      "engines_dir": "/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_stereo_ref",
+      "engine_bytes": 169314376,
+      "summed_engine_device_memory_bytes": 1099014144,
+      "power_watts": null,
+      "power_status": "N/A until Jetson hardware measurement",
+      "l0_ms": {
+        "p50": 29.2112,
+        "p95": 29.5707,
+        "p99": 29.7324
+      },
+      "l1_ms": {
+        "p50": 34.3692,
+        "p95": 34.3692,
+        "p99": 34.3692
+      },
+      "l2_ms": {
+        "p50": 100.619,
+        "p95": 100.619,
+        "p99": 100.619
+      },
+      "logits_max_abs": 0.691728,
+      "argmax_agreement_mean": 0.992361,
+      "argmax_agreement_min": 0.990142,
+      "miou": 24.493566466079127,
+      "miou_drop": 0.027948263680695362,
+      "per_class_iou": {
+        "others": 0.0,
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": null,
+        "car": 42.50543084721217,
+        "construction_vehicle": 3.3653846153846154,
+        "motorcycle": null,
+        "pedestrian": 30.05738880918221,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.0,
+        "driveable_surface": 86.26509081680746,
+        "other_flat": 0.2232142857142857,
+        "sidewalk": 50.79071677962621,
+        "terrain": 66.32261803914575,
+        "manmade": 52.22863500451985,
+        "vegetation": 35.645017793594306,
+        "free": 90.87481269138054
+      },
+      "pass": true,
+      "precision_gate_return_code": 0,
+      "runtime_json": "/home/q/test/OccuDeploy/evidence/M6/runtime/sensitivity_stereo_ref.json",
+      "precision_json": "/home/q/test/OccuDeploy/evidence/M6/precision/sensitivity_stereo_ref.json"
+    },
+    "sensitivity_depthnet": {
+      "name": "sensitivity_depthnet",
+      "engines_dir": "/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_depthnet",
+      "engine_bytes": 192025344,
+      "summed_engine_device_memory_bytes": 975028224,
+      "power_watts": null,
+      "power_status": "N/A until Jetson hardware measurement",
+      "l0_ms": {
+        "p50": 28.5292,
+        "p95": 28.8565,
+        "p99": 29.1398
+      },
+      "l1_ms": {
+        "p50": 33.5509,
+        "p95": 33.5509,
+        "p99": 33.5509
+      },
+      "l2_ms": {
+        "p50": 100.052,
+        "p95": 100.052,
+        "p99": 100.052
+      },
+      "logits_max_abs": 6.24102,
+      "argmax_agreement_mean": 0.950712,
+      "argmax_agreement_min": 0.94305,
+      "miou": 22.295431036802565,
+      "miou_drop": 2.226083692957257,
+      "per_class_iou": {
+        "others": 0.0,
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": null,
+        "car": 41.113490364025694,
+        "construction_vehicle": 3.909465020576132,
+        "motorcycle": null,
+        "pedestrian": 15.549597855227882,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.0,
+        "driveable_surface": 85.75910343827071,
+        "other_flat": 0.6696428571428571,
+        "sidewalk": 44.292540483143085,
+        "terrain": 64.42515313092143,
+        "manmade": 47.242862729761434,
+        "vegetation": 31.469609672969245,
+        "free": 89.1451909099423
+      },
+      "pass": false,
+      "precision_gate_return_code": 1,
+      "runtime_json": "/home/q/test/OccuDeploy/evidence/M6/runtime/sensitivity_depthnet.json",
+      "precision_json": "/home/q/test/OccuDeploy/evidence/M6/precision/sensitivity_depthnet.json"
+    },
+    "sensitivity_preprocess": {
+      "name": "sensitivity_preprocess",
+      "engines_dir": "/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_preprocess",
+      "engine_bytes": 298662608,
+      "summed_engine_device_memory_bytes": 1037180928,
+      "power_watts": null,
+      "power_status": "N/A until Jetson hardware measurement",
+      "l0_ms": {
+        "p50": 28.7769,
+        "p95": 29.0365,
+        "p99": 29.0668
+      },
+      "l1_ms": {
+        "p50": 33.3726,
+        "p95": 33.3726,
+        "p99": 33.3726
+      },
+      "l2_ms": {
+        "p50": 100.082,
+        "p95": 100.082,
+        "p99": 100.082
+      },
+      "logits_max_abs": 16.8431,
+      "argmax_agreement_mean": 0.52346,
+      "argmax_agreement_min": 0.439053,
+      "miou": 16.022733724550434,
+      "miou_drop": 8.498781005209388,
+      "per_class_iou": {
+        "others": 0.0,
+        "barrier": null,
+        "bicycle": 0.0,
+        "bus": null,
+        "car": 25.092004014720644,
+        "construction_vehicle": 13.573250212524796,
+        "motorcycle": null,
+        "pedestrian": 25.60187903699354,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.0,
+        "driveable_surface": 60.8348301152522,
+        "other_flat": 0.5954465849387041,
+        "sidewalk": 15.96060786144834,
+        "terrain": 41.337074539465654,
+        "manmade": 15.932925358353542,
+        "vegetation": 25.390254420008624,
+        "free": 51.03470332893571
+      },
+      "pass": false,
+      "precision_gate_return_code": 1,
+      "runtime_json": "/home/q/test/OccuDeploy/evidence/M6/runtime/sensitivity_preprocess.json",
+      "precision_json": "/home/q/test/OccuDeploy/evidence/M6/precision/sensitivity_preprocess.json"
+    },
+    "sensitivity_bev_occ": {
+      "name": "sensitivity_bev_occ",
+      "engines_dir": "/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_bev_occ",
+      "engine_bytes": 334457912,
+      "summed_engine_device_memory_bytes": 1060331520,
+      "power_watts": null,
+      "power_status": "N/A until Jetson hardware measurement",
+      "l0_ms": {
+        "p50": 28.1805,
+        "p95": 28.5522,
+        "p99": 28.5833
+      },
+      "l1_ms": {
+        "p50": 32.5616,
+        "p95": 32.5616,
+        "p99": 32.5616
+      },
+      "l2_ms": {
+        "p50": 99.6611,
+        "p95": 99.6611,
+        "p99": 99.6611
+      },
+      "logits_max_abs": 15.4807,
+      "argmax_agreement_mean": 0.498334,
+      "argmax_agreement_min": 0.419944,
+      "miou": 15.265257213650843,
+      "miou_drop": 9.25625751610898,
+      "per_class_iou": {
+        "others": null,
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": null,
+        "car": 27.36997417926964,
+        "construction_vehicle": 7.788461538461538,
+        "motorcycle": null,
+        "pedestrian": 24.1866175567833,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.0,
+        "driveable_surface": 61.91762790536561,
+        "other_flat": 1.5761821366024518,
+        "sidewalk": 8.889269504153464,
+        "terrain": 45.70757486788021,
+        "manmade": 14.846162249808817,
+        "vegetation": 21.43173105278679,
+        "free": 43.034154631863885
+      },
+      "pass": false,
+      "precision_gate_return_code": 1,
+      "runtime_json": "/home/q/test/OccuDeploy/evidence/M6/runtime/sensitivity_bev_occ.json",
+      "precision_json": "/home/q/test/OccuDeploy/evidence/M6/precision/sensitivity_bev_occ.json"
+    },
+    "mixed_safe": {
+      "name": "mixed_safe",
+      "engines_dir": "/home/q/test/OccuDeploy/export/engines/m6_profiles/mixed_safe",
+      "engine_bytes": 119510256,
+      "summed_engine_device_memory_bytes": 1206067200,
+      "power_watts": null,
+      "power_status": "N/A until Jetson hardware measurement",
+      "l0_ms": {
+        "p50": 29.4765,
+        "p95": 29.7284,
+        "p99": 29.7377
+      },
+      "l1_ms": {
+        "p50": 34.5421,
+        "p95": 34.5421,
+        "p99": 34.5421
+      },
+      "l2_ms": {
+        "p50": 101.17,
+        "p95": 101.17,
+        "p99": 101.17
+      },
+      "logits_max_abs": 1.81379,
+      "argmax_agreement_mean": 0.975252,
+      "argmax_agreement_min": 0.965848,
+      "miou": 24.58228126401344,
+      "miou_drop": -0.060766534253616555,
+      "per_class_iou": {
+        "others": 0.0,
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": null,
+        "car": 42.2936449963477,
+        "construction_vehicle": 3.5616438356164384,
+        "motorcycle": null,
+        "pedestrian": 29.82456140350877,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.0,
+        "driveable_surface": 86.41459381870378,
+        "other_flat": 0.2232142857142857,
+        "sidewalk": 51.27547483709968,
+        "terrain": 66.82652628761349,
+        "manmade": 52.23547464602078,
+        "vegetation": 36.07908484957665,
+        "free": 90.94775917404586
+      },
+      "pass": true,
+      "precision_gate_return_code": 0,
+      "runtime_json": "/home/q/test/OccuDeploy/evidence/M6/runtime/mixed_safe.json",
+      "precision_json": "/home/q/test/OccuDeploy/evidence/M6/precision/mixed_safe.json"
+    },
+    "ptq_head_demo": {
+      "name": "ptq_head_demo",
+      "engines_dir": "/home/q/test/OccuDeploy/export/engines/m6_profiles/ptq_head_demo",
+      "engine_bytes": 204732136,
+      "summed_engine_device_memory_bytes": 1551851520,
+      "power_watts": null,
+      "power_status": "N/A until Jetson hardware measurement",
+      "l0_ms": {
+        "p50": 39.9698,
+        "p95": 41.298,
+        "p99": 41.3299
+      },
+      "l1_ms": {
+        "p50": 44.6812,
+        "p95": 44.6812,
+        "p99": 44.6812
+      },
+      "l2_ms": {
+        "p50": 110.796,
+        "p95": 110.796,
+        "p99": 110.796
+      },
+      "logits_max_abs": 5.28703,
+      "argmax_agreement_mean": 0.985844,
+      "argmax_agreement_min": 0.984933,
+      "miou": 24.47542398244358,
+      "miou_drop": 0.04609074731624219,
+      "per_class_iou": {
+        "others": 0.0,
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": null,
+        "car": 43.6231884057971,
+        "construction_vehicle": 3.366540707660598,
+        "motorcycle": null,
+        "pedestrian": 29.034635224760503,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.0,
+        "driveable_surface": 86.2346486447206,
+        "other_flat": 0.2232142857142857,
+        "sidewalk": 50.65183263941028,
+        "terrain": 66.21044198157297,
+        "manmade": 52.19465911278568,
+        "vegetation": 35.59219873423171,
+        "free": 90.77268797207132
+      },
+      "pass": true,
+      "precision_gate_return_code": 0,
+      "runtime_json": "/home/q/test/OccuDeploy/evidence/M6/runtime/ptq_head_demo.json",
+      "precision_json": "/home/q/test/OccuDeploy/evidence/M6/precision/ptq_head_demo.json"
+    },
+    "qat_demo": {
+      "name": "qat_demo",
+      "engines_dir": "/home/q/test/OccuDeploy/export/engines/m6_profiles/qat_demo",
+      "engine_bytes": 204761088,
+      "summed_engine_device_memory_bytes": 1551740928,
+      "power_watts": null,
+      "power_status": "N/A until Jetson hardware measurement",
+      "l0_ms": {
+        "p50": 40.642,
+        "p95": 41.7496,
+        "p99": 41.7824
+      },
+      "l1_ms": {
+        "p50": 45.4944,
+        "p95": 45.4944,
+        "p99": 45.4944
+      },
+      "l2_ms": {
+        "p50": 110.554,
+        "p95": 110.554,
+        "p99": 110.554
+      },
+      "logits_max_abs": 5.33251,
+      "argmax_agreement_mean": 0.979328,
+      "argmax_agreement_min": 0.976184,
+      "miou": 24.564104402454017,
+      "miou_drop": -0.042589672694195,
+      "per_class_iou": {
+        "others": 0.0,
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": null,
+        "car": 43.63386097728837,
+        "construction_vehicle": 3.635116598079561,
+        "motorcycle": null,
+        "pedestrian": 29.78723404255319,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.0,
+        "driveable_surface": 86.42703765856476,
+        "other_flat": 0.2232142857142857,
+        "sidewalk": 50.29746166049709,
+        "terrain": 66.23259586356059,
+        "manmade": 52.308457436520875,
+        "vegetation": 35.916587514031605,
+        "free": 90.76108802063249
+      },
+      "pass": true,
+      "precision_gate_return_code": 0,
+      "runtime_json": "/home/q/test/OccuDeploy/evidence/M6/runtime/qat_demo.json",
+      "precision_json": "/home/q/test/OccuDeploy/evidence/M6/precision/qat_demo.json"
+    }
+  },
+  "pass": true
+}

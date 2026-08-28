@@ -1,0 +1,110 @@
+{
+  "stamp": "20260805_132804",
+  "pytorch": {
+    "mode": "pytorch_occ_fp32",
+    "device": "NVIDIA GeForce RTX 4090",
+    "num_frames": 8,
+    "mem_after_load_bytes": 143718400,
+    "peak_allocated_bytes": 2078393856,
+    "peak_reserved_bytes": 2520776704,
+    "peak_allocated_gb": 1.936,
+    "peak_reserved_gb": 2.348,
+    "mem_after_load_gb": 0.134
+  },
+  "trt": {
+    "mode": "trt_voxelpool",
+    "golden": "tests/golden/real_val_median",
+    "meta": {
+      "B": 1,
+      "N": 6,
+      "D": 88,
+      "fH": 24,
+      "fW": 44,
+      "C": 32,
+      "Dz": 16,
+      "Dy": 200,
+      "Dx": 200,
+      "P": 271918,
+      "I": 163771
+    },
+    "trials": [
+      {
+        "ok": true,
+        "engine_bytes": 5860,
+        "workspace_mb": 64,
+        "fp16": false
+      },
+      {
+        "ok": true,
+        "engine_bytes": 5860,
+        "workspace_mb": 64,
+        "fp16": true
+      },
+      {
+        "ok": true,
+        "engine_bytes": 5860,
+        "workspace_mb": 128,
+        "fp16": false
+      },
+      {
+        "ok": true,
+        "engine_bytes": 5860,
+        "workspace_mb": 128,
+        "fp16": true
+      },
+      {
+        "ok": true,
+        "engine_bytes": 5860,
+        "workspace_mb": 256,
+        "fp16": false
+      },
+      {
+        "ok": true,
+        "engine_bytes": 5860,
+        "workspace_mb": 256,
+        "fp16": true
+      },
+      {
+        "ok": true,
+        "engine_bytes": 5860,
+        "workspace_mb": 512,
+        "fp16": false
+      },
+      {
+        "ok": true,
+        "engine_bytes": 5860,
+        "workspace_mb": 512,
+        "fp16": true
+      },
+      {
+        "ok": true,
+        "engine_bytes": 5860,
+        "workspace_mb": 1024,
+        "fp16": false
+      },
+      {
+        "ok": true,
+        "engine_bytes": 5860,
+        "workspace_mb": 1024,
+        "fp16": true
+      }
+    ],
+    "min_workspace_mb_ok": {
+      "fp16_False": 64,
+      "fp16_True": 64
+    },
+    "tensorrt": "11.2.1.2"
+  },
+  "nvidia_smi_observed_gb_full_val_batch2": 8.7,
+  "decision": {
+    "pytorch_peak_allocated_gb": 1.936,
+    "pytorch_peak_reserved_gb": 2.348,
+    "nvidia_smi_full_val_gb": 8.7,
+    "trt_voxelpool_min_workspace_mb": {
+      "fp16_False": 64,
+      "fp16_True": 64
+    },
+    "recommendation": "Orin Nano Super 8GB（推荐默认）；下单前用板端 TRT FP16 全模 engine 复核",
+    "reason": "PyTorch allocator peak 1.936GB；全量 val nvidia-smi≈8.7GB（含非模型开销）。VoxelPool 插件在真实几何上 TRT 构建成功且数值对齐。完整 384×704 TRT FP16/INT8 预计可进 8GB，但须板端实测确认。"
+  }
+}

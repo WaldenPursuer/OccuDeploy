@@ -1,0 +1,60 @@
+[08/05/2026-14:26:27] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[08/05/2026-14:26:42] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+/home/q/.local/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+{
+  "stamp": "20260805_142608",
+  "segments": {
+    "img_backbone_neck": {
+      "onnx": "/home/q/test/OccuDeploy/export/artifacts/seg_img_backbone_neck.onnx",
+      "ort_output_shape": [
+        6,
+        256,
+        24,
+        44
+      ],
+      "ort_self_consistency_max_abs_err": 0.0,
+      "ort_out_mean": 0.2293587476015091,
+      "ort_out_std": 2.500250816345215,
+      "trt_build": {
+        "ok": true,
+        "engine": "/home/q/test/OccuDeploy/export/engines/seg_img_backbone_neck_fp32.engine",
+        "bytes": 127223772,
+        "build_s": 16.75,
+        "fp16_requested": false,
+        "workspace_mb": 2048,
+        "tensorrt": "11.2.1.2"
+      },
+      "ort_vs_trt_max_abs_err": 0.012250900268554688,
+      "ort_vs_trt_pass": false
+    },
+    "bev_encoder_occ": {
+      "onnx": "/home/q/test/OccuDeploy/export/artifacts/seg_bev_encoder_occ.onnx",
+      "ort_output_shape": [
+        1,
+        200,
+        200,
+        16,
+        18
+      ],
+      "ort_out_mean": -0.3480035662651062,
+      "ort_out_std": 2.3575947284698486,
+      "trt_build": {
+        "ok": true,
+        "engine": "/home/q/test/OccuDeploy/export/engines/seg_bev_encoder_occ_fp32.engine",
+        "bytes": 16886476,
+        "build_s": 13.79,
+        "fp16_requested": false,
+        "workspace_mb": 2048,
+        "tensorrt": "11.2.1.2"
+      },
+      "ort_vs_trt_max_abs_err": 0.007806539535522461,
+      "ort_vs_trt_pass": false
+    }
+  },
+  "pytorch_crosscheck": {
+    "status": "error",
+    "error": "No module named 'torchvision'"
+  }
+}
+M4_ALIGN_BUILD_DONE /home/q/test/OccuDeploy/evidence/M4/segment_align_engines.json

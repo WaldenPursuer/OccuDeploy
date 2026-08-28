@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>occu_deploy_ros</name>
+  <version>0.2.0</version>
+  <description>
+    OccuDeploy ROS2 live node: six-camera sync, OccupancyGrid/PointCloud2
+    publish, optional OccPipeline (hybrid_io) with M6 main_ref_depthnet.
+    enable_inference defaults false; build with OCCUDEPLOY_WITH_RUNTIME=ON
+    for GPU inference.
+  </description>
+  <maintainer email="dev@occudeploy.local">OccuDeploy Author</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>rclcpp_components</depend>
+  <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>tf2_ros</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

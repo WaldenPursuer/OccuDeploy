@@ -1,0 +1,43 @@
+# M7 defaults: M6 production profile + hybrid_io ROS wiring.
+# enable_inference stays false until accept_m7 --smoke / launch override.
+occu_deploy:
+  ros__parameters:
+    enable_inference: false
+    require_full_pipeline: true
+    quant_profile: main_ref_depthnet
+    engines_dir: export/engines_rework/main_ref_depthnet
+    plugin_library: build/x86-release/plugins/voxel_pool_v3/libvoxel_pool_v3_plugin.so
+    backbone_engine: seg_img_encoder_stereo_main_fp32.engine
+    stereo_ref_engine: seg_stereo_ref_fp32.engine
+    depthnet_engine: seg_depthnet_stereo_deploy_fp32.engine
+    bev_engine: seg_bev_encoder_occ_fp32.engine
+    voxel_pool_engine: voxel_pool_dynamic_fp32.engine
+    preprocess_engine: seg_pre_process_fp32.engine
+
+    input_mode: hybrid_io
+    # hybrid_io | ros_jpeg（ros_jpeg：图像来自 ROS，标定仍用 hybrid_io）
+    hybrid_io_root: export/hybrid_io
+    workspace_root: ""
+    hybrid_start_frame: 1
+    hybrid_trigger: frame_index
+    frame_index_topic: /occu_deploy/hybrid_frame_index
+
+    # BEVDet camera order (must match hybrid_io jpeg_paths key group).
+    camera_topics:
+      - /cam_front_left/compressed
+      - /cam_front/compressed
+      - /cam_front_right/compressed
+      - /cam_back_left/compressed
+      - /cam_back/compressed
+      - /cam_back_right/compressed
+    sync_slop_ms: 50.0
+    subscription_keep_last: 2
+
+    occupancy_topic: /occu_deploy/grid
+    cloud_topic: /occu_deploy/cloud
+    frame_id: base_link
+    publish_cloud: true
+    z_slice: -1
+    free_class: 17
+    unknown_class: 255
+    stats_log_period_sec: 5.0

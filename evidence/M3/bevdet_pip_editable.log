@@ -1,0 +1,56 @@
+running develop
+running egg_info
+writing mmdet3d.egg-info/PKG-INFO
+writing dependency_links to mmdet3d.egg-info/dependency_links.txt
+writing requirements to mmdet3d.egg-info/requires.txt
+writing top-level names to mmdet3d.egg-info/top_level.txt
+reading manifest file 'mmdet3d.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+/home/q/miniconda3/envs/bevdet/lib/python3.8/site-packages/setuptools/command/develop.py:41: EasyInstallDeprecationWarning: easy_install command is deprecated.
+!!
+
+        ********************************************************************************
+        Please avoid running ``setup.py`` and ``easy_install``.
+        Instead, use pypa/build, pypa/installer or other
+        standards-based tools.
+
+        See https://github.com/pypa/setuptools/issues/917 for details.
+        ********************************************************************************
+
+!!
+  easy_install.initialize_options(self)
+/home/q/miniconda3/envs/bevdet/lib/python3.8/site-packages/setuptools/_distutils/cmd.py:66: SetuptoolsDeprecationWarning: setup.py install is deprecated.
+!!
+
+        ********************************************************************************
+        Please avoid running ``setup.py`` directly.
+        Instead, use pypa/build, pypa/installer or other
+        standards-based tools.
+
+        See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html for details.
+        ********************************************************************************
+
+!!
+  self.initialize_options()
+warning: no files found matching '*.cpp' under directory 'mmdet3d/.mim/ops'
+warning: no files found matching '*.cu' under directory 'mmdet3d/.mim/ops'
+warning: no files found matching '*.h' under directory 'mmdet3d/.mim/ops'
+warning: no files found matching '*.cc' under directory 'mmdet3d/.mim/ops'
+adding license file 'LICENSE'
+writing manifest file 'mmdet3d.egg-info/SOURCES.txt'
+running build_ext
+building 'mmdet3d.ops.bev_pool_v2.bev_pool_v2_ext' extension
+Emitting ninja build file /home/q/test/OccuDeploy/third_party/BEVDet/build/temp.linux-x86_64-cpython-38/build.ninja...
+Compiling objects...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+[1/2] /usr/local/cuda-12.4/bin/nvcc  -DWITH_CUDA -I/home/q/miniconda3/envs/bevdet/lib/python3.8/site-packages/torch/include -I/home/q/miniconda3/envs/bevdet/lib/python3.8/site-packages/torch/include/torch/csrc/api/include -I/home/q/miniconda3/envs/bevdet/lib/python3.8/site-packages/torch/include/TH -I/home/q/miniconda3/envs/bevdet/lib/python3.8/site-packages/torch/include/THC -I/usr/local/cuda-12.4/include -I/home/q/miniconda3/envs/bevdet/include/python3.8 -c -c /home/q/test/OccuDeploy/third_party/BEVDet/mmdet3d/ops/bev_pool_v2/src/bev_pool_cuda.cu -o /home/q/test/OccuDeploy/third_party/BEVDet/build/temp.linux-x86_64-cpython-38/mmdet3d/ops/bev_pool_v2/src/bev_pool_cuda.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=bev_pool_v2_ext -D_GLIBCXX_USE_CXX11_ABI=0 -gencode=arch=compute_86,code=sm_86 -std=c++14
+[2/2] c++ -MMD -MF /home/q/test/OccuDeploy/third_party/BEVDet/build/temp.linux-x86_64-cpython-38/mmdet3d/ops/bev_pool_v2/src/bev_pool.o.d -pthread -B /home/q/miniconda3/envs/bevdet/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -DWITH_CUDA -I/home/q/miniconda3/envs/bevdet/lib/python3.8/site-packages/torch/include -I/home/q/miniconda3/envs/bevdet/lib/python3.8/site-packages/torch/include/torch/csrc/api/include -I/home/q/miniconda3/envs/bevdet/lib/python3.8/site-packages/torch/include/TH -I/home/q/miniconda3/envs/bevdet/lib/python3.8/site-packages/torch/include/THC -I/usr/local/cuda-12.4/include -I/home/q/miniconda3/envs/bevdet/include/python3.8 -c -c /home/q/test/OccuDeploy/third_party/BEVDet/mmdet3d/ops/bev_pool_v2/src/bev_pool.cpp -o /home/q/test/OccuDeploy/third_party/BEVDet/build/temp.linux-x86_64-cpython-38/mmdet3d/ops/bev_pool_v2/src/bev_pool.o -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=bev_pool_v2_ext -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++14
+cc1plus: warning: command-line option ‘-Wstrict-prototypes’ is valid for C/ObjC but not for C++
+creating build/lib.linux-x86_64-cpython-38/mmdet3d/ops/bev_pool_v2
+g++ -pthread -B /home/q/miniconda3/envs/bevdet/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -pthread -shared -B /home/q/miniconda3/envs/bevdet/compiler_compat -L/home/q/miniconda3/envs/bevdet/lib -Wl,-rpath=/home/q/miniconda3/envs/bevdet/lib -Wl,--no-as-needed -Wl,--sysroot=/ /home/q/test/OccuDeploy/third_party/BEVDet/build/temp.linux-x86_64-cpython-38/mmdet3d/ops/bev_pool_v2/src/bev_pool.o /home/q/test/OccuDeploy/third_party/BEVDet/build/temp.linux-x86_64-cpython-38/mmdet3d/ops/bev_pool_v2/src/bev_pool_cuda.o -L/home/q/miniconda3/envs/bevdet/lib/python3.8/site-packages/torch/lib -L/usr/local/cuda-12.4/lib64 -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda_cu -ltorch_cuda_cpp -o build/lib.linux-x86_64-cpython-38/mmdet3d/ops/bev_pool_v2/bev_pool_v2_ext.cpython-38-x86_64-linux-gnu.so
+copying build/lib.linux-x86_64-cpython-38/mmdet3d/ops/bev_pool_v2/bev_pool_v2_ext.cpython-38-x86_64-linux-gnu.so -> mmdet3d/ops/bev_pool_v2
+Creating /home/q/miniconda3/envs/bevdet/lib/python3.8/site-packages/mmdet3d.egg-link (link to .)
+Adding mmdet3d 1.0.0rc4 to easy-install.pth file
+
+Installed /home/q/test/OccuDeploy/third_party/BEVDet
+DEVELOP_OK

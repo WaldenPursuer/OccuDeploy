@@ -1,0 +1,1 @@
+[trt-plugin] fp16=False kernel=1 max_abs_err=2.980e-08 tol=1e-04 PASS (TensorRT 11.2.1.2)

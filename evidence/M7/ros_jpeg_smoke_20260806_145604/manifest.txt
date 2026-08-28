@@ -1,0 +1,10 @@
+# M7 ros_jpeg smoke manifest
+timestamp: 20260806_145604
+exit_code: 0
+
+437330b986aa414409570fbaaa2b8357ddea8a5f20b42fad8ce312b6ce2f29b4  /home/q/test/OccuDeploy/evidence/M7/ros_jpeg_smoke_20260806_145604/bag_play.log
+278ee3fc8bec62f07adb25241c2f6e19564a66eefab51faca2ee4676ecf30470  /home/q/test/OccuDeploy/evidence/M7/ros_jpeg_smoke_20260806_145604/grid_echo.log
+a82222098167c942fff42eba3b26736a1c53fbb92338f5ec737e7075580f7ee7  /home/q/test/OccuDeploy/evidence/M7/ros_jpeg_smoke_20260806_145604/node_infer.log
+a98c3e607d7ab6a354ae94942b18afc63d3f967d0002064af740a2792db0eaf4  /home/q/test/OccuDeploy/evidence/M7/ros_jpeg_smoke_20260806_145604/rosbag_build.log
+57080b40c3c3e6fa46b29090c8e86c6202223f48fec4dc0c74a87963620af83c  /home/q/test/OccuDeploy/evidence/M7/ros_jpeg_smoke_20260806_145604/rosbag_info.log
+8db562d23ebbae9b2013cb30afd151b4ca027144f63f471cd52b773f04cc53ab  /home/q/test/OccuDeploy/evidence/M7/ros_jpeg_smoke_20260806_145604/ros_jpeg_summary.json

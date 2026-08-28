@@ -1,0 +1,40 @@
+{
+  "frame_count": 9,
+  "models": {
+    "seg_img_encoder_stereo_main_fp32.onnx": {
+      "inputs": [
+        "images"
+      ],
+      "outputs": [
+        "img_feat",
+        "stereo_feat"
+      ],
+      "bytes": 99447865,
+      "pass": true
+    },
+    "seg_stereo_ref_fp32.onnx": {
+      "inputs": [
+        "images"
+      ],
+      "outputs": [
+        "stereo_feat"
+      ],
+      "bytes": 898047,
+      "pass": true
+    },
+    "seg_depthnet_stereo_deploy_fp32.onnx": {
+      "inputs": [
+        "img_feat",
+        "mlp_input",
+        "cost_volume"
+      ],
+      "outputs": [
+        "depth",
+        "feat_bnhwc"
+      ],
+      "bytes": 23360245,
+      "pass": true
+    }
+  },
+  "pass": true
+}

@@ -1,0 +1,3331 @@
+{"Layers": [{
+  "Name": "__myl_Cast_myl0_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "images",
+    "Dimensions": [1,6,3,384,704],
+    "Strides": [4866048,811008,270336,704,1],
+    "StrideOrder": [4,3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [],
+  "Outputs": [
+  {
+    "Name": "graph_input_cast_0",
+    "Dimensions": [1,6,3,384,704],
+    "Strides": [4866048,811008,270336,704,1],
+    "StrideOrder": [4,3,2,1,0],
+    "Datatype": "Half",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_Cast_0xeb43cbf8efda9f38660b4a55d0137bf7",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reshape_0",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "graph_input_cast_0",
+    "Location": "Device",
+    "Dimensions": [1,6,3,384,704],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "592",
+    "Location": "Device",
+    "Dimensions": [6,3,384,704],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Reshape_0]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to Conv_1 + Relu_2",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "592",
+    "Location": "Device",
+    "Dimensions": [6,3,384,704],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to Conv_1 + Relu_2",
+    "Location": "Device",
+    "Dimensions": [6,3,384,704],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Conv_1 + Relu_2",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to Conv_1 + Relu_2",
+    "Location": "Device",
+    "Dimensions": [6,3,384,704],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "595",
+    "Location": "Device",
+    "Dimensions": [6,64,192,352],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [7,7],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [3,3],
+  "PostPadding": [3,3],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Half", "Count": 9408},
+  "Bias": {"Type": "Half", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_tensor16x8x16_aligna8_alignc8",
+  "TacticValue": "0x280b0ad3c23d8442",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_1]\u001e[ONNX Layer: Relu_2]"
+},{
+  "Name": "596_QuantizeLinear",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "595",
+    "Location": "Device",
+    "Dimensions": [6,64,192,352],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "596",
+    "Location": "Device",
+    "Dimensions": [6,64,192,352],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "QDQ",
+  "TacticValue": "0x00000000000003ea",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: 596_QuantizeLinear]"
+},{
+  "Name": "MaxPool_3",
+  "LayerType": "CaskPooling",
+  "Inputs": [
+  {
+    "Name": "596",
+    "Location": "Device",
+    "Dimensions": [6,64,192,352],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "596_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,64,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Pooling",
+  "PoolingType": "MAX",
+  "WindowSize": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "BlendFactor": 0,
+  "AverageCountExcludesPadding": 1,
+  "TacticName": "sm72_xmma_pooling_IMMA_NCxHW32_generic_kMAX",
+  "TacticValue": "0x94215b398b8eb3ba",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: MaxPool_3]"
+},{
+  "Name": "811_quantized + Conv_4 + PWN(Relu_5)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "596_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,64,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "599_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,64,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 4096},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm75_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x64x64_stage1_warpsize2x2x1_g1_tensor8x8x16_simple_t1r1s1",
+  "TacticValue": "0x368150d268fe20d3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_4]\u001e[ONNX Layer: 810_QuantizeLinear]\u001e[ONNX Layer: 596_DequantizeLinear]\u001e[ONNX Layer: 811_DequantizeLinear]\u001e[ONNX Layer: Relu_5]\u001e[ONNX Layer: 810_DequantizeLinear]\u001e[ONNX Layer: 599_QuantizeLinear]"
+},{
+  "Name": "814_quantized + Conv_6 + PWN(Relu_7)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "599_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,64,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "602_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,64,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 36864},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+  "TacticValue": "0x214f03e23f252333",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_6]\u001e[ONNX Layer: 813_QuantizeLinear]\u001e[ONNX Layer: 599_DequantizeLinear]\u001e[ONNX Layer: 814_DequantizeLinear]\u001e[ONNX Layer: Relu_7]\u001e[ONNX Layer: 813_DequantizeLinear]\u001e[ONNX Layer: 602_QuantizeLinear]"
+},{
+  "Name": "817_quantized + Conv_8",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "602_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,64,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "816_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 16384},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm75_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_simple_t1r1s1",
+  "TacticValue": "0xa7ed996d55bb4583",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_8]\u001e[ONNX Layer: 816_QuantizeLinear]\u001e[ONNX Layer: 602_DequantizeLinear]\u001e[ONNX Layer: 817_DequantizeLinear]"
+},{
+  "Name": "820_quantized + Conv_9 + PWN(Add_10 + Relu_11)",
+  "LayerType": "CaskJitConv",
+  "Inputs": [
+  {
+    "Name": "596_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,64,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "816_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "608_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 16384},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "GENERIC",
+  "ParameterSubType": "PointWiseExpression",
+  "NbPointWiseExpressionInputArgs": 2,
+  "PointWiseExpressionInputArgs": ["arg0", "arg1"],
+  "NbPointWiseExpressionOutputVars": 1,
+  "PointWiseExpressionOutputVars": ["var1"],
+  "NbPointWiseExpressionParams": 0,
+  "PointWiseExpressionParams": [],
+  "NbPointWiseExpressionLiterals": 1,
+  "PointWiseExpressionLiterals": ["0.000000e+00f"],
+  "NbPointWiseExpressionOperations": 2,
+  "PointWiseExpressionOperations": ["auto const var0 = pwgen::iPlus(arg1, arg0);", "auto const var1 = pwgen::iMax(var0, literal0);"],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_stage4_warpsize4x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x70ff342513dcddd5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_9]\u001e[ONNX Layer: 819_QuantizeLinear]\u001e[ONNX Layer: 596_DequantizeLinear]\u001e[ONNX Layer: 820_DequantizeLinear]\u001e[ONNX Layer: Add_10]\u001e[ONNX Layer: Relu_11]\u001e[ONNX Layer: 608_QuantizeLinear]\u001e[ONNX Layer: 816_DequantizeLinear]\u001e[ONNX Layer: 819_DequantizeLinear]"
+},{
+  "Name": "823_quantized + Conv_12 + PWN(Relu_13)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "608_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "611_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,64,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 16384},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm75_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x64x64_stage1_warpsize2x2x1_g1_tensor8x8x16_simple_t1r1s1",
+  "TacticValue": "0x368150d268fe20d3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_12]\u001e[ONNX Layer: 822_QuantizeLinear]\u001e[ONNX Layer: 608_DequantizeLinear]\u001e[ONNX Layer: 823_DequantizeLinear]\u001e[ONNX Layer: Relu_13]\u001e[ONNX Layer: 822_DequantizeLinear]\u001e[ONNX Layer: 611_QuantizeLinear]"
+},{
+  "Name": "826_quantized + Conv_14 + PWN(Relu_15)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "611_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,64,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "614_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,64,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 36864},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+  "TacticValue": "0x214f03e23f252333",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_14]\u001e[ONNX Layer: 825_QuantizeLinear]\u001e[ONNX Layer: 611_DequantizeLinear]\u001e[ONNX Layer: 826_DequantizeLinear]\u001e[ONNX Layer: Relu_15]\u001e[ONNX Layer: 825_DequantizeLinear]\u001e[ONNX Layer: 614_QuantizeLinear]"
+},{
+  "Name": "829_quantized + Conv_16 + PWN(Add_17 + Relu_18)",
+  "LayerType": "CaskJitConv",
+  "Inputs": [
+  {
+    "Name": "614_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,64,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "608_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "618_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 16384},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "GENERIC",
+  "ParameterSubType": "PointWiseExpression",
+  "NbPointWiseExpressionInputArgs": 2,
+  "PointWiseExpressionInputArgs": ["arg0", "arg1"],
+  "NbPointWiseExpressionOutputVars": 1,
+  "PointWiseExpressionOutputVars": ["var1"],
+  "NbPointWiseExpressionParams": 0,
+  "PointWiseExpressionParams": [],
+  "NbPointWiseExpressionLiterals": 1,
+  "PointWiseExpressionLiterals": ["0.000000e+00f"],
+  "NbPointWiseExpressionOperations": 2,
+  "PointWiseExpressionOperations": ["auto const var0 = pwgen::iPlus(arg0, arg1);", "auto const var1 = pwgen::iMax(var0, literal0);"],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_stage4_warpsize4x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x70ff342513dcddd5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_16]\u001e[ONNX Layer: 828_QuantizeLinear]\u001e[ONNX Layer: 614_DequantizeLinear]\u001e[ONNX Layer: 829_DequantizeLinear]\u001e[ONNX Layer: Add_17]\u001e[ONNX Layer: Relu_18]\u001e[ONNX Layer: 618_QuantizeLinear]\u001e[ONNX Layer: 828_DequantizeLinear]\u001e[ONNX Layer: 608_DequantizeLinear]"
+},{
+  "Name": "832_quantized + Conv_19 + PWN(Relu_20)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "618_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "621_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,64,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 16384},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm75_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x64x64_stage1_warpsize2x2x1_g1_tensor8x8x16_simple_t1r1s1",
+  "TacticValue": "0x368150d268fe20d3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_19]\u001e[ONNX Layer: 831_QuantizeLinear]\u001e[ONNX Layer: 618_DequantizeLinear]\u001e[ONNX Layer: 832_DequantizeLinear]\u001e[ONNX Layer: Relu_20]\u001e[ONNX Layer: 831_DequantizeLinear]\u001e[ONNX Layer: 621_QuantizeLinear]"
+},{
+  "Name": "835_quantized + Conv_21 + PWN(Relu_22)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "621_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,64,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "624_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,64,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 36864},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+  "TacticValue": "0x214f03e23f252333",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_21]\u001e[ONNX Layer: 834_QuantizeLinear]\u001e[ONNX Layer: 621_DequantizeLinear]\u001e[ONNX Layer: 835_DequantizeLinear]\u001e[ONNX Layer: Relu_22]\u001e[ONNX Layer: 834_DequantizeLinear]\u001e[ONNX Layer: 624_QuantizeLinear]"
+},{
+  "Name": "838_quantized + Conv_23 + PWN(Add_24 + Relu_25)",
+  "LayerType": "CaskJitConv",
+  "Inputs": [
+  {
+    "Name": "624_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,64,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "618_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "graph_output_cast_1_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 16384},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "GENERIC",
+  "ParameterSubType": "PointWiseExpression",
+  "NbPointWiseExpressionInputArgs": 2,
+  "PointWiseExpressionInputArgs": ["arg0", "arg1"],
+  "NbPointWiseExpressionOutputVars": 1,
+  "PointWiseExpressionOutputVars": ["var1"],
+  "NbPointWiseExpressionParams": 0,
+  "PointWiseExpressionParams": [],
+  "NbPointWiseExpressionLiterals": 1,
+  "PointWiseExpressionLiterals": ["0.000000e+00f"],
+  "NbPointWiseExpressionOperations": 2,
+  "PointWiseExpressionOperations": ["auto const var0 = pwgen::iPlus(arg0, arg1);", "auto const var1 = pwgen::iMax(var0, literal0);"],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_stage4_warpsize4x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x70ff342513dcddd5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_23]\u001e[ONNX Layer: 837_QuantizeLinear]\u001e[ONNX Layer: 624_DequantizeLinear]\u001e[ONNX Layer: 838_DequantizeLinear]\u001e[ONNX Layer: Add_24]\u001e[ONNX Layer: Relu_25]\u001e[ONNX Layer: graph_output_cast_1_QuantizeLinear]\u001e[ONNX Layer: 837_DequantizeLinear]\u001e[ONNX Layer: 618_DequantizeLinear]"
+},{
+  "Name": "graph_output_cast1",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "graph_output_cast_1_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "graph_output_cast_1_DequantizeLinear_Output_clone_2",
+    "Location": "Device",
+    "Dimensions": [6,256,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "CAST",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "graph_output_cast_1_DequantizeLinear_clone_2",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "graph_output_cast_1_DequantizeLinear_Output_clone_2",
+    "Location": "Device",
+    "Dimensions": [6,256,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "stereo_feat",
+    "Location": "Device",
+    "Dimensions": [6,256,96,176],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "QDQ",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: graph_output_cast_1_DequantizeLinear]"
+},{
+  "Name": "841_quantized + Conv_26 + PWN(Relu_27)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "graph_output_cast_1_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "631_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,128,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 32768},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm80_xmma_conv_fprop_smallk_i8i8_i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_warptilesize32x32_stage4_warpsize2x4x1_r1s1_u1v1_hw0_c256_scalebias_relu",
+  "TacticValue": "0xa41ea2e47a90dd1c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_26]\u001e[ONNX Layer: 840_QuantizeLinear]\u001e[ONNX Layer: graph_output_cast_1_DequantizeLinear]\u001e[ONNX Layer: 841_DequantizeLinear]\u001e[ONNX Layer: Relu_27]\u001e[ONNX Layer: 840_DequantizeLinear]\u001e[ONNX Layer: 631_QuantizeLinear]"
+},{
+  "Name": "844_quantized + Conv_28 + PWN(Relu_29)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "631_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,128,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "634_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,128,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 147456},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_indexed_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_stage3_warpsize4x2x1_g1_tensor16x8x32",
+  "TacticValue": "0xc2b1c1cb14a83367",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_28]\u001e[ONNX Layer: 843_QuantizeLinear]\u001e[ONNX Layer: 631_DequantizeLinear]\u001e[ONNX Layer: 844_DequantizeLinear]\u001e[ONNX Layer: Relu_29]\u001e[ONNX Layer: 843_DequantizeLinear]\u001e[ONNX Layer: 634_QuantizeLinear]"
+},{
+  "Name": "850_quantized + Conv_31",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "graph_output_cast_1_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,96,176],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "849_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 131072},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm75_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r1s1",
+  "TacticValue": "0xb0ee01628ff73107",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_31]\u001e[ONNX Layer: 849_QuantizeLinear]\u001e[ONNX Layer: graph_output_cast_1_DequantizeLinear]\u001e[ONNX Layer: 850_DequantizeLinear]"
+},{
+  "Name": "847_quantized + Conv_30 + PWN(Add_32 + Relu_33)",
+  "LayerType": "CaskJitConv",
+  "Inputs": [
+  {
+    "Name": "634_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,128,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "849_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "640_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 65536},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "GENERIC",
+  "ParameterSubType": "PointWiseExpression",
+  "NbPointWiseExpressionInputArgs": 2,
+  "PointWiseExpressionInputArgs": ["arg0", "arg1"],
+  "NbPointWiseExpressionOutputVars": 1,
+  "PointWiseExpressionOutputVars": ["var1"],
+  "NbPointWiseExpressionParams": 0,
+  "PointWiseExpressionParams": [],
+  "NbPointWiseExpressionLiterals": 1,
+  "PointWiseExpressionLiterals": ["0.000000e+00f"],
+  "NbPointWiseExpressionOperations": 2,
+  "PointWiseExpressionOperations": ["auto const var0 = pwgen::iPlus(arg0, arg1);", "auto const var1 = pwgen::iMax(var0, literal0);"],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_stage4_warpsize4x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x70ff342513dcddd5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_30]\u001e[ONNX Layer: 846_QuantizeLinear]\u001e[ONNX Layer: 634_DequantizeLinear]\u001e[ONNX Layer: 847_DequantizeLinear]\u001e[ONNX Layer: Add_32]\u001e[ONNX Layer: Relu_33]\u001e[ONNX Layer: 640_QuantizeLinear]\u001e[ONNX Layer: 846_DequantizeLinear]\u001e[ONNX Layer: 849_DequantizeLinear]"
+},{
+  "Name": "853_quantized + Conv_34 + PWN(Relu_35)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "640_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "643_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,128,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 65536},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm75_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r1s1",
+  "TacticValue": "0xb0ee01628ff73107",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_34]\u001e[ONNX Layer: 852_QuantizeLinear]\u001e[ONNX Layer: 640_DequantizeLinear]\u001e[ONNX Layer: 853_DequantizeLinear]\u001e[ONNX Layer: Relu_35]\u001e[ONNX Layer: 852_DequantizeLinear]\u001e[ONNX Layer: 643_QuantizeLinear]"
+},{
+  "Name": "856_quantized + Conv_36 + PWN(Relu_37)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "643_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,128,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "646_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,128,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 147456},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize128x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu",
+  "TacticValue": "0x5faf0e15e3864b9d",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_36]\u001e[ONNX Layer: 855_QuantizeLinear]\u001e[ONNX Layer: 643_DequantizeLinear]\u001e[ONNX Layer: 856_DequantizeLinear]\u001e[ONNX Layer: Relu_37]\u001e[ONNX Layer: 855_DequantizeLinear]\u001e[ONNX Layer: 646_QuantizeLinear]"
+},{
+  "Name": "859_quantized + Conv_38 + PWN(Add_39 + Relu_40)",
+  "LayerType": "CaskJitConv",
+  "Inputs": [
+  {
+    "Name": "646_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,128,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "640_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "650_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 65536},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "GENERIC",
+  "ParameterSubType": "PointWiseExpression",
+  "NbPointWiseExpressionInputArgs": 2,
+  "PointWiseExpressionInputArgs": ["arg0", "arg1"],
+  "NbPointWiseExpressionOutputVars": 1,
+  "PointWiseExpressionOutputVars": ["var1"],
+  "NbPointWiseExpressionParams": 0,
+  "PointWiseExpressionParams": [],
+  "NbPointWiseExpressionLiterals": 1,
+  "PointWiseExpressionLiterals": ["0.000000e+00f"],
+  "NbPointWiseExpressionOperations": 2,
+  "PointWiseExpressionOperations": ["auto const var0 = pwgen::iPlus(arg0, arg1);", "auto const var1 = pwgen::iMax(var0, literal0);"],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_stage4_warpsize4x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x70ff342513dcddd5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_38]\u001e[ONNX Layer: 858_QuantizeLinear]\u001e[ONNX Layer: 646_DequantizeLinear]\u001e[ONNX Layer: 859_DequantizeLinear]\u001e[ONNX Layer: Add_39]\u001e[ONNX Layer: Relu_40]\u001e[ONNX Layer: 650_QuantizeLinear]\u001e[ONNX Layer: 858_DequantizeLinear]\u001e[ONNX Layer: 640_DequantizeLinear]"
+},{
+  "Name": "862_quantized + Conv_41 + PWN(Relu_42)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "650_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "653_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,128,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 65536},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm75_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r1s1",
+  "TacticValue": "0xb0ee01628ff73107",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_41]\u001e[ONNX Layer: 861_QuantizeLinear]\u001e[ONNX Layer: 650_DequantizeLinear]\u001e[ONNX Layer: 862_DequantizeLinear]\u001e[ONNX Layer: Relu_42]\u001e[ONNX Layer: 861_DequantizeLinear]\u001e[ONNX Layer: 653_QuantizeLinear]"
+},{
+  "Name": "865_quantized + Conv_43 + PWN(Relu_44)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "653_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,128,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "656_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,128,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 147456},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+  "TacticValue": "0x9dafb2758560cc1d",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_43]\u001e[ONNX Layer: 864_QuantizeLinear]\u001e[ONNX Layer: 653_DequantizeLinear]\u001e[ONNX Layer: 865_DequantizeLinear]\u001e[ONNX Layer: Relu_44]\u001e[ONNX Layer: 864_DequantizeLinear]\u001e[ONNX Layer: 656_QuantizeLinear]"
+},{
+  "Name": "868_quantized + Conv_45 + PWN(Add_46 + Relu_47)",
+  "LayerType": "CaskJitConv",
+  "Inputs": [
+  {
+    "Name": "656_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,128,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "650_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "660_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 65536},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "GENERIC",
+  "ParameterSubType": "PointWiseExpression",
+  "NbPointWiseExpressionInputArgs": 2,
+  "PointWiseExpressionInputArgs": ["arg0", "arg1"],
+  "NbPointWiseExpressionOutputVars": 1,
+  "PointWiseExpressionOutputVars": ["var1"],
+  "NbPointWiseExpressionParams": 0,
+  "PointWiseExpressionParams": [],
+  "NbPointWiseExpressionLiterals": 1,
+  "PointWiseExpressionLiterals": ["0.000000e+00f"],
+  "NbPointWiseExpressionOperations": 2,
+  "PointWiseExpressionOperations": ["auto const var0 = pwgen::iPlus(arg0, arg1);", "auto const var1 = pwgen::iMax(var0, literal0);"],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_stage4_warpsize4x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x70ff342513dcddd5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_45]\u001e[ONNX Layer: 867_QuantizeLinear]\u001e[ONNX Layer: 656_DequantizeLinear]\u001e[ONNX Layer: 868_DequantizeLinear]\u001e[ONNX Layer: Add_46]\u001e[ONNX Layer: Relu_47]\u001e[ONNX Layer: 660_QuantizeLinear]\u001e[ONNX Layer: 867_DequantizeLinear]\u001e[ONNX Layer: 650_DequantizeLinear]"
+},{
+  "Name": "871_quantized + Conv_48 + PWN(Relu_49)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "660_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "663_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,128,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 65536},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm75_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_t1r1s1",
+  "TacticValue": "0xb0ee01628ff73107",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_48]\u001e[ONNX Layer: 870_QuantizeLinear]\u001e[ONNX Layer: 660_DequantizeLinear]\u001e[ONNX Layer: 871_DequantizeLinear]\u001e[ONNX Layer: Relu_49]\u001e[ONNX Layer: 870_DequantizeLinear]\u001e[ONNX Layer: 663_QuantizeLinear]"
+},{
+  "Name": "874_quantized + Conv_50 + PWN(Relu_51)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "663_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,128,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "666_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,128,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 147456},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize128x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu",
+  "TacticValue": "0x5faf0e15e3864b9d",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_50]\u001e[ONNX Layer: 873_QuantizeLinear]\u001e[ONNX Layer: 663_DequantizeLinear]\u001e[ONNX Layer: 874_DequantizeLinear]\u001e[ONNX Layer: Relu_51]\u001e[ONNX Layer: 873_DequantizeLinear]\u001e[ONNX Layer: 666_QuantizeLinear]"
+},{
+  "Name": "877_quantized + Conv_52 + PWN(Add_53 + Relu_54)",
+  "LayerType": "CaskJitConv",
+  "Inputs": [
+  {
+    "Name": "666_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,128,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "660_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "670_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 65536},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "GENERIC",
+  "ParameterSubType": "PointWiseExpression",
+  "NbPointWiseExpressionInputArgs": 2,
+  "PointWiseExpressionInputArgs": ["arg0", "arg1"],
+  "NbPointWiseExpressionOutputVars": 1,
+  "PointWiseExpressionOutputVars": ["var1"],
+  "NbPointWiseExpressionParams": 0,
+  "PointWiseExpressionParams": [],
+  "NbPointWiseExpressionLiterals": 1,
+  "PointWiseExpressionLiterals": ["0.000000e+00f"],
+  "NbPointWiseExpressionOperations": 2,
+  "PointWiseExpressionOperations": ["auto const var0 = pwgen::iPlus(arg0, arg1);", "auto const var1 = pwgen::iMax(var0, literal0);"],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_stage4_warpsize4x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x70ff342513dcddd5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_52]\u001e[ONNX Layer: 876_QuantizeLinear]\u001e[ONNX Layer: 666_DequantizeLinear]\u001e[ONNX Layer: 877_DequantizeLinear]\u001e[ONNX Layer: Add_53]\u001e[ONNX Layer: Relu_54]\u001e[ONNX Layer: 670_QuantizeLinear]\u001e[ONNX Layer: 876_DequantizeLinear]\u001e[ONNX Layer: 660_DequantizeLinear]"
+},{
+  "Name": "880_quantized + Conv_55 + PWN(Relu_56)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "670_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "673_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 131072},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm80_xmma_conv_fprop_smallk_i8i8_i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_warptilesize16x32_stage4_warpsize2x4x1_r1s1_u1v1_hw0_c512_scalebias_relu",
+  "TacticValue": "0x1a8c6f408af8839b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_55]\u001e[ONNX Layer: 879_QuantizeLinear]\u001e[ONNX Layer: 670_DequantizeLinear]\u001e[ONNX Layer: 880_DequantizeLinear]\u001e[ONNX Layer: Relu_56]\u001e[ONNX Layer: 879_DequantizeLinear]\u001e[ONNX Layer: 673_QuantizeLinear]"
+},{
+  "Name": "883_quantized + Conv_57 + PWN(Relu_58)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "673_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "676_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 589824},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3",
+  "TacticValue": "0xea88b51105501f96",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_57]\u001e[ONNX Layer: 882_QuantizeLinear]\u001e[ONNX Layer: 673_DequantizeLinear]\u001e[ONNX Layer: 883_DequantizeLinear]\u001e[ONNX Layer: Relu_58]\u001e[ONNX Layer: 882_DequantizeLinear]\u001e[ONNX Layer: 676_QuantizeLinear]"
+},{
+  "Name": "889_quantized + Conv_60",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "670_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,48,88],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "888_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 1024,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 524288},
+  "Bias": {"Type": "Float", "Count": 1024},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize96x128x64_stage3_warpsize2x2x1_g1_tensor16x8x32",
+  "TacticValue": "0x87620679fb5f37df",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_60]\u001e[ONNX Layer: 888_QuantizeLinear]\u001e[ONNX Layer: 670_DequantizeLinear]\u001e[ONNX Layer: 889_DequantizeLinear]"
+},{
+  "Name": "886_quantized + Conv_59 + PWN(Add_61 + Relu_62)",
+  "LayerType": "CaskJitConv",
+  "Inputs": [
+  {
+    "Name": "676_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "888_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "682_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 1024,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 262144},
+  "Bias": {"Type": "Float", "Count": 1024},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "GENERIC",
+  "ParameterSubType": "PointWiseExpression",
+  "NbPointWiseExpressionInputArgs": 2,
+  "PointWiseExpressionInputArgs": ["arg0", "arg1"],
+  "NbPointWiseExpressionOutputVars": 1,
+  "PointWiseExpressionOutputVars": ["var1"],
+  "NbPointWiseExpressionParams": 0,
+  "PointWiseExpressionParams": [],
+  "NbPointWiseExpressionLiterals": 1,
+  "PointWiseExpressionLiterals": ["0.000000e+00f"],
+  "NbPointWiseExpressionOperations": 2,
+  "PointWiseExpressionOperations": ["auto const var0 = pwgen::iPlus(arg0, arg1);", "auto const var1 = pwgen::iMax(var0, literal0);"],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_stage4_warpsize4x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x70ff342513dcddd5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_59]\u001e[ONNX Layer: 885_QuantizeLinear]\u001e[ONNX Layer: 676_DequantizeLinear]\u001e[ONNX Layer: 886_DequantizeLinear]\u001e[ONNX Layer: Add_61]\u001e[ONNX Layer: Relu_62]\u001e[ONNX Layer: 682_QuantizeLinear]\u001e[ONNX Layer: 885_DequantizeLinear]\u001e[ONNX Layer: 888_DequantizeLinear]"
+},{
+  "Name": "892_quantized + Conv_63 + PWN(Relu_64)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "682_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "685_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 262144},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x5e4918ccf433630e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_63]\u001e[ONNX Layer: 891_QuantizeLinear]\u001e[ONNX Layer: 682_DequantizeLinear]\u001e[ONNX Layer: 892_DequantizeLinear]\u001e[ONNX Layer: Relu_64]\u001e[ONNX Layer: 891_DequantizeLinear]\u001e[ONNX Layer: 685_QuantizeLinear]"
+},{
+  "Name": "895_quantized + Conv_65 + PWN(Relu_66)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "685_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "688_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 589824},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+  "TacticValue": "0x214f03e23f252333",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_65]\u001e[ONNX Layer: 894_QuantizeLinear]\u001e[ONNX Layer: 685_DequantizeLinear]\u001e[ONNX Layer: 895_DequantizeLinear]\u001e[ONNX Layer: Relu_66]\u001e[ONNX Layer: 894_DequantizeLinear]\u001e[ONNX Layer: 688_QuantizeLinear]"
+},{
+  "Name": "898_quantized + Conv_67 + PWN(Add_68 + Relu_69)",
+  "LayerType": "CaskJitConv",
+  "Inputs": [
+  {
+    "Name": "688_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "682_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "692_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 1024,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 262144},
+  "Bias": {"Type": "Float", "Count": 1024},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "GENERIC",
+  "ParameterSubType": "PointWiseExpression",
+  "NbPointWiseExpressionInputArgs": 2,
+  "PointWiseExpressionInputArgs": ["arg0", "arg1"],
+  "NbPointWiseExpressionOutputVars": 1,
+  "PointWiseExpressionOutputVars": ["var1"],
+  "NbPointWiseExpressionParams": 0,
+  "PointWiseExpressionParams": [],
+  "NbPointWiseExpressionLiterals": 1,
+  "PointWiseExpressionLiterals": ["0.000000e+00f"],
+  "NbPointWiseExpressionOperations": 2,
+  "PointWiseExpressionOperations": ["auto const var0 = pwgen::iPlus(arg0, arg1);", "auto const var1 = pwgen::iMax(var0, literal0);"],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_stage4_warpsize4x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x70ff342513dcddd5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_67]\u001e[ONNX Layer: 897_QuantizeLinear]\u001e[ONNX Layer: 688_DequantizeLinear]\u001e[ONNX Layer: 898_DequantizeLinear]\u001e[ONNX Layer: Add_68]\u001e[ONNX Layer: Relu_69]\u001e[ONNX Layer: 692_QuantizeLinear]\u001e[ONNX Layer: 897_DequantizeLinear]\u001e[ONNX Layer: 682_DequantizeLinear]"
+},{
+  "Name": "901_quantized + Conv_70 + PWN(Relu_71)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "692_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "695_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 262144},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x5e4918ccf433630e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_70]\u001e[ONNX Layer: 900_QuantizeLinear]\u001e[ONNX Layer: 692_DequantizeLinear]\u001e[ONNX Layer: 901_DequantizeLinear]\u001e[ONNX Layer: Relu_71]\u001e[ONNX Layer: 900_DequantizeLinear]\u001e[ONNX Layer: 695_QuantizeLinear]"
+},{
+  "Name": "904_quantized + Conv_72 + PWN(Relu_73)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "695_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "698_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 589824},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+  "TacticValue": "0x214f03e23f252333",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_72]\u001e[ONNX Layer: 903_QuantizeLinear]\u001e[ONNX Layer: 695_DequantizeLinear]\u001e[ONNX Layer: 904_DequantizeLinear]\u001e[ONNX Layer: Relu_73]\u001e[ONNX Layer: 903_DequantizeLinear]\u001e[ONNX Layer: 698_QuantizeLinear]"
+},{
+  "Name": "907_quantized + Conv_74 + PWN(Add_75 + Relu_76)",
+  "LayerType": "CaskJitConv",
+  "Inputs": [
+  {
+    "Name": "698_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "692_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "702_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 1024,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 262144},
+  "Bias": {"Type": "Float", "Count": 1024},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "GENERIC",
+  "ParameterSubType": "PointWiseExpression",
+  "NbPointWiseExpressionInputArgs": 2,
+  "PointWiseExpressionInputArgs": ["arg0", "arg1"],
+  "NbPointWiseExpressionOutputVars": 1,
+  "PointWiseExpressionOutputVars": ["var1"],
+  "NbPointWiseExpressionParams": 0,
+  "PointWiseExpressionParams": [],
+  "NbPointWiseExpressionLiterals": 1,
+  "PointWiseExpressionLiterals": ["0.000000e+00f"],
+  "NbPointWiseExpressionOperations": 2,
+  "PointWiseExpressionOperations": ["auto const var0 = pwgen::iPlus(arg0, arg1);", "auto const var1 = pwgen::iMax(var0, literal0);"],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_stage4_warpsize4x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x70ff342513dcddd5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_74]\u001e[ONNX Layer: 906_QuantizeLinear]\u001e[ONNX Layer: 698_DequantizeLinear]\u001e[ONNX Layer: 907_DequantizeLinear]\u001e[ONNX Layer: Add_75]\u001e[ONNX Layer: Relu_76]\u001e[ONNX Layer: 702_QuantizeLinear]\u001e[ONNX Layer: 906_DequantizeLinear]\u001e[ONNX Layer: 692_DequantizeLinear]"
+},{
+  "Name": "910_quantized + Conv_77 + PWN(Relu_78)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "702_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "705_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 262144},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x5e4918ccf433630e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_77]\u001e[ONNX Layer: 909_QuantizeLinear]\u001e[ONNX Layer: 702_DequantizeLinear]\u001e[ONNX Layer: 910_DequantizeLinear]\u001e[ONNX Layer: Relu_78]\u001e[ONNX Layer: 909_DequantizeLinear]\u001e[ONNX Layer: 705_QuantizeLinear]"
+},{
+  "Name": "913_quantized + Conv_79 + PWN(Relu_80)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "705_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "708_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 589824},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+  "TacticValue": "0x214f03e23f252333",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_79]\u001e[ONNX Layer: 912_QuantizeLinear]\u001e[ONNX Layer: 705_DequantizeLinear]\u001e[ONNX Layer: 913_DequantizeLinear]\u001e[ONNX Layer: Relu_80]\u001e[ONNX Layer: 912_DequantizeLinear]\u001e[ONNX Layer: 708_QuantizeLinear]"
+},{
+  "Name": "916_quantized + Conv_81 + PWN(Add_82 + Relu_83)",
+  "LayerType": "CaskJitConv",
+  "Inputs": [
+  {
+    "Name": "708_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "702_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "712_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 1024,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 262144},
+  "Bias": {"Type": "Float", "Count": 1024},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "GENERIC",
+  "ParameterSubType": "PointWiseExpression",
+  "NbPointWiseExpressionInputArgs": 2,
+  "PointWiseExpressionInputArgs": ["arg0", "arg1"],
+  "NbPointWiseExpressionOutputVars": 1,
+  "PointWiseExpressionOutputVars": ["var1"],
+  "NbPointWiseExpressionParams": 0,
+  "PointWiseExpressionParams": [],
+  "NbPointWiseExpressionLiterals": 1,
+  "PointWiseExpressionLiterals": ["0.000000e+00f"],
+  "NbPointWiseExpressionOperations": 2,
+  "PointWiseExpressionOperations": ["auto const var0 = pwgen::iPlus(arg0, arg1);", "auto const var1 = pwgen::iMax(var0, literal0);"],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_stage4_warpsize4x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x70ff342513dcddd5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_81]\u001e[ONNX Layer: 915_QuantizeLinear]\u001e[ONNX Layer: 708_DequantizeLinear]\u001e[ONNX Layer: 916_DequantizeLinear]\u001e[ONNX Layer: Add_82]\u001e[ONNX Layer: Relu_83]\u001e[ONNX Layer: 712_QuantizeLinear]\u001e[ONNX Layer: 915_DequantizeLinear]\u001e[ONNX Layer: 702_DequantizeLinear]"
+},{
+  "Name": "919_quantized + Conv_84 + PWN(Relu_85)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "712_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "715_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 262144},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x5e4918ccf433630e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_84]\u001e[ONNX Layer: 918_QuantizeLinear]\u001e[ONNX Layer: 712_DequantizeLinear]\u001e[ONNX Layer: 919_DequantizeLinear]\u001e[ONNX Layer: Relu_85]\u001e[ONNX Layer: 918_DequantizeLinear]\u001e[ONNX Layer: 715_QuantizeLinear]"
+},{
+  "Name": "922_quantized + Conv_86 + PWN(Relu_87)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "715_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "718_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 589824},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+  "TacticValue": "0x214f03e23f252333",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_86]\u001e[ONNX Layer: 921_QuantizeLinear]\u001e[ONNX Layer: 715_DequantizeLinear]\u001e[ONNX Layer: 922_DequantizeLinear]\u001e[ONNX Layer: Relu_87]\u001e[ONNX Layer: 921_DequantizeLinear]\u001e[ONNX Layer: 718_QuantizeLinear]"
+},{
+  "Name": "925_quantized + Conv_88 + PWN(Add_89 + Relu_90)",
+  "LayerType": "CaskJitConv",
+  "Inputs": [
+  {
+    "Name": "718_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "712_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "722_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 1024,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 262144},
+  "Bias": {"Type": "Float", "Count": 1024},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "GENERIC",
+  "ParameterSubType": "PointWiseExpression",
+  "NbPointWiseExpressionInputArgs": 2,
+  "PointWiseExpressionInputArgs": ["arg0", "arg1"],
+  "NbPointWiseExpressionOutputVars": 1,
+  "PointWiseExpressionOutputVars": ["var1"],
+  "NbPointWiseExpressionParams": 0,
+  "PointWiseExpressionParams": [],
+  "NbPointWiseExpressionLiterals": 1,
+  "PointWiseExpressionLiterals": ["0.000000e+00f"],
+  "NbPointWiseExpressionOperations": 2,
+  "PointWiseExpressionOperations": ["auto const var0 = pwgen::iPlus(arg0, arg1);", "auto const var1 = pwgen::iMax(var0, literal0);"],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_stage4_warpsize4x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x70ff342513dcddd5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_88]\u001e[ONNX Layer: 924_QuantizeLinear]\u001e[ONNX Layer: 718_DequantizeLinear]\u001e[ONNX Layer: 925_DequantizeLinear]\u001e[ONNX Layer: Add_89]\u001e[ONNX Layer: Relu_90]\u001e[ONNX Layer: 722_QuantizeLinear]\u001e[ONNX Layer: 924_DequantizeLinear]\u001e[ONNX Layer: 712_DequantizeLinear]"
+},{
+  "Name": "928_quantized + Conv_91 + PWN(Relu_92)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "722_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "725_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 262144},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x5e4918ccf433630e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_91]\u001e[ONNX Layer: 927_QuantizeLinear]\u001e[ONNX Layer: 722_DequantizeLinear]\u001e[ONNX Layer: 928_DequantizeLinear]\u001e[ONNX Layer: Relu_92]\u001e[ONNX Layer: 927_DequantizeLinear]\u001e[ONNX Layer: 725_QuantizeLinear]"
+},{
+  "Name": "931_quantized + Conv_93 + PWN(Relu_94)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "725_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "728_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 589824},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+  "TacticValue": "0x214f03e23f252333",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_93]\u001e[ONNX Layer: 930_QuantizeLinear]\u001e[ONNX Layer: 725_DequantizeLinear]\u001e[ONNX Layer: 931_DequantizeLinear]\u001e[ONNX Layer: Relu_94]\u001e[ONNX Layer: 930_DequantizeLinear]\u001e[ONNX Layer: 728_QuantizeLinear]"
+},{
+  "Name": "934_quantized + Conv_95 + PWN(Add_96 + Relu_97)",
+  "LayerType": "CaskJitConv",
+  "Inputs": [
+  {
+    "Name": "728_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "722_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "732_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 1024,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 262144},
+  "Bias": {"Type": "Float", "Count": 1024},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "GENERIC",
+  "ParameterSubType": "PointWiseExpression",
+  "NbPointWiseExpressionInputArgs": 2,
+  "PointWiseExpressionInputArgs": ["arg0", "arg1"],
+  "NbPointWiseExpressionOutputVars": 1,
+  "PointWiseExpressionOutputVars": ["var1"],
+  "NbPointWiseExpressionParams": 0,
+  "PointWiseExpressionParams": [],
+  "NbPointWiseExpressionLiterals": 1,
+  "PointWiseExpressionLiterals": ["0.000000e+00f"],
+  "NbPointWiseExpressionOperations": 2,
+  "PointWiseExpressionOperations": ["auto const var0 = pwgen::iPlus(arg0, arg1);", "auto const var1 = pwgen::iMax(var0, literal0);"],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_stage4_warpsize4x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x70ff342513dcddd5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_95]\u001e[ONNX Layer: 933_QuantizeLinear]\u001e[ONNX Layer: 728_DequantizeLinear]\u001e[ONNX Layer: 934_DequantizeLinear]\u001e[ONNX Layer: Add_96]\u001e[ONNX Layer: Relu_97]\u001e[ONNX Layer: 732_QuantizeLinear]\u001e[ONNX Layer: 933_DequantizeLinear]\u001e[ONNX Layer: 722_DequantizeLinear]"
+},{
+  "Name": "937_quantized + Conv_98 + PWN(Relu_99)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "732_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "735_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 524288},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x716fcb85e712b30e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_98]\u001e[ONNX Layer: 936_QuantizeLinear]\u001e[ONNX Layer: 732_DequantizeLinear]\u001e[ONNX Layer: 937_DequantizeLinear]\u001e[ONNX Layer: Relu_99]\u001e[ONNX Layer: 936_DequantizeLinear]\u001e[ONNX Layer: 735_QuantizeLinear]"
+},{
+  "Name": "940_quantized + Conv_100 + PWN(Relu_101)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "735_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "738_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x64x64_stage6_warpsize2x2x1_g1_tensor16x8x32_t1r3s3",
+  "TacticValue": "0x705baf38e41eee0b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_100]\u001e[ONNX Layer: 939_QuantizeLinear]\u001e[ONNX Layer: 735_DequantizeLinear]\u001e[ONNX Layer: 940_DequantizeLinear]\u001e[ONNX Layer: Relu_101]\u001e[ONNX Layer: 939_DequantizeLinear]\u001e[ONNX Layer: 738_QuantizeLinear]"
+},{
+  "Name": "943_quantized + Conv_102",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "738_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "942_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,2048,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 2048,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 1048576},
+  "Bias": {"Type": "Float", "Count": 2048},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm75_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_simple_t1r1s1",
+  "TacticValue": "0x31276c9cc1913670",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_102]\u001e[ONNX Layer: 942_QuantizeLinear]\u001e[ONNX Layer: 738_DequantizeLinear]\u001e[ONNX Layer: 943_DequantizeLinear]"
+},{
+  "Name": "detector.img_neck.lateral_convs.0.conv.weight_quantized + Conv_120",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "732_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "765_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 262144},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x5e4918ccf433630e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_120]\u001e[ONNX Layer: 765_QuantizeLinear]\u001e[ONNX Layer: 732_DequantizeLinear]\u001e[ONNX Layer: detector.img_neck.lateral_convs.0.conv.weight_DequantizeLinear]"
+},{
+  "Name": "765_DequantizeLinear",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "765_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "765_DequantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "QDQ",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: 765_DequantizeLinear]"
+},{
+  "Name": "946_quantized + Conv_103",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "732_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,1024,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "945_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,2048,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 2048,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 2097152},
+  "Bias": {"Type": "Float", "Count": 2048},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r1s1",
+  "TacticValue": "0xdfdddae7a4bcc830",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_103]\u001e[ONNX Layer: 945_QuantizeLinear]\u001e[ONNX Layer: 732_DequantizeLinear]\u001e[ONNX Layer: 946_DequantizeLinear]"
+},{
+  "Name": "__myl_CastMulCastCastMulCastAddMaxCastMulMinMaxRounCast_myl56_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "945_QuantizeLinear_Output",
+    "Dimensions": [6,64,32,12,22],
+    "Strides": [540672,8448,1,704,32],
+    "StrideOrder": [4,3,0,2,1],
+    "Datatype": "Int8",
+    "Format": "(NC/32HW32) Thirty-two wide channel vectorized format"
+  },
+  {
+    "Name": "942_QuantizeLinear_Output",
+    "Dimensions": [6,64,32,12,22],
+    "Strides": [540672,8448,1,704,32],
+    "StrideOrder": [4,3,0,2,1],
+    "Datatype": "Int8",
+    "Format": "(NC/32HW32) Thirty-two wide channel vectorized format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye162_const-lit-in_myl56",
+    "Dimensions": [1],
+    "Strides": [1],
+    "StrideOrder": [0],
+    "Datatype": "Half",
+    "Format": "(Linear) Row major linear format"
+  },
+  {
+    "Name": "__mye166_const-lit-in_myl56",
+    "Dimensions": [1],
+    "Strides": [1],
+    "StrideOrder": [0],
+    "Datatype": "Half",
+    "Format": "(Linear) Row major linear format"
+  },
+  {
+    "Name": "__mye170_const-lit-in_myl56",
+    "Dimensions": [1],
+    "Strides": [1],
+    "StrideOrder": [0],
+    "Datatype": "Half",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "744_QuantizeLinear_Output",
+    "Dimensions": [6,64,32,12,22],
+    "Strides": [540672,8448,1,704,32],
+    "StrideOrder": [4,3,0,2,1],
+    "Datatype": "Int8",
+    "Format": "(NC/32HW32) Thirty-two wide channel vectorized format"
+  }],
+  "TacticName": "__myl_CastMulCastCastMulCastAddMaxCastMulMinMaxRounCast_0xc13feee95371282955719a6bfedef2fe",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Add_104]\u001e[ONNX Layer: Relu_105]\u001e[ONNX Layer: 744_QuantizeLinear]\u001e[ONNX Layer: 942_DequantizeLinear]\u001e[ONNX Layer: 945_DequantizeLinear]"
+},{
+  "Name": "949_quantized + Conv_106 + PWN(Relu_107)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "744_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,2048,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "747_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 1048576},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage6_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x3ffcb62b1c6bb94f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_106]\u001e[ONNX Layer: 948_QuantizeLinear]\u001e[ONNX Layer: 744_DequantizeLinear]\u001e[ONNX Layer: 949_DequantizeLinear]\u001e[ONNX Layer: Relu_107]\u001e[ONNX Layer: 948_DequantizeLinear]\u001e[ONNX Layer: 747_QuantizeLinear]"
+},{
+  "Name": "952_quantized + Conv_108 + PWN(Relu_109)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "747_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "750_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x64x64_stage6_warpsize2x2x1_g1_tensor16x8x32_t1r3s3",
+  "TacticValue": "0x705baf38e41eee0b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_108]\u001e[ONNX Layer: 951_QuantizeLinear]\u001e[ONNX Layer: 747_DequantizeLinear]\u001e[ONNX Layer: 952_DequantizeLinear]\u001e[ONNX Layer: Relu_109]\u001e[ONNX Layer: 951_DequantizeLinear]\u001e[ONNX Layer: 750_QuantizeLinear]"
+},{
+  "Name": "955_quantized + Conv_110",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "750_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "954_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,2048,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 2048,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 1048576},
+  "Bias": {"Type": "Float", "Count": 2048},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm75_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_simple_t1r1s1",
+  "TacticValue": "0x31276c9cc1913670",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_110]\u001e[ONNX Layer: 954_QuantizeLinear]\u001e[ONNX Layer: 750_DequantizeLinear]\u001e[ONNX Layer: 955_DequantizeLinear]"
+},{
+  "Name": "__myl_CastMulCastCastMulCastAddMaxCastMulMinMaxRounCast_myl60_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "744_QuantizeLinear_Output",
+    "Dimensions": [6,64,32,12,22],
+    "Strides": [540672,8448,1,704,32],
+    "StrideOrder": [4,3,0,2,1],
+    "Datatype": "Int8",
+    "Format": "(NC/32HW32) Thirty-two wide channel vectorized format"
+  },
+  {
+    "Name": "954_QuantizeLinear_Output",
+    "Dimensions": [6,64,32,12,22],
+    "Strides": [540672,8448,1,704,32],
+    "StrideOrder": [4,3,0,2,1],
+    "Datatype": "Int8",
+    "Format": "(NC/32HW32) Thirty-two wide channel vectorized format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye162_const-lit-in_myl60",
+    "Dimensions": [1],
+    "Strides": [1],
+    "StrideOrder": [0],
+    "Datatype": "Half",
+    "Format": "(Linear) Row major linear format"
+  },
+  {
+    "Name": "__mye166_const-lit-in_myl60",
+    "Dimensions": [1],
+    "Strides": [1],
+    "StrideOrder": [0],
+    "Datatype": "Half",
+    "Format": "(Linear) Row major linear format"
+  },
+  {
+    "Name": "__mye170_const-lit-in_myl60",
+    "Dimensions": [1],
+    "Strides": [1],
+    "StrideOrder": [0],
+    "Datatype": "Half",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "754_QuantizeLinear_Output",
+    "Dimensions": [6,64,32,12,22],
+    "Strides": [540672,8448,1,704,32],
+    "StrideOrder": [4,3,0,2,1],
+    "Datatype": "Int8",
+    "Format": "(NC/32HW32) Thirty-two wide channel vectorized format"
+  }],
+  "TacticName": "__myl_CastMulCastCastMulCastAddMaxCastMulMinMaxRounCast_0xc13feee95371282955719a6bfedef2fe",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Add_111]\u001e[ONNX Layer: Relu_112]\u001e[ONNX Layer: 754_QuantizeLinear]\u001e[ONNX Layer: 954_DequantizeLinear]\u001e[ONNX Layer: 744_DequantizeLinear]"
+},{
+  "Name": "958_quantized + Conv_113 + PWN(Relu_114)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "754_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,2048,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "757_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 1048576},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x128x64_stage6_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x3ffcb62b1c6bb94f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_113]\u001e[ONNX Layer: 957_QuantizeLinear]\u001e[ONNX Layer: 754_DequantizeLinear]\u001e[ONNX Layer: 958_DequantizeLinear]\u001e[ONNX Layer: Relu_114]\u001e[ONNX Layer: 957_DequantizeLinear]\u001e[ONNX Layer: 757_QuantizeLinear]"
+},{
+  "Name": "961_quantized + Conv_115 + PWN(Relu_116)",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "757_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "760_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 512,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 2359296},
+  "Bias": {"Type": "Float", "Count": 512},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "CLIPPED_RELU",
+  "ParameterSubType": "[0.000000,inf]",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x64x64_stage6_warpsize2x2x1_g1_tensor16x8x32_t1r3s3",
+  "TacticValue": "0x705baf38e41eee0b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_115]\u001e[ONNX Layer: 960_QuantizeLinear]\u001e[ONNX Layer: 757_DequantizeLinear]\u001e[ONNX Layer: 961_DequantizeLinear]\u001e[ONNX Layer: Relu_116]\u001e[ONNX Layer: 960_DequantizeLinear]\u001e[ONNX Layer: 760_QuantizeLinear]"
+},{
+  "Name": "964_quantized + Conv_117",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "760_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,512,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "963_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,2048,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 2048,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 1048576},
+  "Bias": {"Type": "Float", "Count": 2048},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm75_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor8x8x16_simple_t1r1s1",
+  "TacticValue": "0x31276c9cc1913670",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_117]\u001e[ONNX Layer: 963_QuantizeLinear]\u001e[ONNX Layer: 760_DequantizeLinear]\u001e[ONNX Layer: 964_DequantizeLinear]"
+},{
+  "Name": "__myl_CastMulCastCastMulCastAddMaxCastMulMinMaxRounCast_myl64_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "754_QuantizeLinear_Output",
+    "Dimensions": [6,64,32,12,22],
+    "Strides": [540672,8448,1,704,32],
+    "StrideOrder": [4,3,0,2,1],
+    "Datatype": "Int8",
+    "Format": "(NC/32HW32) Thirty-two wide channel vectorized format"
+  },
+  {
+    "Name": "963_QuantizeLinear_Output",
+    "Dimensions": [6,64,32,12,22],
+    "Strides": [540672,8448,1,704,32],
+    "StrideOrder": [4,3,0,2,1],
+    "Datatype": "Int8",
+    "Format": "(NC/32HW32) Thirty-two wide channel vectorized format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye162_const-lit-in_myl64",
+    "Dimensions": [1],
+    "Strides": [1],
+    "StrideOrder": [0],
+    "Datatype": "Half",
+    "Format": "(Linear) Row major linear format"
+  },
+  {
+    "Name": "__mye166_const-lit-in_myl64",
+    "Dimensions": [1],
+    "Strides": [1],
+    "StrideOrder": [0],
+    "Datatype": "Half",
+    "Format": "(Linear) Row major linear format"
+  },
+  {
+    "Name": "__mye170_const-lit-in_myl64",
+    "Dimensions": [1],
+    "Strides": [1],
+    "StrideOrder": [0],
+    "Datatype": "Half",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "764_QuantizeLinear_Output",
+    "Dimensions": [6,64,32,12,22],
+    "Strides": [540672,8448,1,704,32],
+    "StrideOrder": [4,3,0,2,1],
+    "Datatype": "Int8",
+    "Format": "(NC/32HW32) Thirty-two wide channel vectorized format"
+  }],
+  "TacticName": "__myl_CastMulCastCastMulCastAddMaxCastMulMinMaxRounCast_0xc13feee95371282955719a6bfedef2fe",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Add_118]\u001e[ONNX Layer: Relu_119]\u001e[ONNX Layer: 764_QuantizeLinear]\u001e[ONNX Layer: 963_DequantizeLinear]\u001e[ONNX Layer: 754_DequantizeLinear]"
+},{
+  "Name": "detector.img_neck.lateral_convs.1.conv.weight_quantized + Conv_121",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "764_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,2048,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "766_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Int8", "Count": 524288},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize96x64x64_stage3_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1",
+  "TacticValue": "0x483ad1560c6e5e27",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_121]\u001e[ONNX Layer: 766_QuantizeLinear]\u001e[ONNX Layer: 764_DequantizeLinear]\u001e[ONNX Layer: detector.img_neck.lateral_convs.1.conv.weight_DequantizeLinear]"
+},{
+  "Name": "Resize_128",
+  "LayerType": "Resize",
+  "Inputs": [
+  {
+    "Name": "766_QuantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,12,22],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "766_DequantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Resize",
+  "InterpolationMode": "NEAREST",
+  "ResizeScales": [0, 0, 0, 0, 0, 0, 0, 0],
+  "ExcludeOutside": 0,
+  "CubicCoeff": -0.75,
+  "CoordTransform": "kASYMMETRIC",
+  "ResizeSelector": "kFORMULA",
+  "NNRounding": "kFLOOR",
+  "TacticValue": "0x0000000000000005",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Resize_128]"
+},{
+  "Name": "766_DequantizeLinear",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "766_DequantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Int8",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "783",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "QDQ",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: 766_DequantizeLinear]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(Add_129)",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "765_DequantizeLinear_Output",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(Add_129)",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 1 to PWN(Add_129)",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "783",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(Add_129)",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_CastCastAddCast_myl70_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(Add_129)",
+    "Dimensions": [6,256,24,44],
+    "Strides": [270336,1,11264,256],
+    "StrideOrder": [3,0,2,1],
+    "Datatype": "Half",
+    "Format": "(NHWC) Channel major format"
+  },
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(Add_129)",
+    "Dimensions": [6,256,24,44],
+    "Strides": [270336,1,11264,256],
+    "StrideOrder": [3,0,2,1],
+    "Datatype": "Half",
+    "Format": "(NHWC) Channel major format"
+  }],
+  "Constants": [],
+  "Outputs": [
+  {
+    "Name": "784",
+    "Dimensions": [6,256,24,44],
+    "Strides": [270336,1,11264,256],
+    "StrideOrder": [3,0,2,1],
+    "Datatype": "Half",
+    "Format": "(NHWC) Channel major format"
+  }],
+  "TacticName": "__myl_CastCastAddCast_0xdd9e0dad3564b62d50175a636b5dbd2f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Add_129]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to Conv_130",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "784",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to Conv_130",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Conv_130",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to Conv_130",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "785",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Half", "Count": 589824},
+  "Bias": {"Type": "Half", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+  "TacticValue": "0x245530c34bd6090f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Conv_130]"
+},{
+  "Name": "Reshape_147",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "785",
+    "Location": "Device",
+    "Dimensions": [6,256,24,44],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "graph_output_cast_0",
+    "Location": "Device",
+    "Dimensions": [1,6,256,24,44],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: Reshape_147]"
+},{
+  "Name": "graph_output_cast0",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "graph_output_cast_0",
+    "Location": "Device",
+    "Dimensions": [1,6,256,24,44],
+    "Datatype": "Half",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "img_feat",
+    "Location": "Device",
+    "Dimensions": [1,6,256,24,44],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "CAST",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+}],
+"I/O Tensors": [
+{
+  "Name": "images",
+  "IOMode": "Input",
+  "DataType": "Float",
+  "Dimensions": [1,6,3,384,704],
+  "Location": "Device",
+  "IsShapeInferenceIO": false,
+  "ProfileInfo": [
+  {
+    "MinShape": [1,6,3,384,704],
+    "OptShape": [1,6,3,384,704],
+    "MaxShape": [1,6,3,384,704],
+    "Format": "Row major linear FP32 format (kLINEAR)"
+  }]
+},
+{
+  "Name": "img_feat",
+  "IOMode": "Output",
+  "DataType": "Float",
+  "Dimensions": [1,6,256,24,44],
+  "Location": "Device",
+  "IsShapeInferenceIO": false,
+  "ProfileInfo": [
+  {
+    "Format": "Row major linear FP32 format (kLINEAR)"
+  }]
+},
+{
+  "Name": "stereo_feat",
+  "IOMode": "Output",
+  "DataType": "Float",
+  "Dimensions": [6,256,96,176],
+  "Location": "Device",
+  "IsShapeInferenceIO": false,
+  "ProfileInfo": [
+  {
+    "Format": "Row major linear FP32 format (kLINEAR)"
+  }]
+}],
+"Engine Metadata": {
+  "Multi-Device": "Disabled"
+}}

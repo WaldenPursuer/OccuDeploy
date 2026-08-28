@@ -1,0 +1,16 @@
+{
+  "stamp": "2026-08-05T19:25:39.508979",
+  "profile": "int8_entropy_mixed_n8",
+  "samples": 8,
+  "method_by_segment": {
+    "main_encoder": "entropy",
+    "stereo_ref": "entropy",
+    "depthnet": "minmax",
+    "preprocess": "minmax",
+    "bev_occ": "minmax"
+  },
+  "histogram_calibration_limit": "ONNX Runtime 1.19 Entropy/Percentile native collector segfaults on DepthNet/preprocess/BEV large activation tensors; these segments use MinMax.",
+  "pure_entropy_claimed": false,
+  "output": "/home/q/test/OccuDeploy/export/engines/int8_entropy_mixed_n8",
+  "pass": true
+}

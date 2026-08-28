@@ -1,0 +1,52 @@
+{
+  "stamp": "2026-08-05T19:33:12.861302",
+  "scope": [
+    "Conv_43",
+    "MatMul_46",
+    "MatMul_49"
+  ],
+  "scope_matches_qat_demo": true,
+  "method": "MinMax explicit Q/DQ PTQ",
+  "samples": 8,
+  "onnx_bytes": 16554636,
+  "quantize_nodes": 6,
+  "dequantize_nodes": 9,
+  "folded_int32_bias_dq": 0,
+  "engine": "/home/q/test/OccuDeploy/export/engines/ptq_head_demo/seg_bev_encoder_occ_fp32.engine",
+  "engine_bytes": 17044596,
+  "latency_ms": {
+    "p50": 15.423600196838379,
+    "p95": 16.440012741088868,
+    "p99": 16.980110702514647,
+    "mean": 15.599884748458862,
+    "iterations": 20
+  },
+  "device_memory_bytes": 1152110592,
+  "io": [
+    {
+      "name": "bev_feat",
+      "mode": "TensorIOMode.INPUT",
+      "dtype": "DataType.FLOAT",
+      "shape": [
+        1,
+        64,
+        16,
+        200,
+        200
+      ]
+    },
+    {
+      "name": "occ_logits",
+      "mode": "TensorIOMode.OUTPUT",
+      "dtype": "DataType.FLOAT",
+      "shape": [
+        1,
+        200,
+        200,
+        16,
+        18
+      ]
+    }
+  ],
+  "pass": true
+}

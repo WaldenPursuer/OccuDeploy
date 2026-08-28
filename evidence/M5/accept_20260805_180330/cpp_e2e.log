@@ -1,0 +1,15 @@
+[OccPipeline] loaded backbone (export/engines/seg_img_encoder_stereo_main_fp32.engine)
+[OccPipeline] loaded stereo_ref (export/engines/seg_stereo_ref_fp32.engine)
+[OccPipeline] loaded depthnet_cnn (export/engines/seg_depthnet_stereo_deploy_fp32.engine)
+[OccPipeline] loaded voxel_pool (export/engines/voxel_pool_dynamic_fp32.engine)
+[OccPipeline] loaded pre_process (export/engines/seg_pre_process_fp32.engine)
+[OccPipeline] loaded bev_encoder_occ (export/engines/seg_bev_encoder_occ_fp32.engine)
+[frame 0] max_abs=0.072401 frame_max_abs=0.072401 agreement=0.999109
+[frame 1] max_abs=0.072401 frame_max_abs=0.0317883 agreement=0.999145
+[frame 2] max_abs=0.072401 frame_max_abs=0.0315289 agreement=0.999102
+[frame 3] max_abs=0.072401 frame_max_abs=0.0305829 agreement=0.999286
+[frame 4] max_abs=0.072401 frame_max_abs=0.0291414 agreement=0.999261
+[frame 5] max_abs=0.072401 frame_max_abs=0.0303087 agreement=0.999297
+[frame 6] max_abs=0.072401 frame_max_abs=0.0334535 agreement=0.999469
+[frame 7] max_abs=0.072401 frame_max_abs=0.028228 agreement=0.999413
+CPP_E2E_PASS "/home/q/test/OccuDeploy/evidence/M5/accept_20260805_180330/cpp_e2e.json"

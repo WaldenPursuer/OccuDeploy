@@ -1,0 +1,4 @@
+[check] numpy(f64) vs torch(f32) max_abs_err = 1.192e-07
+[done] bevpool_small: P=6000 I=700 out=(1, 1, 32, 32, 16) -> tests/golden/bevpool_small
+[check] numpy(f64) vs torch(f32) max_abs_err = 2.980e-08
+[done] bevpool_nusc_like: P=270000 I=26000 out=(1, 1, 200, 200, 80) -> tests/golden/bevpool_nusc_like

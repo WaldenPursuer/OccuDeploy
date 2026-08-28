@@ -1,0 +1,44 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "x86-release",
+      "displayName": "x86_64 Release (RTX 4090, CUDA 12.4)",
+      "binaryDir": "${sourceDir}/build/x86-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CUDA_COMPILER": "/usr/local/cuda-12.4/bin/nvcc",
+        "CMAKE_CUDA_ARCHITECTURES": "87;89"
+      }
+    },
+    {
+      "name": "jetson-release",
+      "displayName": "Jetson Orin NX 16GB Super (JetPack 6.2+)",
+      "binaryDir": "${sourceDir}/build/jetson-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CUDA_COMPILER": "/usr/local/cuda/bin/nvcc",
+        "CMAKE_CUDA_ARCHITECTURES": "87",
+        "TENSORRT_INCLUDE_DIR": "/usr/include",
+        "TENSORRT_LIB_DIR": "/usr/lib/aarch64-linux-gnu",
+        "OCCUDEPLOY_TARGET_PLATFORM": "jetson_orin_nx_16gb_super"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "x86-release", "configurePreset": "x86-release" },
+    { "name": "jetson-release", "configurePreset": "jetson-release" }
+  ],
+  "testPresets": [
+    {
+      "name": "x86-release",
+      "configurePreset": "x86-release",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "jetson-release",
+      "configurePreset": "jetson-release",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}

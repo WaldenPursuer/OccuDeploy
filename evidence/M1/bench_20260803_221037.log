@@ -1,0 +1,10 @@
+device=NVIDIA GeForce RTX 4090 sm_89  case P=270000 I=26000 C=80 out_voxels=40000
+[atomic_fp32  ] max_abs_err=2.980e-08 tol=1e-04 PASS
+  bench iters=1000 mean=0.0771 ms p50=0.0768 p95=0.0778 p99=0.0909
+[segment_fp32 ] max_abs_err=2.980e-08 tol=1e-04 PASS
+  bench iters=1000 mean=0.0261 ms p50=0.0259 p95=0.0266 p99=0.0307
+[atomic_fp16  ] max_abs_err=7.294e-05 tol=5e-02 PASS
+  bench iters=1000 mean=0.0762 ms p50=0.0758 p95=0.0768 p99=0.0881
+[segment_fp16 ] max_abs_err=7.294e-05 tol=5e-02 PASS
+  bench iters=1000 mean=0.0252 ms p50=0.0253 p95=0.0256 p99=0.0267
+json written: benchmarks/raw/bevpool_nusc_like_20260803_221037.json

@@ -1,0 +1,6 @@
+# Lightweight deps for host CI (no CUDA / TensorRT).
+# Install torch separately:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+numpy>=1.24
+pytest
+ruff>=0.6

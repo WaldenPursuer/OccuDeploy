@@ -1,0 +1,10 @@
+{
+  "tensorrt": "11.2.1.2",
+  "golden": "tests/golden/real_val_median",
+  "fp16": false,
+  "kernel": 1,
+  "max_abs_err": 4.768e-07,
+  "tol": 0.0001,
+  "pass": true,
+  "source_log": "evidence/M3/b6_trt_align_fp32.log"
+}

@@ -1,0 +1,20 @@
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Looking in links: https://download.pytorch.org/whl/torch_stable.html
+Collecting torch==1.10.0+cu113
+  Downloading https://download.pytorch.org/whl/cu113/torch-1.10.0%2Bcu113-cp38-cp38-linux_x86_64.whl (1821.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 GB 2.1 MB/s eta 0:00:00
+
+Collecting torchvision==0.11.0+cu113
+  Downloading https://download.pytorch.org/whl/cu113/torchvision-0.11.0%2Bcu113-cp38-cp38-linux_x86_64.whl (21.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 21.8/21.8 MB 2.2 MB/s eta 0:00:00
+
+Collecting typing-extensions (from torch==1.10.0+cu113)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/8b/54/b1ae86c0973cc6f0210b53d508ca3641fb6d0c56823f288d108bc7ab3cc8/typing_extensions-4.13.2-py3-none-any.whl (45 kB)
+Collecting numpy (from torchvision==0.11.0+cu113)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/98/5d/5738903efe0ecb73e51eb44feafba32bdba2081263d40c5043568ff60faf/numpy-1.24.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.3/17.3 MB 2.9 MB/s eta 0:00:00
+
+Collecting pillow!=8.3.0,>=5.3.0 (from torchvision==0.11.0+cu113)
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/fb/ad/435fe29865f98a8fbdc64add8875a6e4f8c97749a93577a8919ec6f32c64/pillow-10.4.0-cp38-cp38-manylinux_2_28_x86_64.whl (4.5 MB)
+Installing collected packages: typing-extensions, pillow, numpy, torch, torchvision
+Successfully installed numpy-1.24.4 pillow-10.4.0 torch-1.10.0+cu113 torchvision-0.11.0+cu113 typing-extensions-4.13.2

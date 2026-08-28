@@ -1,0 +1,8 @@
+[bench] loaded plugin build/x86-release/plugins/voxel_pool_v3/libvoxel_pool_v3_plugin.so
+[OccPipeline] loaded voxel_pool (export/engines/voxel_pool_hybrid_fp32.engine)
+[OccPipeline] loaded bev_encoder_occ (export/engines/seg_bev_encoder_occ_fp32.engine)
+device=NVIDIA GeForce RTX 4090 sm_89
+pipeline: backbone=no voxel_pool=yes bev=yes e2e_occ=false (DepthNet host)
+[voxel_pool] L0 p50/p95/p99 = 0.123 / 0.142 / 0.149 ms | L1 p50/p95/p99 = 5.464 / 5.671 / 5.763 ms
+[bev_encoder_occ] L0 p50/p95/p99 = 11.234 / 11.727 / 11.892 ms | L1 p50/p95/p99 = 23.296 / 23.772 / 26.865 ms
+wrote evidence/M5/runtime_bench_voxelpool_real.json

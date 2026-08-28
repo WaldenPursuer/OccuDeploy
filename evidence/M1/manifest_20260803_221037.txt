@@ -1,0 +1,10 @@
+# M1 evidence manifest (20260803_221037)
+git_commit: not-a-repo-yet
+NVIDIA GeForce RTX 4090, 580.159.03, 2715 MHz, 450.00 W
+71d3442620014524f20433273bfff1880d6c4b7fd3109a7602a0723b1eece6a6  evidence/M1/bench_20260803_221037.log
+47034c41a128997d573a2774c5c38160ebaff2ff5b2fd3dd12b4db4cae744850  evidence/M1/bevpool_nusc_like_20260803_221037.json
+aa1d39a6dd1eb70952b62888f60e03fafcc93f4f9284bebbd69b39875a26bf28  evidence/M1/ctest_20260803_221037.log
+3dd9636ad01f59ab25b1a771b3f5de150a0fd365e48a62b1686c4fd53eac76a7  evidence/M1/golden_20260803_221037.log
+3cf3db3b76c38921dce44dba30a92a58829a7739f3af21bc55df563033fbc1a3  evidence/M1/manifest_20260803_221037.txt
+f73e0a8b0dcf770a79e44bb07c239d69f9d10e1689c9d153ee02075ceb27b77f  tests/golden/bevpool_nusc_like/manifest.json
+3dff9360027b470a2b653d87808ddc2b33ddc027dd55027dae309b7e05dfe3c4  tests/golden/bevpool_small/manifest.json

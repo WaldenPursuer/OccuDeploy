@@ -1,0 +1,150 @@
+{
+  "stamp": "2026-08-05T20:31:49.138241",
+  "tensorrt": "11.2.1.2",
+  "onnxruntime": "1.19.2",
+  "calibration_manifest": "export/m6_calib/train_stratified64/manifest.json",
+  "calibration_samples": 32,
+  "quant_base": "fp16",
+  "nodes_config": "quantization/m6_profiles.json",
+  "profile_name": "main_ref",
+  "variants": {
+    "int8_minmax_n32": {
+      "segments": {
+        "main_encoder": {
+          "onnx_bytes": 25626940,
+          "quantize_nodes": 103,
+          "dequantize_nodes": 157,
+          "folded_int32_bias_dq": 0,
+          "default_opset": 19,
+          "scale_tensors": 260,
+          "scale_min": 6.139278411865234e-05,
+          "scale_max": 1.0,
+          "zero_point_tensors": 260,
+          "all_zero_points_zero": true,
+          "io_contract_preserved": true,
+          "graph_strategy": "FP16 base + explicit signed-symmetric QDQ",
+          "quant_base": "fp16",
+          "preprocessed_source": "export/m6_quant_rework/preprocessed/fp16/seg_img_encoder_stereo_main_fp32.onnx",
+          "nodes_to_exclude": [
+            "Conv_1",
+            "Conv_130"
+          ],
+          "nodes_to_quantize": [],
+          "reused_onnx": false,
+          "onnx": "export/m6_quant_rework/int8_minmax_n32/seg_img_encoder_stereo_main_fp32_int8_minmax_n32.onnx",
+          "engine": "export/engines_rework/int8_minmax_n32/seg_img_encoder_stereo_main_fp32.engine",
+          "engine_bytes": 297625068,
+          "reused_engine": false,
+          "build_and_benchmark_seconds": 213.02364408702124,
+          "latency_ms": {
+            "p50": 1.3422719836235046,
+            "p95": 1.3681663811206817,
+            "p99": 1.3812121868133544,
+            "mean": 1.3449503779411316,
+            "iterations": 30
+          },
+          "device_memory_bytes": 87588864,
+          "io": [
+            {
+              "name": "images",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                3,
+                384,
+                704
+              ]
+            },
+            {
+              "name": "img_feat",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                256,
+                24,
+                44
+              ]
+            },
+            {
+              "name": "stereo_feat",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                256,
+                96,
+                176
+              ]
+            }
+          ]
+        },
+        "stereo_ref": {
+          "onnx_bytes": 265172,
+          "quantize_nodes": 17,
+          "dequantize_nodes": 26,
+          "folded_int32_bias_dq": 0,
+          "default_opset": 19,
+          "scale_tensors": 43,
+          "scale_min": 6.93202018737793e-05,
+          "scale_max": 1.0,
+          "zero_point_tensors": 43,
+          "all_zero_points_zero": true,
+          "io_contract_preserved": true,
+          "graph_strategy": "FP16 base + explicit signed-symmetric QDQ",
+          "quant_base": "fp16",
+          "preprocessed_source": "export/m6_quant_rework/preprocessed/fp16/seg_stereo_ref_fp32.onnx",
+          "nodes_to_exclude": [
+            "Conv_1",
+            "Conv_23"
+          ],
+          "nodes_to_quantize": [],
+          "reused_onnx": false,
+          "onnx": "export/m6_quant_rework/int8_minmax_n32/seg_stereo_ref_fp32_int8_minmax_n32.onnx",
+          "engine": "export/engines_rework/int8_minmax_n32/seg_stereo_ref_fp32.engine",
+          "engine_bytes": 156411924,
+          "reused_engine": false,
+          "build_and_benchmark_seconds": 34.402115862001665,
+          "latency_ms": {
+            "p50": 0.6563839912414551,
+            "p95": 0.6979584038257598,
+            "p99": 0.7085772687196732,
+            "mean": 0.661790931224823,
+            "iterations": 30
+          },
+          "device_memory_bytes": 123273216,
+          "io": [
+            {
+              "name": "images",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                3,
+                384,
+                704
+              ]
+            },
+            {
+              "name": "stereo_feat",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                256,
+                96,
+                176
+              ]
+            }
+          ]
+        }
+      },
+      "pass": true
+    }
+  },
+  "pass": true
+}

@@ -1,0 +1,8 @@
+dump_dir=/home/q/test/OccuDeploy/export/hybrid_io
+start_frame=1
+frames=8
+pack=key
+messages=56
+cameras=CAM_FRONT_LEFT,CAM_FRONT,CAM_FRONT_RIGHT,CAM_BACK_LEFT,CAM_BACK,CAM_BACK_RIGHT
+frame_index_topic=/occu_deploy/hybrid_frame_index
+inference=hybrid_io_via_frame_index

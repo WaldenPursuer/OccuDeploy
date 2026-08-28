@@ -1,0 +1,6 @@
+[OccPipeline] skip backbone (missing /tmp/no_engines/seg_img_backbone_neck_fp32.engine)
+[OccPipeline] skip bev_encoder_occ (missing /tmp/no_engines/seg_bev_encoder_occ_fp32.engine)
+[OccPipeline] no engines loaded under /tmp/no_engines
+No engines loaded. Build engines first, e.g.
+  python scripts/m4_align_and_build_engines.py
+device=NVIDIA GeForce RTX 4090 sm_89

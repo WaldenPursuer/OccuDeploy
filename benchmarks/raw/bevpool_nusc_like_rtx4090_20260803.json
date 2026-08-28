@@ -1,0 +1,12 @@
+{
+  "device": "NVIDIA GeForce RTX 4090",
+  "case": "tests/golden/bevpool_nusc_like",
+  "P": 270000, "I": 26000, "C": 80,
+  "variants": {
+    "atomic_fp32": {"max_abs_err": 2.980232e-08, "pass": true, "mean_ms": 0.080980, "p50_ms": 0.080896, "p95_ms": 0.081920, "p99_ms": 0.096256},
+    "segment_fp32": {"max_abs_err": 2.980232e-08, "pass": true, "mean_ms": 0.026433, "p50_ms": 0.026272, "p95_ms": 0.026624, "p99_ms": 0.034816},
+    "atomic_fp16": {"max_abs_err": 7.293839e-05, "pass": true, "mean_ms": 0.077483, "p50_ms": 0.076736, "p95_ms": 0.088906, "p99_ms": 0.114689},
+    "segment_fp16": {"max_abs_err": 7.293839e-05, "pass": true, "mean_ms": 0.025426, "p50_ms": 0.025536, "p95_ms": 0.025600, "p99_ms": 0.032417}
+  },
+  "warmup": 200, "iters": 1000
+}

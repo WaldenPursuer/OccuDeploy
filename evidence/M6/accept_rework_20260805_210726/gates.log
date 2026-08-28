@@ -1,0 +1,7 @@
+M6_INT8_REWORK_GATES_PASS
+{
+  "winner": "main_ref_depthnet",
+  "miou_drop": 0.07035140395139905,
+  "latency_gain_percent": 6.240911209913655,
+  "memory_gain_percent": 4.935080472508375
+}

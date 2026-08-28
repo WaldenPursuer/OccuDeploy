@@ -1,0 +1,10 @@
+[INFO] [1785999365.350477503] [rosbag2_storage]: Opened database '/home/q/test/OccuDeploy/evidence/M7/bags/hybrid_all_f1_8_20260806_145604/hybrid_all_f1_8_20260806_145604_0.db3' for READ_WRITE.
+frame_0001: wrote 18 images + frame_index=1 @ pack=all
+frame_0002: wrote 18 images + frame_index=2 @ pack=all
+frame_0003: wrote 18 images + frame_index=3 @ pack=all
+frame_0004: wrote 18 images + frame_index=4 @ pack=all
+frame_0005: wrote 18 images + frame_index=5 @ pack=all
+frame_0006: wrote 18 images + frame_index=6 @ pack=all
+frame_0007: wrote 18 images + frame_index=7 @ pack=all
+frame_0008: wrote 18 images + frame_index=8 @ pack=all
+OK: 152 messages -> /home/q/test/OccuDeploy/evidence/M7/bags/hybrid_all_f1_8_20260806_145604

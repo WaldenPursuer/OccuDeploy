@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "board_measured": false,
+  "planned_only": true,
+  "modes": [
+    {
+      "label": "25W",
+      "nvpmodel_id": 2
+    }
+  ],
+  "profiles": [
+    {
+      "name": "fp16",
+      "engines_dir": "export/engines_m9/fp16"
+    },
+    {
+      "name": "main_ref_depthnet",
+      "engines_dir": "export/engines_m9/main_ref_depthnet"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[fp32] main_encoder: 8.445 ms, 127664796 bytes
+[fp32] stereo_ref: 1.998 ms, 1407828 bytes
+[fp32] depthnet: 1.602 ms, 39485964 bytes
+[fp32] preprocess: 3.321 ms, 378156 bytes
+[fp32] bev_occ: 16.185 ms, 17078372 bytes
+[fp16] main_encoder: 1.985 ms, 112021332 bytes
+[fp16] stereo_ref: 0.708 ms, 62258620 bytes
+[fp16] depthnet: 0.513 ms, 13198988 bytes
+[fp16] preprocess: 0.825 ms, 200836 bytes
+[fp16] bev_occ: 5.234 ms, 8631532 bytes
+[int8_minmax_n8] main_encoder: 2.077 ms, 62198404 bytes
+[int8_minmax_n8] stereo_ref: 1.195 ms, 35269772 bytes
+[int8_minmax_n8] depthnet: 0.411 ms, 8905260 bytes
+[int8_minmax_n8] preprocess: 0.897 ms, 102544372 bytes
+[int8_minmax_n8] bev_occ: 5.256 ms, 146770372 bytes
+{
+  "variants": [
+    "fp32",
+    "fp16",
+    "int8_minmax_n8"
+  ],
+  "pass": true,
+  "evidence": "/home/q/test/OccuDeploy/evidence/M6/engine_build.json"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "bevpool_nusc_like",
+  "comment": "接近 BEVDet R50 nuScenes 规模的性能用例：6 相机、D=59、feat 16x44x80、BEV 200x200；点数/非空体素比例参照公开实现的量级，真实几何在 M3 用 nuScenes 标定替换",
+  "seed": 20260803,
+  "B": 1, "N": 6, "D": 59, "fH": 16, "fW": 44, "C": 80,
+  "Dz": 1, "Dy": 200, "Dx": 200,
+  "num_points": 270000, "num_voxels": 26000
+}

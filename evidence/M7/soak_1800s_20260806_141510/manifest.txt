@@ -1,0 +1,9 @@
+# M7 memory soak manifest
+timestamp: 20260806_141510
+duration_sec: 1799
+exit_code: 0
+
+cbee5d31e4db1e3991d73388107f8845fa23f15d4da99a3a1e51ac185e6a7193  /home/q/test/OccuDeploy/evidence/M7/soak_1800s_20260806_141510/bag_loop.log
+f9b5af35f3d6e9ef32f414ce4d7e6ec8a1415f1151a49ca9e8ae5c6fe3e5e1a7  /home/q/test/OccuDeploy/evidence/M7/soak_1800s_20260806_141510/memory_samples.csv
+d0a67f25338fa051e963c3d87ae3b8add534ef4daed7bcda25548ae85b2005b8  /home/q/test/OccuDeploy/evidence/M7/soak_1800s_20260806_141510/node.log
+3011a8831ced1df012af477d510e691023279faf12ead272c9bf79c912834636  /home/q/test/OccuDeploy/evidence/M7/soak_1800s_20260806_141510/soak_summary.json

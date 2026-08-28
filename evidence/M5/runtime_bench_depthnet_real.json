@@ -1,0 +1,27 @@
+{
+  "milestone": "M5",
+  "device": "NVIDIA GeForce RTX 4090",
+  "sm": "89",
+  "latency_defs": {
+    "L0": "pure enqueueV3 GPU time (CUDA events; inputs on device)",
+    "L1": "H2D + enqueueV3 + D2H (CUDA events)"
+  },
+  "e2e_occupancy": false,
+  "note": "Per-segment latency. DepthNet CNN is TRT; pose/grid_sample cost-volume and ranks remain host. VoxelPool static (P,I); not full Occ E2E.",
+  "segments": [
+  {
+    "name": "depthnet_cnn",
+    "engine": "export/engines/seg_depthnet_stereo_cnn_fp32.engine",
+    "warmup": 50,
+    "iters": 200,
+    "tensors": [
+      {"name": "img_feat", "mode": "input", "dtype": "fp32", "shape": "[6,256,24,44]", "bytes": 6488064},
+      {"name": "mlp_input", "mode": "input", "dtype": "fp32", "shape": "[1,6,27]", "bytes": 648},
+      {"name": "cost_volume", "mode": "input", "dtype": "fp32", "shape": "[6,88,96,176]", "bytes": 35684352},
+      {"name": "depth_context", "mode": "output", "dtype": "fp32", "shape": "[6,120,24,44]", "bytes": 3041280}
+    ],
+    "L0": {"p50_ms": 1.589760, "p95_ms": 1.659955, "p99_ms": 1.666069, "mean_ms": 1.610855},
+    "L1": {"p50_ms": 4.043504, "p95_ms": 4.201803, "p99_ms": 4.328726, "mean_ms": 4.058373}
+  }
+  ]
+}

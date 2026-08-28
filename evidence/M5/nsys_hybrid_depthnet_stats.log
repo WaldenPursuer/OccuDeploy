@@ -1,0 +1,5 @@
+Generating SQLite file evidence/M5/nsys_hybrid_depthnet_trt.sqlite from evidence/M5/nsys_hybrid_depthnet_trt.nsys-rep
+Processing [evidence/M5/nsys_hybrid_depthnet_trt.sqlite] with [/usr/local/cuda-12.4/nsight-systems-2023.4.4/host-linux-x64/reports/cuda_gpu_kern_sum.py] to [evidence/M5/nsys_hybrid_depthnet_stats_cuda_gpu_kern_sum.csv]... PROCESSED
+
+Processing [evidence/M5/nsys_hybrid_depthnet_trt.sqlite] with [/usr/local/cuda-12.4/nsight-systems-2023.4.4/host-linux-x64/reports/nvtx_sum.py] to [evidence/M5/nsys_hybrid_depthnet_stats_nvtx_sum.csv]... PROCESSED
+

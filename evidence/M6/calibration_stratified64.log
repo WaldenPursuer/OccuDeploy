@@ -1,0 +1,78 @@
+/home/q/test/OccuDeploy/third_party/BEVDet/mmdet3d/datasets/pipelines/loading.py:1081: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at  ../torch/csrc/utils/tensor_new.cpp:201.)
+  gt_boxes, gt_labels = torch.Tensor(gt_boxes), torch.tensor(gt_labels)
+/home/q/test/OccuDeploy/third_party/BEVDet/mmdet3d/models/necks/view_transformer.py:218: UserWarning: torch.range is deprecated and will be removed in a future release because its behavior is inconsistent with Python's range builtin. Instead, use torch.arange, which produces values in [start, end).
+  ranks_depth = torch.range(
+/home/q/test/OccuDeploy/third_party/BEVDet/mmdet3d/models/necks/view_transformer.py:220: UserWarning: torch.range is deprecated and will be removed in a future release because its behavior is inconsistent with Python's range builtin. Instead, use torch.arange, which produces values in [start, end).
+  ranks_feat = torch.range(
+/home/q/test/OccuDeploy/third_party/BEVDet/mmdet3d/models/necks/view_transformer.py:228: UserWarning: torch.range is deprecated and will be removed in a future release because its behavior is inconsistent with Python's range builtin. Instead, use torch.arange, which produces values in [start, end).
+  batch_idx = torch.range(0, B - 1).reshape(B, 1). \
+load checkpoint from local path: /home/q/test/OccuDeploy/data/checkpoints/bevdet_occ/bevdet-occ-r50-4d-stereo_384704-24e.pth
+[m6-calib] 1/64 index=8226 token=146aa3949bf44b28909ef75c7f156a06
+[m6-calib] 2/64 index=2577 token=84d3baac7158402fa8c1290096836277
+[m6-calib] 3/64 index=14081 token=bd7ab191aa4346ddbc2b16608389d33f
+[m6-calib] 4/64 index=1228 token=224e8308c04f400da0f8cc76a51ff19e
+[m6-calib] 5/64 index=8438 token=f015a42d7682446f902ac24dcaca0af0
+[m6-calib] 6/64 index=4280 token=4c50182e8e7c499f8f0f2dd8c6b7882d
+[m6-calib] 7/64 index=16926 token=a59d87004b064fb79947100aceab09b9
+[m6-calib] 8/64 index=16620 token=d885687979384c1eb6bf37a5a0b8d9c3
+[m6-calib] 9/64 index=9412 token=ffd4802f003d419f8a0131be9a1705a3
+[m6-calib] 10/64 index=4962 token=de6f040709bb453ea883245da7d3cba8
+[m6-calib] 11/64 index=7306 token=99d83255b6aa488eb44216ced99bbe27
+[m6-calib] 12/64 index=8784 token=bf3d1ea3fb0349aeb2afad1c216c6f7d
+[m6-calib] 13/64 index=12904 token=ba5318bac21d457d88cfa5cbf8a06ac8
+[m6-calib] 14/64 index=10538 token=3de0417fffba4fa99989ed76d127d647
+[m6-calib] 15/64 index=826 token=f5ec1478983e4099be5e87c5eccece03
+[m6-calib] 16/64 index=6892 token=cd09922e5d414dcbb5fd979457600f16
+[m6-calib] 17/64 index=21196 token=558c24573b794623a76701df2fa42c99
+[m6-calib] 18/64 index=4733 token=6453b3a957f44d06bb37e4ab8545e57f
+[m6-calib] 19/64 index=23708 token=06152bc24fc34797a13fe8e5cc1d4813
+[m6-calib] 20/64 index=13703 token=f1c6c6fddd5844cba0900de1d800890b
+[m6-calib] 21/64 index=21436 token=58459647591f4c2fb492667626ebd7e9
+[m6-calib] 22/64 index=26982 token=932676436dcd4ae89d42189b320d4966
+[m6-calib] 23/64 index=11992 token=ef6b7a9813cd4897a8a9263d674882cd
+[m6-calib] 24/64 index=8767 token=f8eeb133869c4e409da3e1e8dd9d1e98
+[m6-calib] 25/64 index=21983 token=aacbdf36321f4e5bb3b603dcf63f1948
+[m6-calib] 26/64 index=349 token=79f507d791c441529e605f9311568fcf
+[m6-calib] 27/64 index=24182 token=40e1340b8816431b8d612b8abdbf5dd6
+[m6-calib] 28/64 index=24688 token=4beb21a196c84949a59399443800e559
+[m6-calib] 29/64 index=19391 token=5fe8f144ba994cfabe575593ac4d1236
+[m6-calib] 30/64 index=23455 token=8bd0606a656b4ae98519140531c960a0
+[m6-calib] 31/64 index=20469 token=0733312030d04531ae62435b1b32afce
+[m6-calib] 32/64 index=6239 token=5d549f7113254e009216c95d9e09f27f
+[m6-calib] 33/64 index=18219 token=29d54975b5de4636871c8578aa408ff4
+[m6-calib] 34/64 index=26092 token=80fba26faaff48c0a77f3fff3e07a4b8
+[m6-calib] 35/64 index=25482 token=4912b2fbbc164e089f11cadbed667d52
+[m6-calib] 36/64 index=11606 token=cfba4383db7241a7b744986e246a40c9
+[m6-calib] 37/64 index=16344 token=a03e2253704342e2976f4609614f397d
+[m6-calib] 38/64 index=11577 token=956b3ab6377d4a6ea488c8a910818ba1
+[m6-calib] 39/64 index=11158 token=65c9efbd70de4f3a886cf377b99b4557
+[m6-calib] 40/64 index=270 token=a3e6096501ba403f8bb9b3b26c1db065
+[m6-calib] 41/64 index=8926 token=e78c254cb95f4d62bd9551869f02c15d
+[m6-calib] 42/64 index=9745 token=0e0f146752af47e4819d9e810088f306
+[m6-calib] 43/64 index=13278 token=1b6ddc48de4e468e8eba5fd33cad2d36
+[m6-calib] 44/64 index=6305 token=09e74cd39b204772a30a985e3a1cba94
+[m6-calib] 45/64 index=21713 token=99ffd2f6dc324f6b9e88a6190b904ea6
+[m6-calib] 46/64 index=18411 token=634cc5f8d02740ec877154a67599d159
+[m6-calib] 47/64 index=1739 token=37ee0263ec47496fbc7ed2555b6d7003
+[m6-calib] 48/64 index=17933 token=c251eb330e304affa0577415d7a5fd6a
+[m6-calib] 49/64 index=22243 token=82b026a3cdaa461c81c2a78c00ff935f
+[m6-calib] 50/64 index=11922 token=f242e61869464a47baa27d5810305f60
+[m6-calib] 51/64 index=13743 token=e6d807c9866c4fdd9c0529090eb1098e
+[m6-calib] 52/64 index=1645 token=51a40e69d2b7418abed3e6dd6e3b78ce
+[m6-calib] 53/64 index=18600 token=9c61fba8a4e545cd80fb1df3d3883b1c
+[m6-calib] 54/64 index=3562 token=850a394b9fd14e47b1f0d8830637c284
+[m6-calib] 55/64 index=3164 token=bbd0422566e842b7b85b57fb4679c257
+[m6-calib] 56/64 index=10786 token=66f80a199363439988145b1c59008804
+[m6-calib] 57/64 index=2742 token=6e8c7064865b473c87091fd3bfce31b0
+[m6-calib] 58/64 index=7173 token=c1e727daa345457dbd7f0cbadb688177
+[m6-calib] 59/64 index=21243 token=c35cd4727e1d4feeb3b78ffa93cb2b03
+[m6-calib] 60/64 index=15898 token=64f99c462fa943ae8938051596d404c5
+[m6-calib] 61/64 index=3994 token=b624ccc1f195426998bf1ada4d1c6b2f
+[m6-calib] 62/64 index=25421 token=e3572e120e864494ba19ab547a30d44c
+[m6-calib] 63/64 index=22657 token=48e84ae3d7094aa1a4b48f5c818a7600
+[m6-calib] 64/64 index=26438 token=cb4527f15788499ab7c61439087f823c
+{
+  "split": "train",
+  "sample_count": 64,
+  "out": "/home/q/test/OccuDeploy/export/m6_calib/train_stratified64"
+}

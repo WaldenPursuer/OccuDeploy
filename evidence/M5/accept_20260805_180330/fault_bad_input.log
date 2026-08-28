@@ -1,0 +1,7 @@
+[OccPipeline] loaded backbone (export/engines/seg_img_encoder_stereo_main_fp32.engine)
+[OccPipeline] loaded stereo_ref (export/engines/seg_stereo_ref_fp32.engine)
+[OccPipeline] loaded depthnet_cnn (export/engines/seg_depthnet_stereo_deploy_fp32.engine)
+[OccPipeline] loaded voxel_pool (export/engines/voxel_pool_dynamic_fp32.engine)
+[OccPipeline] loaded pre_process (export/engines/seg_pre_process_fp32.engine)
+[OccPipeline] loaded bev_encoder_occ (export/engines/seg_bev_encoder_occ_fp32.engine)
+CPP_E2E_ERROR: filesystem error: directory iterator cannot open directory: No such file or directory [/does/not/exist]

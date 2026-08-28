@@ -1,0 +1,2184 @@
+{
+  "stamp": "2026-08-05T20:38:42.055914",
+  "variant": "fp16",
+  "sample_count": 256,
+  "protocol": "Occ3D camera mask; mIoU excludes free class",
+  "miou": 35.99803542265628,
+  "per_class_iou": {
+    "others": 6.933443061413434,
+    "barrier": 48.8102998696219,
+    "bicycle": 18.705882352941178,
+    "bus": 43.40264257716169,
+    "car": 49.336499726975816,
+    "construction_vehicle": 19.570135746606336,
+    "motorcycle": 16.981845688350983,
+    "pedestrian": 23.026430946963067,
+    "traffic_cone": 22.972036052692395,
+    "trailer": 24.25074183976261,
+    "truck": 36.03659872890642,
+    "driveable_surface": 79.07303554012569,
+    "other_flat": 37.7914379802415,
+    "sidewalk": 49.28498588943961,
+    "terrain": 49.952361964183794,
+    "manmade": 45.098789361055644,
+    "vegetation": 40.73943485871468,
+    "free": 89.40165790135036
+  },
+  "histogram": [
+    [
+      674,
+      10,
+      0,
+      0,
+      363,
+      82,
+      4,
+      20,
+      25,
+      42,
+      25,
+      360,
+      39,
+      239,
+      341,
+      3129,
+      206,
+      3266
+    ],
+    [
+      15,
+      11980,
+      0,
+      0,
+      28,
+      56,
+      0,
+      2,
+      71,
+      7,
+      5,
+      1009,
+      119,
+      250,
+      498,
+      1636,
+      18,
+      2945
+    ],
+    [
+      40,
+      2,
+      318,
+      0,
+      1,
+      0,
+      7,
+      16,
+      24,
+      0,
+      0,
+      54,
+      1,
+      146,
+      74,
+      246,
+      96,
+      513
+    ],
+    [
+      0,
+      0,
+      0,
+      16720,
+      259,
+      51,
+      0,
+      0,
+      0,
+      0,
+      287,
+      1534,
+      0,
+      66,
+      34,
+      863,
+      108,
+      8897
+    ],
+    [
+      3,
+      16,
+      0,
+      208,
+      95773,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3745,
+      9676,
+      13,
+      440,
+      413,
+      1483,
+      357,
+      30823
+    ],
+    [
+      0,
+      31,
+      0,
+      0,
+      0,
+      1903,
+      0,
+      0,
+      0,
+      150,
+      261,
+      358,
+      0,
+      18,
+      87,
+      966,
+      138,
+      2017
+    ],
+    [
+      23,
+      5,
+      18,
+      0,
+      171,
+      0,
+      449,
+      92,
+      1,
+      0,
+      0,
+      312,
+      0,
+      40,
+      74,
+      130,
+      15,
+      913
+    ],
+    [
+      2,
+      8,
+      1,
+      0,
+      69,
+      10,
+      16,
+      5262,
+      7,
+      0,
+      16,
+      630,
+      13,
+      1236,
+      236,
+      2012,
+      247,
+      7770
+    ],
+    [
+      12,
+      290,
+      4,
+      0,
+      5,
+      15,
+      0,
+      3,
+      994,
+      6,
+      18,
+      339,
+      63,
+      139,
+      86,
+      509,
+      7,
+      992
+    ],
+    [
+      0,
+      27,
+      0,
+      0,
+      43,
+      14,
+      0,
+      0,
+      7,
+      6538,
+      1154,
+      482,
+      6,
+      4,
+      23,
+      979,
+      21,
+      5892
+    ],
+    [
+      0,
+      12,
+      0,
+      255,
+      2167,
+      107,
+      0,
+      18,
+      3,
+      5861,
+      32887,
+      3018,
+      6,
+      114,
+      152,
+      1646,
+      180,
+      17217
+    ],
+    [
+      14,
+      645,
+      9,
+      1080,
+      8817,
+      37,
+      40,
+      238,
+      103,
+      519,
+      2343,
+      1515309,
+      6605,
+      55616,
+      48444,
+      9682,
+      1515,
+      30056
+    ],
+    [
+      0,
+      45,
+      0,
+      2,
+      111,
+      1,
+      0,
+      2,
+      39,
+      56,
+      108,
+      15606,
+      25821,
+      5303,
+      3595,
+      1554,
+      549,
+      1808
+    ],
+    [
+      20,
+      415,
+      7,
+      40,
+      561,
+      7,
+      3,
+      496,
+      18,
+      3,
+      57,
+      60298,
+      1211,
+      332512,
+      58286,
+      24859,
+      5686,
+      22214
+    ],
+    [
+      83,
+      424,
+      26,
+      117,
+      684,
+      155,
+      40,
+      123,
+      30,
+      5,
+      61,
+      46195,
+      1896,
+      51047,
+      447220,
+      18228,
+      18845,
+      27505
+    ],
+    [
+      147,
+      1070,
+      6,
+      61,
+      667,
+      129,
+      8,
+      384,
+      206,
+      518,
+      442,
+      6930,
+      736,
+      15095,
+      16957,
+      693149,
+      31180,
+      230395
+    ],
+    [
+      91,
+      224,
+      4,
+      38,
+      304,
+      0,
+      0,
+      84,
+      3,
+      2,
+      54,
+      2288,
+      128,
+      4979,
+      23475,
+      35715,
+      651668,
+      343252
+    ],
+    [
+      446,
+      2681,
+      87,
+      7903,
+      36921,
+      3131,
+      283,
+      3838,
+      308,
+      4601,
+      19041,
+      86180,
+      2889,
+      33247,
+      129834,
+      435240,
+      478123,
+      16712526
+    ]
+  ],
+  "records": [
+    {
+      "frame": "frame_000000",
+      "token": "f17eff26a49243a182f6843ff4f2d68d",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0331/f17eff26a49243a182f6843ff4f2d68d/labels.npz",
+      "camera_mask_voxels": 93017,
+      "miou": 34.504511538712066
+    },
+    {
+      "frame": "frame_000001",
+      "token": "e301e136efc44b5f89f8824f57d1d1b5",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0332/e301e136efc44b5f89f8824f57d1d1b5/labels.npz",
+      "camera_mask_voxels": 91327,
+      "miou": 45.71234395576969
+    },
+    {
+      "frame": "frame_000002",
+      "token": "a6ef40cda8ed4113b2c5f85dd15bb5f9",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0559/a6ef40cda8ed4113b2c5f85dd15bb5f9/labels.npz",
+      "camera_mask_voxels": 81182,
+      "miou": 30.414473361822175
+    },
+    {
+      "frame": "frame_000003",
+      "token": "e55fea30eaf74390885f05a39248023b",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0635/e55fea30eaf74390885f05a39248023b/labels.npz",
+      "camera_mask_voxels": 36103,
+      "miou": 33.72965111012192
+    },
+    {
+      "frame": "frame_000004",
+      "token": "21f333d5deb043bba7fe772ff5775b0e",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0013/21f333d5deb043bba7fe772ff5775b0e/labels.npz",
+      "camera_mask_voxels": 84982,
+      "miou": 49.743237092946764
+    },
+    {
+      "frame": "frame_000005",
+      "token": "269601cc1e4d45a3a36fbf291d45a447",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0329/269601cc1e4d45a3a36fbf291d45a447/labels.npz",
+      "camera_mask_voxels": 57466,
+      "miou": 32.37273717786952
+    },
+    {
+      "frame": "frame_000006",
+      "token": "7bd32fd8df36456bbe3082bff79a4f7c",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0775/7bd32fd8df36456bbe3082bff79a4f7c/labels.npz",
+      "camera_mask_voxels": 15740,
+      "miou": 38.402742966121515
+    },
+    {
+      "frame": "frame_000007",
+      "token": "d6297a6fb5da4257935e7792c5ac2ad1",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1060/d6297a6fb5da4257935e7792c5ac2ad1/labels.npz",
+      "camera_mask_voxels": 93686,
+      "miou": 8.937832104342295
+    },
+    {
+      "frame": "frame_000008",
+      "token": "882aeb15c230408bb0a9fd7bb7065550",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0963/882aeb15c230408bb0a9fd7bb7065550/labels.npz",
+      "camera_mask_voxels": 99284,
+      "miou": 34.14776992540291
+    },
+    {
+      "frame": "frame_000009",
+      "token": "d79002ca6d834f1d9970941c2c441591",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0563/d79002ca6d834f1d9970941c2c441591/labels.npz",
+      "camera_mask_voxels": 75462,
+      "miou": 27.15452503607108
+    },
+    {
+      "frame": "frame_000010",
+      "token": "581b3ac0f7904012b2569fb92a986640",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0016/581b3ac0f7904012b2569fb92a986640/labels.npz",
+      "camera_mask_voxels": 99915,
+      "miou": 42.20916462108271
+    },
+    {
+      "frame": "frame_000011",
+      "token": "4f2578e3107f4ad79f88a61b28893916",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0104/4f2578e3107f4ad79f88a61b28893916/labels.npz",
+      "camera_mask_voxels": 113644,
+      "miou": 27.744199773403544
+    },
+    {
+      "frame": "frame_000012",
+      "token": "4cd53db3b63b42caba9e8f6a6ea70eae",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0097/4cd53db3b63b42caba9e8f6a6ea70eae/labels.npz",
+      "camera_mask_voxels": 62848,
+      "miou": 43.78927161144689
+    },
+    {
+      "frame": "frame_000013",
+      "token": "6cc682bbd4544c4ea5281c9d87b9c4f6",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0557/6cc682bbd4544c4ea5281c9d87b9c4f6/labels.npz",
+      "camera_mask_voxels": 68200,
+      "miou": 31.74541152140997
+    },
+    {
+      "frame": "frame_000014",
+      "token": "d11f99c71cc44264a994fb0a14494b55",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0972/d11f99c71cc44264a994fb0a14494b55/labels.npz",
+      "camera_mask_voxels": 89096,
+      "miou": 38.776051699059586
+    },
+    {
+      "frame": "frame_000015",
+      "token": "1a6770bd0f364497b5b2642af95b6025",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0912/1a6770bd0f364497b5b2642af95b6025/labels.npz",
+      "camera_mask_voxels": 56522,
+      "miou": 36.14780664107107
+    },
+    {
+      "frame": "frame_000016",
+      "token": "6382c18ecfe44ffaa22119c94be8f02a",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0277/6382c18ecfe44ffaa22119c94be8f02a/labels.npz",
+      "camera_mask_voxels": 121669,
+      "miou": 54.61727195264194
+    },
+    {
+      "frame": "frame_000017",
+      "token": "52e0fc73e08b43d88848a37baeace700",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0798/52e0fc73e08b43d88848a37baeace700/labels.npz",
+      "camera_mask_voxels": 112284,
+      "miou": 34.108805120286675
+    },
+    {
+      "frame": "frame_000018",
+      "token": "e5313f353c1340288bc407c3f52f5226",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0637/e5313f353c1340288bc407c3f52f5226/labels.npz",
+      "camera_mask_voxels": 103987,
+      "miou": 38.666120362959944
+    },
+    {
+      "frame": "frame_000019",
+      "token": "479e52006a424e26bf9ad009e5b393f7",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0926/479e52006a424e26bf9ad009e5b393f7/labels.npz",
+      "camera_mask_voxels": 54623,
+      "miou": 41.40731301303059
+    },
+    {
+      "frame": "frame_000020",
+      "token": "5c3ac3d68f3a4abcb0a7d00eabf4acc5",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0783/5c3ac3d68f3a4abcb0a7d00eabf4acc5/labels.npz",
+      "camera_mask_voxels": 105121,
+      "miou": 32.712162680731396
+    },
+    {
+      "frame": "frame_000021",
+      "token": "337b3416809642ddae453ed60595cf5b",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0109/337b3416809642ddae453ed60595cf5b/labels.npz",
+      "camera_mask_voxels": 58687,
+      "miou": 41.558253704467354
+    },
+    {
+      "frame": "frame_000022",
+      "token": "23fecfb4d87245d78c134c66b5f7ba26",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0346/23fecfb4d87245d78c134c66b5f7ba26/labels.npz",
+      "camera_mask_voxels": 129272,
+      "miou": 41.32931030966653
+    },
+    {
+      "frame": "frame_000023",
+      "token": "0483ca827e3a49ac99b989364a1d2225",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0929/0483ca827e3a49ac99b989364a1d2225/labels.npz",
+      "camera_mask_voxels": 126417,
+      "miou": 38.91477471071953
+    },
+    {
+      "frame": "frame_000024",
+      "token": "ed8368b711934a1b86f5a4ce354c39b0",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0038/ed8368b711934a1b86f5a4ce354c39b0/labels.npz",
+      "camera_mask_voxels": 87342,
+      "miou": 30.36962932522006
+    },
+    {
+      "frame": "frame_000025",
+      "token": "eb8088bcbb304f78be87dff12278e05d",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0919/eb8088bcbb304f78be87dff12278e05d/labels.npz",
+      "camera_mask_voxels": 103420,
+      "miou": 24.61942599006744
+    },
+    {
+      "frame": "frame_000026",
+      "token": "d493e1061aa845159cdeaec0f7dcea66",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0967/d493e1061aa845159cdeaec0f7dcea66/labels.npz",
+      "camera_mask_voxels": 148156,
+      "miou": 41.69221253371675
+    },
+    {
+      "frame": "frame_000027",
+      "token": "451260b69da34aab8aed9197e283dde2",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0558/451260b69da34aab8aed9197e283dde2/labels.npz",
+      "camera_mask_voxels": 130316,
+      "miou": 51.12474636957563
+    },
+    {
+      "frame": "frame_000028",
+      "token": "93b4971afd9b46b5b8e77d652ffb36f7",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0968/93b4971afd9b46b5b8e77d652ffb36f7/labels.npz",
+      "camera_mask_voxels": 133206,
+      "miou": 29.34110194999393
+    },
+    {
+      "frame": "frame_000029",
+      "token": "bcbba875a998452ea8c4185f0e9932c1",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0554/bcbba875a998452ea8c4185f0e9932c1/labels.npz",
+      "camera_mask_voxels": 12392,
+      "miou": 45.52726038057662
+    },
+    {
+      "frame": "frame_000030",
+      "token": "b887eb4ea7574634a95f596fe865f220",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1062/b887eb4ea7574634a95f596fe865f220/labels.npz",
+      "camera_mask_voxels": 52112,
+      "miou": 22.261732413197514
+    },
+    {
+      "frame": "frame_000031",
+      "token": "7c05d013f2eb41d38ce85f4d2ec94e07",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0931/7c05d013f2eb41d38ce85f4d2ec94e07/labels.npz",
+      "camera_mask_voxels": 97476,
+      "miou": 24.987068635272163
+    },
+    {
+      "frame": "frame_000032",
+      "token": "9e597bf087df4d7fae593e7793e87e4e",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0552/9e597bf087df4d7fae593e7793e87e4e/labels.npz",
+      "camera_mask_voxels": 139790,
+      "miou": 32.004241369388765
+    },
+    {
+      "frame": "frame_000033",
+      "token": "bb9c0abebf574b4892f1e0fab92004d1",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0221/bb9c0abebf574b4892f1e0fab92004d1/labels.npz",
+      "camera_mask_voxels": 147414,
+      "miou": 39.99687888357078
+    },
+    {
+      "frame": "frame_000034",
+      "token": "41b1bdacae994c26af6dd734e21339ea",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0520/41b1bdacae994c26af6dd734e21339ea/labels.npz",
+      "camera_mask_voxels": 77678,
+      "miou": 30.763747829780915
+    },
+    {
+      "frame": "frame_000035",
+      "token": "3a30887220424fa1b349cdd7ce8d5fe7",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0927/3a30887220424fa1b349cdd7ce8d5fe7/labels.npz",
+      "camera_mask_voxels": 89723,
+      "miou": 35.53879245655318
+    },
+    {
+      "frame": "frame_000036",
+      "token": "1dba2c2cc477431e837ef77249b4a5e3",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0917/1dba2c2cc477431e837ef77249b4a5e3/labels.npz",
+      "camera_mask_voxels": 127046,
+      "miou": 39.51896684096338
+    },
+    {
+      "frame": "frame_000037",
+      "token": "feedde26563b4303ad0faa7ef7684940",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0012/feedde26563b4303ad0faa7ef7684940/labels.npz",
+      "camera_mask_voxels": 59450,
+      "miou": 45.56395465587516
+    },
+    {
+      "frame": "frame_000038",
+      "token": "1c6d9929bbb840d0975fbf15ed9186d7",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0014/1c6d9929bbb840d0975fbf15ed9186d7/labels.npz",
+      "camera_mask_voxels": 105521,
+      "miou": 27.745062171629442
+    },
+    {
+      "frame": "frame_000039",
+      "token": "5f2b89acd9c34488af6c4419f10703de",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0565/5f2b89acd9c34488af6c4419f10703de/labels.npz",
+      "camera_mask_voxels": 135439,
+      "miou": 35.52888943995477
+    },
+    {
+      "frame": "frame_000040",
+      "token": "cbe53c84189945eeb7cbf16b9f4717de",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0521/cbe53c84189945eeb7cbf16b9f4717de/labels.npz",
+      "camera_mask_voxels": 107151,
+      "miou": 38.27412230290733
+    },
+    {
+      "frame": "frame_000041",
+      "token": "f144de57463a4699871e7ef0e75dec52",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0105/f144de57463a4699871e7ef0e75dec52/labels.npz",
+      "camera_mask_voxels": 47061,
+      "miou": 47.546185696927914
+    },
+    {
+      "frame": "frame_000042",
+      "token": "1ecb668fec5d4f27bdcd6832ac687dce",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0092/1ecb668fec5d4f27bdcd6832ac687dce/labels.npz",
+      "camera_mask_voxels": 104843,
+      "miou": 36.02524635233579
+    },
+    {
+      "frame": "frame_000043",
+      "token": "be8d80abd39640f3855c62885d2130ff",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0108/be8d80abd39640f3855c62885d2130ff/labels.npz",
+      "camera_mask_voxels": 92419,
+      "miou": 33.31316870627505
+    },
+    {
+      "frame": "frame_000044",
+      "token": "cee883729e3545c28aff734573ebc672",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0778/cee883729e3545c28aff734573ebc672/labels.npz",
+      "camera_mask_voxels": 58681,
+      "miou": 44.77303346851939
+    },
+    {
+      "frame": "frame_000045",
+      "token": "9cc634aa089b4d2ebe4de18ad347fb8d",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0920/9cc634aa089b4d2ebe4de18ad347fb8d/labels.npz",
+      "camera_mask_voxels": 149580,
+      "miou": 21.90376923140142
+    },
+    {
+      "frame": "frame_000046",
+      "token": "ed4ab567cccb41848a4800223d46a71e",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0107/ed4ab567cccb41848a4800223d46a71e/labels.npz",
+      "camera_mask_voxels": 87681,
+      "miou": 47.26014864493235
+    },
+    {
+      "frame": "frame_000047",
+      "token": "7e7a4ea05c58491da5afa62cd99d2d3f",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1072/7e7a4ea05c58491da5afa62cd99d2d3f/labels.npz",
+      "camera_mask_voxels": 88590,
+      "miou": 31.792667703321115
+    },
+    {
+      "frame": "frame_000048",
+      "token": "0b1c4f8426554e81b723df9e4acf1983",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0638/0b1c4f8426554e81b723df9e4acf1983/labels.npz",
+      "camera_mask_voxels": 113114,
+      "miou": 35.98982540335055
+    },
+    {
+      "frame": "frame_000049",
+      "token": "b10f0cd792b64d16a1a5e8349b20504c",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0003/b10f0cd792b64d16a1a5e8349b20504c/labels.npz",
+      "camera_mask_voxels": 108235,
+      "miou": 32.47900077907569
+    },
+    {
+      "frame": "frame_000050",
+      "token": "79a10e4d9e5b49e980a8897d6f09f450",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1063/79a10e4d9e5b49e980a8897d6f09f450/labels.npz",
+      "camera_mask_voxels": 89638,
+      "miou": 24.025986923732876
+    },
+    {
+      "frame": "frame_000051",
+      "token": "841dd6709e9b4d7c9d6bf888f1fe6d7e",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0916/841dd6709e9b4d7c9d6bf888f1fe6d7e/labels.npz",
+      "camera_mask_voxels": 121023,
+      "miou": 29.697764078850565
+    },
+    {
+      "frame": "frame_000052",
+      "token": "10fd939580824717b063600f37b4c126",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0906/10fd939580824717b063600f37b4c126/labels.npz",
+      "camera_mask_voxels": 65004,
+      "miou": 39.9356050053286
+    },
+    {
+      "frame": "frame_000053",
+      "token": "7f7fc8127993448a873bf72886a77a37",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0110/7f7fc8127993448a873bf72886a77a37/labels.npz",
+      "camera_mask_voxels": 97989,
+      "miou": 45.29592976037465
+    },
+    {
+      "frame": "frame_000054",
+      "token": "e075a4372db744c4bb06a7365dfff132",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0797/e075a4372db744c4bb06a7365dfff132/labels.npz",
+      "camera_mask_voxels": 89823,
+      "miou": 32.004852348547615
+    },
+    {
+      "frame": "frame_000055",
+      "token": "1d477a7c21784a98b2e6a9289a958fe2",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0273/1d477a7c21784a98b2e6a9289a958fe2/labels.npz",
+      "camera_mask_voxels": 74176,
+      "miou": 50.49969058256821
+    },
+    {
+      "frame": "frame_000056",
+      "token": "6e5f83862953468098943f4901e9551a",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0523/6e5f83862953468098943f4901e9551a/labels.npz",
+      "camera_mask_voxels": 86201,
+      "miou": 27.739042653894014
+    },
+    {
+      "frame": "frame_000057",
+      "token": "9b0ff6d0f7c14ea4b7643b8219e5998f",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0794/9b0ff6d0f7c14ea4b7643b8219e5998f/labels.npz",
+      "camera_mask_voxels": 60090,
+      "miou": 26.31867861942788
+    },
+    {
+      "frame": "frame_000058",
+      "token": "c0f19958e8e84a3c83b70187bf9fa0a5",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0908/c0f19958e8e84a3c83b70187bf9fa0a5/labels.npz",
+      "camera_mask_voxels": 86218,
+      "miou": 38.46187653559386
+    },
+    {
+      "frame": "frame_000059",
+      "token": "e19007f8d28a4590b249b6025bd8f4d1",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0093/e19007f8d28a4590b249b6025bd8f4d1/labels.npz",
+      "camera_mask_voxels": 86383,
+      "miou": 41.7273472198599
+    },
+    {
+      "frame": "frame_000060",
+      "token": "5d28835555eb46969fb96b6dbe682868",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0561/5d28835555eb46969fb96b6dbe682868/labels.npz",
+      "camera_mask_voxels": 77767,
+      "miou": 28.079857252506734
+    },
+    {
+      "frame": "frame_000061",
+      "token": "098415a9e8b7401a8f30c1425ad612eb",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0634/098415a9e8b7401a8f30c1425ad612eb/labels.npz",
+      "camera_mask_voxels": 176394,
+      "miou": 23.10596062071846
+    },
+    {
+      "frame": "frame_000062",
+      "token": "b31c7ca5fea14690a214f7c93aba4166",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0962/b31c7ca5fea14690a214f7c93aba4166/labels.npz",
+      "camera_mask_voxels": 129414,
+      "miou": 29.50868025311486
+    },
+    {
+      "frame": "frame_000063",
+      "token": "3c693de822714eeaae9695ae7ddb013c",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0039/3c693de822714eeaae9695ae7ddb013c/labels.npz",
+      "camera_mask_voxels": 99442,
+      "miou": 51.34372958496773
+    },
+    {
+      "frame": "frame_000064",
+      "token": "805f3923fbef40c28d3a2c21b0f4dd1b",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1064/805f3923fbef40c28d3a2c21b0f4dd1b/labels.npz",
+      "camera_mask_voxels": 146972,
+      "miou": 18.59716257332028
+    },
+    {
+      "frame": "frame_000065",
+      "token": "9f7c0eaa175c4627aab13b7f76297c2a",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0276/9f7c0eaa175c4627aab13b7f76297c2a/labels.npz",
+      "camera_mask_voxels": 120943,
+      "miou": 39.86019908318988
+    },
+    {
+      "frame": "frame_000066",
+      "token": "14684fc1b81a43888b992d553add01cf",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0017/14684fc1b81a43888b992d553add01cf/labels.npz",
+      "camera_mask_voxels": 88652,
+      "miou": 43.874100485345416
+    },
+    {
+      "frame": "frame_000067",
+      "token": "c741f091f26845f08a4b1e4364ef6267",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0524/c741f091f26845f08a4b1e4364ef6267/labels.npz",
+      "camera_mask_voxels": 95072,
+      "miou": 39.68350750794596
+    },
+    {
+      "frame": "frame_000068",
+      "token": "10304c813c9d47a8a560f6859dc14b17",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0913/10304c813c9d47a8a560f6859dc14b17/labels.npz",
+      "camera_mask_voxels": 68829,
+      "miou": 43.80325411934301
+    },
+    {
+      "frame": "frame_000069",
+      "token": "f58c23f979ef45a0848b9b978b1b1c0f",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0922/f58c23f979ef45a0848b9b978b1b1c0f/labels.npz",
+      "camera_mask_voxels": 116759,
+      "miou": 32.19517611720776
+    },
+    {
+      "frame": "frame_000070",
+      "token": "348c385855904deaba5c478b0f93cfb7",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1071/348c385855904deaba5c478b0f93cfb7/labels.npz",
+      "camera_mask_voxels": 70490,
+      "miou": 53.211380845279976
+    },
+    {
+      "frame": "frame_000071",
+      "token": "d2ca32b5836244afb90a9e2ab9e1b7f1",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0627/d2ca32b5836244afb90a9e2ab9e1b7f1/labels.npz",
+      "camera_mask_voxels": 40291,
+      "miou": 32.98575419362136
+    },
+    {
+      "frame": "frame_000072",
+      "token": "bf0a32cc77d74655b66ecdd4b9108cf6",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0781/bf0a32cc77d74655b66ecdd4b9108cf6/labels.npz",
+      "camera_mask_voxels": 24678,
+      "miou": 36.92689214475664
+    },
+    {
+      "frame": "frame_000073",
+      "token": "dbce8a40897a4753993c5fd437c9e9a7",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0780/dbce8a40897a4753993c5fd437c9e9a7/labels.npz",
+      "camera_mask_voxels": 37043,
+      "miou": 43.59225587593185
+    },
+    {
+      "frame": "frame_000074",
+      "token": "73a3e6b8189f445baf70c080117d3bf6",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0096/73a3e6b8189f445baf70c080117d3bf6/labels.npz",
+      "camera_mask_voxels": 86307,
+      "miou": 54.84559606545395
+    },
+    {
+      "frame": "frame_000075",
+      "token": "f0e4797551024f9487a016ee9d9e29e1",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0018/f0e4797551024f9487a016ee9d9e29e1/labels.npz",
+      "camera_mask_voxels": 102273,
+      "miou": 33.694612186288715
+    },
+    {
+      "frame": "frame_000076",
+      "token": "f5ecb76a1902447c8226bd1514547329",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1067/f5ecb76a1902447c8226bd1514547329/labels.npz",
+      "camera_mask_voxels": 123215,
+      "miou": 31.214783873578856
+    },
+    {
+      "frame": "frame_000077",
+      "token": "487e37c966514fe58858a7003dfe2f18",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0099/487e37c966514fe58858a7003dfe2f18/labels.npz",
+      "camera_mask_voxels": 121831,
+      "miou": 31.706523595757375
+    },
+    {
+      "frame": "frame_000078",
+      "token": "921c03f24e714e429d160beb33ba6db1",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0784/921c03f24e714e429d160beb33ba6db1/labels.npz",
+      "camera_mask_voxels": 22185,
+      "miou": 37.275678750343616
+    },
+    {
+      "frame": "frame_000079",
+      "token": "d896aceac8b64fa98256a05d833756f7",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0770/d896aceac8b64fa98256a05d833756f7/labels.npz",
+      "camera_mask_voxels": 15586,
+      "miou": 50.75020464822203
+    },
+    {
+      "frame": "frame_000080",
+      "token": "442d1845be554fc49b9ee04c70492b29",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0094/442d1845be554fc49b9ee04c70492b29/labels.npz",
+      "camera_mask_voxels": 103542,
+      "miou": 44.71911612590849
+    },
+    {
+      "frame": "frame_000081",
+      "token": "7cf16327f4c04fb991706142824b9233",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0626/7cf16327f4c04fb991706142824b9233/labels.npz",
+      "camera_mask_voxels": 43415,
+      "miou": 43.87918819344517
+    },
+    {
+      "frame": "frame_000082",
+      "token": "9a7d7c466a524c349d31b3f0773113e4",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0795/9a7d7c466a524c349d31b3f0773113e4/labels.npz",
+      "camera_mask_voxels": 101718,
+      "miou": 32.45152608116918
+    },
+    {
+      "frame": "frame_000083",
+      "token": "5ec2ee2d55cc4582acd0f92476845a74",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0522/5ec2ee2d55cc4582acd0f92476845a74/labels.npz",
+      "camera_mask_voxels": 67040,
+      "miou": 33.99701453293396
+    },
+    {
+      "frame": "frame_000084",
+      "token": "c402b98a1b4c4e868eb64a1cf05f4a50",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0632/c402b98a1b4c4e868eb64a1cf05f4a50/labels.npz",
+      "camera_mask_voxels": 102980,
+      "miou": 21.385656361402113
+    },
+    {
+      "frame": "frame_000085",
+      "token": "26ff943010a54658b8a9471ff433c3b0",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0914/26ff943010a54658b8a9471ff433c3b0/labels.npz",
+      "camera_mask_voxels": 113123,
+      "miou": 39.609589014182816
+    },
+    {
+      "frame": "frame_000086",
+      "token": "5ad38eb017f34421828852889c7dd9d7",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0278/5ad38eb017f34421828852889c7dd9d7/labels.npz",
+      "camera_mask_voxels": 134622,
+      "miou": 36.00953748347671
+    },
+    {
+      "frame": "frame_000087",
+      "token": "7a32eb7937e54e19b1cd7c58ec40f728",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1069/7a32eb7937e54e19b1cd7c58ec40f728/labels.npz",
+      "camera_mask_voxels": 94550,
+      "miou": 35.42596728334394
+    },
+    {
+      "frame": "frame_000088",
+      "token": "005cfc5e77bc4b60a28499a1fed536c5",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0915/005cfc5e77bc4b60a28499a1fed536c5/labels.npz",
+      "camera_mask_voxels": 86141,
+      "miou": 30.86315613669238
+    },
+    {
+      "frame": "frame_000089",
+      "token": "e261f474caa34797b0759aa2ca8a576d",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0272/e261f474caa34797b0759aa2ca8a576d/labels.npz",
+      "camera_mask_voxels": 112425,
+      "miou": 31.923698604711078
+    },
+    {
+      "frame": "frame_000090",
+      "token": "093cfa9fb2a04b5d8193cd406e096419",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0966/093cfa9fb2a04b5d8193cd406e096419/labels.npz",
+      "camera_mask_voxels": 73976,
+      "miou": 27.4488481907604
+    },
+    {
+      "frame": "frame_000091",
+      "token": "0ac766077264454e9fe3f88c441d00ec",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0519/0ac766077264454e9fe3f88c441d00ec/labels.npz",
+      "camera_mask_voxels": 77252,
+      "miou": 41.22117357293397
+    },
+    {
+      "frame": "frame_000092",
+      "token": "1bfa473eef424c3c8ae0fbc1ecebd9a9",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1073/1bfa473eef424c3c8ae0fbc1ecebd9a9/labels.npz",
+      "camera_mask_voxels": 65190,
+      "miou": 34.48826045577953
+    },
+    {
+      "frame": "frame_000093",
+      "token": "573172be3eda4aae94e875fe4403c57b",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0274/573172be3eda4aae94e875fe4403c57b/labels.npz",
+      "camera_mask_voxels": 110502,
+      "miou": 35.88338377587958
+    },
+    {
+      "frame": "frame_000094",
+      "token": "0a0d6b8c2e884134a3b48df43d54c36a",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0103/0a0d6b8c2e884134a3b48df43d54c36a/labels.npz",
+      "camera_mask_voxels": 125425,
+      "miou": 31.06578873919265
+    },
+    {
+      "frame": "frame_000095",
+      "token": "a25762e4bbb8445d9d80a7d2a49f8530",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0925/a25762e4bbb8445d9d80a7d2a49f8530/labels.npz",
+      "camera_mask_voxels": 84881,
+      "miou": 20.734370463614233
+    },
+    {
+      "frame": "frame_000096",
+      "token": "f0ad08f06d9a4b3288aca8f527180025",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1066/f0ad08f06d9a4b3288aca8f527180025/labels.npz",
+      "camera_mask_voxels": 97057,
+      "miou": 31.188328089430744
+    },
+    {
+      "frame": "frame_000097",
+      "token": "7fbf9f1634a64bfea374596abdfec3d9",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0098/7fbf9f1634a64bfea374596abdfec3d9/labels.npz",
+      "camera_mask_voxels": 82062,
+      "miou": 52.20629420176531
+    },
+    {
+      "frame": "frame_000098",
+      "token": "107ac5a9705f400f8e7bcc61a068d546",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0924/107ac5a9705f400f8e7bcc61a068d546/labels.npz",
+      "camera_mask_voxels": 89043,
+      "miou": 26.7013236130422
+    },
+    {
+      "frame": "frame_000099",
+      "token": "32e623d951244e09a4ae29f2d0bcf901",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1065/32e623d951244e09a4ae29f2d0bcf901/labels.npz",
+      "camera_mask_voxels": 78559,
+      "miou": 30.877648558531025
+    },
+    {
+      "frame": "frame_000100",
+      "token": "dcdbd1100ef14eb0b00e272bc01b8b21",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0800/dcdbd1100ef14eb0b00e272bc01b8b21/labels.npz",
+      "camera_mask_voxels": 80526,
+      "miou": 38.52436631170897
+    },
+    {
+      "frame": "frame_000101",
+      "token": "d056b9bdd56f44669540c6c323042d30",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0911/d056b9bdd56f44669540c6c323042d30/labels.npz",
+      "camera_mask_voxels": 65421,
+      "miou": 50.82064075790203
+    },
+    {
+      "frame": "frame_000102",
+      "token": "5bbeb4e68d51413f81a370cb33ef27fb",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0553/5bbeb4e68d51413f81a370cb33ef27fb/labels.npz",
+      "camera_mask_voxels": 16300,
+      "miou": 37.51548876263861
+    },
+    {
+      "frame": "frame_000103",
+      "token": "5b790dd0fb6e4545bc7f3273aa178d4c",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0556/5b790dd0fb6e4545bc7f3273aa178d4c/labels.npz",
+      "camera_mask_voxels": 145579,
+      "miou": 37.350934697970445
+    },
+    {
+      "frame": "frame_000104",
+      "token": "577babc040054e299f25625169d530c3",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0555/577babc040054e299f25625169d530c3/labels.npz",
+      "camera_mask_voxels": 115163,
+      "miou": 30.49534077307895
+    },
+    {
+      "frame": "frame_000105",
+      "token": "9454ea23d85241468b8757a0bd89964d",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0630/9454ea23d85241468b8757a0bd89964d/labels.npz",
+      "camera_mask_voxels": 105813,
+      "miou": 24.6350941352927
+    },
+    {
+      "frame": "frame_000106",
+      "token": "6f8d7a927c524cb8b3526b9b798a5a53",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0036/6f8d7a927c524cb8b3526b9b798a5a53/labels.npz",
+      "camera_mask_voxels": 104596,
+      "miou": 32.17365020220823
+    },
+    {
+      "frame": "frame_000107",
+      "token": "d5324133e1d241658a7b763831b3af2e",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0101/d5324133e1d241658a7b763831b3af2e/labels.npz",
+      "camera_mask_voxels": 92372,
+      "miou": 34.833925110242994
+    },
+    {
+      "frame": "frame_000108",
+      "token": "8418f22ec0d94a08ae038768abae743a",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1068/8418f22ec0d94a08ae038768abae743a/labels.npz",
+      "camera_mask_voxels": 107692,
+      "miou": 30.805319250531817
+    },
+    {
+      "frame": "frame_000109",
+      "token": "414da2e2daf840eb9b248cfe923eb61d",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0928/414da2e2daf840eb9b248cfe923eb61d/labels.npz",
+      "camera_mask_voxels": 120923,
+      "miou": 29.224914724944394
+    },
+    {
+      "frame": "frame_000110",
+      "token": "d1c43c499cf0486a814077f1b22d9121",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0930/d1c43c499cf0486a814077f1b22d9121/labels.npz",
+      "camera_mask_voxels": 94318,
+      "miou": 41.73432523867363
+    },
+    {
+      "frame": "frame_000111",
+      "token": "df5bc2ce9fa14afc886ea2eb7cbd9a01",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0562/df5bc2ce9fa14afc886ea2eb7cbd9a01/labels.npz",
+      "camera_mask_voxels": 71450,
+      "miou": 34.95599131544086
+    },
+    {
+      "frame": "frame_000112",
+      "token": "716255464b314cfa9c5544d3e9011e08",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0345/716255464b314cfa9c5544d3e9011e08/labels.npz",
+      "camera_mask_voxels": 72561,
+      "miou": 41.54226297200917
+    },
+    {
+      "frame": "frame_000113",
+      "token": "7f679d12f774403d8dd15cc7476c050e",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0909/7f679d12f774403d8dd15cc7476c050e/labels.npz",
+      "camera_mask_voxels": 78372,
+      "miou": 37.22413536171681
+    },
+    {
+      "frame": "frame_000114",
+      "token": "e30706e0581348c2b5b76deed01672ec",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0100/e30706e0581348c2b5b76deed01672ec/labels.npz",
+      "camera_mask_voxels": 18945,
+      "miou": 38.04590353567321
+    },
+    {
+      "frame": "frame_000115",
+      "token": "2ff6e2f9910b483ab578f0e162ee7c64",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1059/2ff6e2f9910b483ab578f0e162ee7c64/labels.npz",
+      "camera_mask_voxels": 84885,
+      "miou": 14.73469713045907
+    },
+    {
+      "frame": "frame_000116",
+      "token": "aadad53902494b81bf5b1c332f423760",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0802/aadad53902494b81bf5b1c332f423760/labels.npz",
+      "camera_mask_voxels": 104031,
+      "miou": 47.484542311851925
+    },
+    {
+      "frame": "frame_000117",
+      "token": "33c965ece87842c2ac898543d26dad5f",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0275/33c965ece87842c2ac898543d26dad5f/labels.npz",
+      "camera_mask_voxels": 100307,
+      "miou": 28.590122667413514
+    },
+    {
+      "frame": "frame_000118",
+      "token": "c95220ececaf4cb1a8c88f6c0159029f",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0923/c95220ececaf4cb1a8c88f6c0159029f/labels.npz",
+      "camera_mask_voxels": 115212,
+      "miou": 35.25548774034365
+    },
+    {
+      "frame": "frame_000119",
+      "token": "2407ae77aea14b3390082b2eef09b1ad",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0106/2407ae77aea14b3390082b2eef09b1ad/labels.npz",
+      "camera_mask_voxels": 92358,
+      "miou": 40.66548861692048
+    },
+    {
+      "frame": "frame_000120",
+      "token": "2c63d07c2c0345539a1839bfcab22579",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0015/2c63d07c2c0345539a1839bfcab22579/labels.npz",
+      "camera_mask_voxels": 107516,
+      "miou": 29.754758281728826
+    },
+    {
+      "frame": "frame_000121",
+      "token": "b775098400f0489c9afadf156953aaa9",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0910/b775098400f0489c9afadf156953aaa9/labels.npz",
+      "camera_mask_voxels": 35028,
+      "miou": 34.4732855577486
+    },
+    {
+      "frame": "frame_000122",
+      "token": "cf21155eda904501bbc960d4766764c0",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0564/cf21155eda904501bbc960d4766764c0/labels.npz",
+      "camera_mask_voxels": 69339,
+      "miou": 32.226302051498784
+    },
+    {
+      "frame": "frame_000123",
+      "token": "049cb10452884d49a9ed95336af17edf",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0971/049cb10452884d49a9ed95336af17edf/labels.npz",
+      "camera_mask_voxels": 114879,
+      "miou": 50.26253743803415
+    },
+    {
+      "frame": "frame_000124",
+      "token": "71b80d6861c44bc69bc468d54625bd73",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0095/71b80d6861c44bc69bc468d54625bd73/labels.npz",
+      "camera_mask_voxels": 22215,
+      "miou": 55.8685557412917
+    },
+    {
+      "frame": "frame_000125",
+      "token": "1e0daf978bb4479a81c170e2623b5952",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0344/1e0daf978bb4479a81c170e2623b5952/labels.npz",
+      "camera_mask_voxels": 20127,
+      "miou": 31.324565997670184
+    },
+    {
+      "frame": "frame_000126",
+      "token": "ebd128c8164943538f360f11c10e26d5",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0907/ebd128c8164943538f360f11c10e26d5/labels.npz",
+      "camera_mask_voxels": 71227,
+      "miou": 46.67477946428372
+    },
+    {
+      "frame": "frame_000127",
+      "token": "3613b5ea52bc46d0966fede34be89d38",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0269/3613b5ea52bc46d0966fede34be89d38/labels.npz",
+      "camera_mask_voxels": 79299,
+      "miou": 41.44036338298533
+    },
+    {
+      "frame": "frame_000128",
+      "token": "4209f80d9d05482ba667a89414d53638",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0921/4209f80d9d05482ba667a89414d53638/labels.npz",
+      "camera_mask_voxels": 103080,
+      "miou": 23.831351567899617
+    },
+    {
+      "frame": "frame_000129",
+      "token": "a51146d2b181450292623ec03ade9f03",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0796/a51146d2b181450292623ec03ade9f03/labels.npz",
+      "camera_mask_voxels": 62006,
+      "miou": 47.53978692458059
+    },
+    {
+      "frame": "frame_000130",
+      "token": "3bbd94ab56f64609817026275ad79fa6",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0782/3bbd94ab56f64609817026275ad79fa6/labels.npz",
+      "camera_mask_voxels": 52028,
+      "miou": 46.47741590251525
+    },
+    {
+      "frame": "frame_000131",
+      "token": "c48d2494401a419b8c56b7f413526bd8",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0270/c48d2494401a419b8c56b7f413526bd8/labels.npz",
+      "camera_mask_voxels": 107204,
+      "miou": 27.64429430796313
+    },
+    {
+      "frame": "frame_000132",
+      "token": "baf74406530343b3938586c496916614",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1061/baf74406530343b3938586c496916614/labels.npz",
+      "camera_mask_voxels": 36446,
+      "miou": 31.78997918036944
+    },
+    {
+      "frame": "frame_000133",
+      "token": "311efa82597d48869004bb3a72731020",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0905/311efa82597d48869004bb3a72731020/labels.npz",
+      "camera_mask_voxels": 109308,
+      "miou": 25.959644420710603
+    },
+    {
+      "frame": "frame_000134",
+      "token": "40ead2f47c8146c581917c05cfda04ea",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0035/40ead2f47c8146c581917c05cfda04ea/labels.npz",
+      "camera_mask_voxels": 132846,
+      "miou": 45.741434562270186
+    },
+    {
+      "frame": "frame_000135",
+      "token": "772b84ce4ae94232b1e48f7d1dc31ee0",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1070/772b84ce4ae94232b1e48f7d1dc31ee0/labels.npz",
+      "camera_mask_voxels": 67449,
+      "miou": 42.01195277101007
+    },
+    {
+      "frame": "frame_000136",
+      "token": "be9974114ee4478bbb67599baadacf7d",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0633/be9974114ee4478bbb67599baadacf7d/labels.npz",
+      "camera_mask_voxels": 63889,
+      "miou": 38.30416355165344
+    },
+    {
+      "frame": "frame_000137",
+      "token": "703ac7e5928a41c7a3138afa74e157ad",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0625/703ac7e5928a41c7a3138afa74e157ad/labels.npz",
+      "camera_mask_voxels": 84814,
+      "miou": 43.10391091660408
+    },
+    {
+      "frame": "frame_000138",
+      "token": "6aab8113d7444f459c6d0b0ea1134cf3",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0636/6aab8113d7444f459c6d0b0ea1134cf3/labels.npz",
+      "camera_mask_voxels": 158322,
+      "miou": 45.63581477600392
+    },
+    {
+      "frame": "frame_000139",
+      "token": "b1e8f870ad224adba664ce26f056b4aa",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0969/b1e8f870ad224adba664ce26f056b4aa/labels.npz",
+      "camera_mask_voxels": 130947,
+      "miou": 24.701945739637285
+    },
+    {
+      "frame": "frame_000140",
+      "token": "1430ffe6d28440239c2caebb6603a3b8",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0629/1430ffe6d28440239c2caebb6603a3b8/labels.npz",
+      "camera_mask_voxels": 113823,
+      "miou": 26.81695912582861
+    },
+    {
+      "frame": "frame_000141",
+      "token": "c6456db819ba4738b5d203573c06e67d",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0904/c6456db819ba4738b5d203573c06e67d/labels.npz",
+      "camera_mask_voxels": 80512,
+      "miou": 34.67404549895663
+    },
+    {
+      "frame": "frame_000142",
+      "token": "367114866964436aa71405df0c57f936",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0771/367114866964436aa71405df0c57f936/labels.npz",
+      "camera_mask_voxels": 17205,
+      "miou": 38.75798289481102
+    },
+    {
+      "frame": "frame_000143",
+      "token": "a807076928254574b66ed3b9f5893526",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0777/a807076928254574b66ed3b9f5893526/labels.npz",
+      "camera_mask_voxels": 16685,
+      "miou": 48.57257240362988
+    },
+    {
+      "frame": "frame_000144",
+      "token": "c7bc5a205f5545b7a0af978889ceca13",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0271/c7bc5a205f5545b7a0af978889ceca13/labels.npz",
+      "camera_mask_voxels": 116165,
+      "miou": 34.60062412350072
+    },
+    {
+      "frame": "frame_000145",
+      "token": "4f9ad42bb4a24970b770ba0a87baf47a",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0268/4f9ad42bb4a24970b770ba0a87baf47a/labels.npz",
+      "camera_mask_voxels": 105952,
+      "miou": 33.8935883389346
+    },
+    {
+      "frame": "frame_000146",
+      "token": "66da7bc067f9483795f064a265104647",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0799/66da7bc067f9483795f064a265104647/labels.npz",
+      "camera_mask_voxels": 109863,
+      "miou": 35.357757411034115
+    },
+    {
+      "frame": "frame_000147",
+      "token": "f457a12f1a354958a3238e4fbbcc7059",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0560/f457a12f1a354958a3238e4fbbcc7059/labels.npz",
+      "camera_mask_voxels": 64904,
+      "miou": 35.277341769561765
+    },
+    {
+      "frame": "frame_000148",
+      "token": "b027772a1e11420ea815686a03e356a1",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0330/b027772a1e11420ea815686a03e356a1/labels.npz",
+      "camera_mask_voxels": 94712,
+      "miou": 37.10216564366809
+    },
+    {
+      "frame": "frame_000149",
+      "token": "d5d6c0c464bc490cb251a7f1d41c6665",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0102/d5d6c0c464bc490cb251a7f1d41c6665/labels.npz",
+      "camera_mask_voxels": 74919,
+      "miou": 39.478880162807826
+    },
+    {
+      "frame": "frame_000150",
+      "token": "65dd7b1dddac43749bdf45eed19a279b",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0331/65dd7b1dddac43749bdf45eed19a279b/labels.npz",
+      "camera_mask_voxels": 92176,
+      "miou": 37.57150987013436
+    },
+    {
+      "frame": "frame_000151",
+      "token": "1393101dcc194c64a63320e6f2d5acc4",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0332/1393101dcc194c64a63320e6f2d5acc4/labels.npz",
+      "camera_mask_voxels": 129544,
+      "miou": 45.128783915111555
+    },
+    {
+      "frame": "frame_000152",
+      "token": "ee64a68b2716413f85c42486e5bbdc96",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0559/ee64a68b2716413f85c42486e5bbdc96/labels.npz",
+      "camera_mask_voxels": 101654,
+      "miou": 33.62709243917978
+    },
+    {
+      "frame": "frame_000153",
+      "token": "38d1b2de170947c487caf2075d8d1e6e",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0635/38d1b2de170947c487caf2075d8d1e6e/labels.npz",
+      "camera_mask_voxels": 36237,
+      "miou": 32.22697569750495
+    },
+    {
+      "frame": "frame_000154",
+      "token": "480ea4e6cd7b4fc7b46ace2b8001fd19",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0013/480ea4e6cd7b4fc7b46ace2b8001fd19/labels.npz",
+      "camera_mask_voxels": 90191,
+      "miou": 57.706069214923396
+    },
+    {
+      "frame": "frame_000155",
+      "token": "42de34837ddf4633adc4aedf2e824c5e",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0329/42de34837ddf4633adc4aedf2e824c5e/labels.npz",
+      "camera_mask_voxels": 71276,
+      "miou": 40.37950225972078
+    },
+    {
+      "frame": "frame_000156",
+      "token": "32ce7110abf24875bdc14b13be3d0501",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0775/32ce7110abf24875bdc14b13be3d0501/labels.npz",
+      "camera_mask_voxels": 16631,
+      "miou": 35.61565086286446
+    },
+    {
+      "frame": "frame_000157",
+      "token": "e0e5ebc17c73465181cab1383606e5f5",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1060/e0e5ebc17c73465181cab1383606e5f5/labels.npz",
+      "camera_mask_voxels": 88562,
+      "miou": 21.784933012207677
+    },
+    {
+      "frame": "frame_000158",
+      "token": "d63d4b75524f4c77aa9c7f070b006911",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0963/d63d4b75524f4c77aa9c7f070b006911/labels.npz",
+      "camera_mask_voxels": 112355,
+      "miou": 44.02187785032423
+    },
+    {
+      "frame": "frame_000159",
+      "token": "fcba04d25c624528bc796930792902f3",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0563/fcba04d25c624528bc796930792902f3/labels.npz",
+      "camera_mask_voxels": 70626,
+      "miou": 28.279359683110698
+    },
+    {
+      "frame": "frame_000160",
+      "token": "9af33b52e11c458096ce6bee5548c1ea",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0016/9af33b52e11c458096ce6bee5548c1ea/labels.npz",
+      "camera_mask_voxels": 105899,
+      "miou": 48.064146484652355
+    },
+    {
+      "frame": "frame_000161",
+      "token": "115f9017609d4716a72ab019458777c3",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0104/115f9017609d4716a72ab019458777c3/labels.npz",
+      "camera_mask_voxels": 86979,
+      "miou": 44.187287301333946
+    },
+    {
+      "frame": "frame_000162",
+      "token": "92c817e6a1b4445ea8505dca77d023bf",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0097/92c817e6a1b4445ea8505dca77d023bf/labels.npz",
+      "camera_mask_voxels": 66551,
+      "miou": 53.20915432536363
+    },
+    {
+      "frame": "frame_000163",
+      "token": "6b4baeae04ab4033a8c83e109ea7b7a6",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0557/6b4baeae04ab4033a8c83e109ea7b7a6/labels.npz",
+      "camera_mask_voxels": 67228,
+      "miou": 32.13213694226458
+    },
+    {
+      "frame": "frame_000164",
+      "token": "a2082422ce9449d8aac9d5372e99f307",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0972/a2082422ce9449d8aac9d5372e99f307/labels.npz",
+      "camera_mask_voxels": 71449,
+      "miou": 36.32748603157111
+    },
+    {
+      "frame": "frame_000165",
+      "token": "d2e73d02fbaa4358ba704de8cb2065eb",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0912/d2e73d02fbaa4358ba704de8cb2065eb/labels.npz",
+      "camera_mask_voxels": 64299,
+      "miou": 42.91611561744872
+    },
+    {
+      "frame": "frame_000166",
+      "token": "ef710f7aad4c4bcf9ac21ef155c8c3d1",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0277/ef710f7aad4c4bcf9ac21ef155c8c3d1/labels.npz",
+      "camera_mask_voxels": 130054,
+      "miou": 44.40122857640761
+    },
+    {
+      "frame": "frame_000167",
+      "token": "fccf8bafaeeb4f038492da7f5e2f54ed",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0798/fccf8bafaeeb4f038492da7f5e2f54ed/labels.npz",
+      "camera_mask_voxels": 88394,
+      "miou": 51.10118735171443
+    },
+    {
+      "frame": "frame_000168",
+      "token": "d82a8671e85c47989834e95c6e7b3852",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0637/d82a8671e85c47989834e95c6e7b3852/labels.npz",
+      "camera_mask_voxels": 106084,
+      "miou": 42.96480737012969
+    },
+    {
+      "frame": "frame_000169",
+      "token": "4294b2841a7e4931a4504a98ffc31dfc",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0926/4294b2841a7e4931a4504a98ffc31dfc/labels.npz",
+      "camera_mask_voxels": 110006,
+      "miou": 41.81893403626116
+    },
+    {
+      "frame": "frame_000170",
+      "token": "4a0987ae93eb4cb7b77e94f8ab034a27",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0783/4a0987ae93eb4cb7b77e94f8ab034a27/labels.npz",
+      "camera_mask_voxels": 88108,
+      "miou": 32.66393511425295
+    },
+    {
+      "frame": "frame_000171",
+      "token": "fe6cb26795a641bb96d5fada8f535b1c",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0109/fe6cb26795a641bb96d5fada8f535b1c/labels.npz",
+      "camera_mask_voxels": 101116,
+      "miou": 42.10940159606151
+    },
+    {
+      "frame": "frame_000172",
+      "token": "3f065eea5a9a43a9959e9304d6613472",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0346/3f065eea5a9a43a9959e9304d6613472/labels.npz",
+      "camera_mask_voxels": 129541,
+      "miou": 34.992324217552465
+    },
+    {
+      "frame": "frame_000173",
+      "token": "ea9b7ae6b7a944ff8394a51b596eff4d",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0929/ea9b7ae6b7a944ff8394a51b596eff4d/labels.npz",
+      "camera_mask_voxels": 121492,
+      "miou": 44.43462437203728
+    },
+    {
+      "frame": "frame_000174",
+      "token": "a1a01ae0cc9f428f8ba4c545e20ee88d",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0038/a1a01ae0cc9f428f8ba4c545e20ee88d/labels.npz",
+      "camera_mask_voxels": 65000,
+      "miou": 35.72814576041755
+    },
+    {
+      "frame": "frame_000175",
+      "token": "72b648d534ba4135afa2b31f8aad0f65",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0919/72b648d534ba4135afa2b31f8aad0f65/labels.npz",
+      "camera_mask_voxels": 110164,
+      "miou": 31.88517859973065
+    },
+    {
+      "frame": "frame_000176",
+      "token": "9b43b7af1fe3467b931b03df4ab7de82",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0967/9b43b7af1fe3467b931b03df4ab7de82/labels.npz",
+      "camera_mask_voxels": 120978,
+      "miou": 41.55431539041745
+    },
+    {
+      "frame": "frame_000177",
+      "token": "10cdc73a1db84dc582103b28ba71ca3c",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0558/10cdc73a1db84dc582103b28ba71ca3c/labels.npz",
+      "camera_mask_voxels": 115072,
+      "miou": 44.15264622161945
+    },
+    {
+      "frame": "frame_000178",
+      "token": "2dbfc784e7b8463db1a273cd9b27b240",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0968/2dbfc784e7b8463db1a273cd9b27b240/labels.npz",
+      "camera_mask_voxels": 132785,
+      "miou": 37.269890697167
+    },
+    {
+      "frame": "frame_000179",
+      "token": "d384de00d3fc4be49a828f3a637279fb",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0554/d384de00d3fc4be49a828f3a637279fb/labels.npz",
+      "camera_mask_voxels": 12375,
+      "miou": 45.504208303115334
+    },
+    {
+      "frame": "frame_000180",
+      "token": "f2bd4bd844194295b0f0aa843e844757",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1062/f2bd4bd844194295b0f0aa843e844757/labels.npz",
+      "camera_mask_voxels": 74677,
+      "miou": 19.899355049438913
+    },
+    {
+      "frame": "frame_000181",
+      "token": "35fc331288cb4cd4aa8728034bac094f",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0931/35fc331288cb4cd4aa8728034bac094f/labels.npz",
+      "camera_mask_voxels": 60877,
+      "miou": 22.9335156126041
+    },
+    {
+      "frame": "frame_000182",
+      "token": "0323d6b741144f2a945da4027415efa1",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0552/0323d6b741144f2a945da4027415efa1/labels.npz",
+      "camera_mask_voxels": 148329,
+      "miou": 47.30609370948216
+    },
+    {
+      "frame": "frame_000183",
+      "token": "0b717009572d49c98e83d737915aad57",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0221/0b717009572d49c98e83d737915aad57/labels.npz",
+      "camera_mask_voxels": 133722,
+      "miou": 33.922869405492065
+    },
+    {
+      "frame": "frame_000184",
+      "token": "f70ce693023d4bd3b529c65b50ec04fe",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0520/f70ce693023d4bd3b529c65b50ec04fe/labels.npz",
+      "camera_mask_voxels": 68594,
+      "miou": 43.99434341934586
+    },
+    {
+      "frame": "frame_000185",
+      "token": "89897ce743024d1eb39474937bdab6d0",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0927/89897ce743024d1eb39474937bdab6d0/labels.npz",
+      "camera_mask_voxels": 53620,
+      "miou": 35.77304075961534
+    },
+    {
+      "frame": "frame_000186",
+      "token": "3055a14ea9f0401eb9f44c06eea6246e",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0917/3055a14ea9f0401eb9f44c06eea6246e/labels.npz",
+      "camera_mask_voxels": 142243,
+      "miou": 34.58004301949945
+    },
+    {
+      "frame": "frame_000187",
+      "token": "b1bae3685d59491baacad9d09e03becd",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0012/b1bae3685d59491baacad9d09e03becd/labels.npz",
+      "camera_mask_voxels": 92791,
+      "miou": 43.352516892120754
+    },
+    {
+      "frame": "frame_000188",
+      "token": "f3cf684168d546328dd1bf7f4141f5e4",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0014/f3cf684168d546328dd1bf7f4141f5e4/labels.npz",
+      "camera_mask_voxels": 115913,
+      "miou": 39.822794011435256
+    },
+    {
+      "frame": "frame_000189",
+      "token": "e7bc8aeb620845efae293033f2e40196",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0565/e7bc8aeb620845efae293033f2e40196/labels.npz",
+      "camera_mask_voxels": 72199,
+      "miou": 28.717192281969066
+    },
+    {
+      "frame": "frame_000190",
+      "token": "c28e7402eecb40d59cb2389c374ade8e",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0521/c28e7402eecb40d59cb2389c374ade8e/labels.npz",
+      "camera_mask_voxels": 108234,
+      "miou": 46.640044999930716
+    },
+    {
+      "frame": "frame_000191",
+      "token": "aa0a917a785d453cb7803ddd67c2fc9b",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0105/aa0a917a785d453cb7803ddd67c2fc9b/labels.npz",
+      "camera_mask_voxels": 43390,
+      "miou": 40.734718218052755
+    },
+    {
+      "frame": "frame_000192",
+      "token": "f6dc7d8ea5bd4b84938579f60488bee5",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0092/f6dc7d8ea5bd4b84938579f60488bee5/labels.npz",
+      "camera_mask_voxels": 69820,
+      "miou": 22.18293835762686
+    },
+    {
+      "frame": "frame_000193",
+      "token": "c89c96c3b3234df3a0dd098d7f24f518",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0108/c89c96c3b3234df3a0dd098d7f24f518/labels.npz",
+      "camera_mask_voxels": 91894,
+      "miou": 29.02802317755408
+    },
+    {
+      "frame": "frame_000194",
+      "token": "7c5053e3642d4adaa86fd0ef1ca49ece",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0778/7c5053e3642d4adaa86fd0ef1ca49ece/labels.npz",
+      "camera_mask_voxels": 57749,
+      "miou": 33.68360051514491
+    },
+    {
+      "frame": "frame_000195",
+      "token": "dcdbe65647744796a3f574ecd69158ba",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0920/dcdbe65647744796a3f574ecd69158ba/labels.npz",
+      "camera_mask_voxels": 116302,
+      "miou": 26.458080134981504
+    },
+    {
+      "frame": "frame_000196",
+      "token": "5d6dc0be4bc645b396e714c7ba65e48a",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0107/5d6dc0be4bc645b396e714c7ba65e48a/labels.npz",
+      "camera_mask_voxels": 107649,
+      "miou": 46.83043454185366
+    },
+    {
+      "frame": "frame_000197",
+      "token": "53123cc5c36d44e4be7bd5cfd7e118a8",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1072/53123cc5c36d44e4be7bd5cfd7e118a8/labels.npz",
+      "camera_mask_voxels": 117631,
+      "miou": 15.265488367407725
+    },
+    {
+      "frame": "frame_000198",
+      "token": "f0a91381bd0a4427ba3bbea2252981d3",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0638/f0a91381bd0a4427ba3bbea2252981d3/labels.npz",
+      "camera_mask_voxels": 116112,
+      "miou": 33.981123413884944
+    },
+    {
+      "frame": "frame_000199",
+      "token": "df87d08ce3644995bc7ad5721a725899",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0003/df87d08ce3644995bc7ad5721a725899/labels.npz",
+      "camera_mask_voxels": 117003,
+      "miou": 36.13277027847444
+    },
+    {
+      "frame": "frame_000200",
+      "token": "4c1be72a4c89421eb18a303c284828df",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1063/4c1be72a4c89421eb18a303c284828df/labels.npz",
+      "camera_mask_voxels": 98947,
+      "miou": 25.555254505898738
+    },
+    {
+      "frame": "frame_000201",
+      "token": "b1303058fa624645b753d7283d70de45",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0916/b1303058fa624645b753d7283d70de45/labels.npz",
+      "camera_mask_voxels": 182158,
+      "miou": 26.420798401294938
+    },
+    {
+      "frame": "frame_000202",
+      "token": "14994efceb384860a0f8664c0b0d6a1d",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0906/14994efceb384860a0f8664c0b0d6a1d/labels.npz",
+      "camera_mask_voxels": 94804,
+      "miou": 26.557651348678235
+    },
+    {
+      "frame": "frame_000203",
+      "token": "e0a1a4a516cc4802aef8f376903d812c",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0110/e0a1a4a516cc4802aef8f376903d812c/labels.npz",
+      "camera_mask_voxels": 102000,
+      "miou": 43.82241007204795
+    },
+    {
+      "frame": "frame_000204",
+      "token": "24a03e316a494dcd89ea6419fac9a61a",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0797/24a03e316a494dcd89ea6419fac9a61a/labels.npz",
+      "camera_mask_voxels": 90414,
+      "miou": 35.23925756678814
+    },
+    {
+      "frame": "frame_000205",
+      "token": "cef5745a54e24c7a9111d449e336b4ed",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0273/cef5745a54e24c7a9111d449e336b4ed/labels.npz",
+      "camera_mask_voxels": 70228,
+      "miou": 46.36614740066726
+    },
+    {
+      "frame": "frame_000206",
+      "token": "60a947923f074de98a25712469299a0d",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0523/60a947923f074de98a25712469299a0d/labels.npz",
+      "camera_mask_voxels": 85683,
+      "miou": 39.34368104730975
+    },
+    {
+      "frame": "frame_000207",
+      "token": "957dd8ab9d1a485db836900f627054ae",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0794/957dd8ab9d1a485db836900f627054ae/labels.npz",
+      "camera_mask_voxels": 54046,
+      "miou": 37.509722188667965
+    },
+    {
+      "frame": "frame_000208",
+      "token": "3218f60e1b3b4a4ba18d28115f130367",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0908/3218f60e1b3b4a4ba18d28115f130367/labels.npz",
+      "camera_mask_voxels": 96856,
+      "miou": 46.039930600764784
+    },
+    {
+      "frame": "frame_000209",
+      "token": "d0b2eb773b2a4f9c8a25c655d5deffbd",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0093/d0b2eb773b2a4f9c8a25c655d5deffbd/labels.npz",
+      "camera_mask_voxels": 94200,
+      "miou": 35.66098132632831
+    },
+    {
+      "frame": "frame_000210",
+      "token": "d3087b20caea4aa384df7afded4e139f",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0561/d3087b20caea4aa384df7afded4e139f/labels.npz",
+      "camera_mask_voxels": 77134,
+      "miou": 27.701338645987367
+    },
+    {
+      "frame": "frame_000211",
+      "token": "8f64afe602ff4207b65847a87253241e",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0634/8f64afe602ff4207b65847a87253241e/labels.npz",
+      "camera_mask_voxels": 145051,
+      "miou": 22.85788843375885
+    },
+    {
+      "frame": "frame_000212",
+      "token": "1b18579ed3304c3196ddbfcddf7a459f",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0962/1b18579ed3304c3196ddbfcddf7a459f/labels.npz",
+      "camera_mask_voxels": 115950,
+      "miou": 30.234083427432733
+    },
+    {
+      "frame": "frame_000213",
+      "token": "3be888f815ab42dcac53815f09b5b244",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0039/3be888f815ab42dcac53815f09b5b244/labels.npz",
+      "camera_mask_voxels": 100520,
+      "miou": 48.544493960322974
+    },
+    {
+      "frame": "frame_000214",
+      "token": "610ba6b2dbef474fa902fc950798d55f",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1064/610ba6b2dbef474fa902fc950798d55f/labels.npz",
+      "camera_mask_voxels": 146946,
+      "miou": 21.217202687713158
+    },
+    {
+      "frame": "frame_000215",
+      "token": "9075f9ff230041c59042130739b92ef1",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0276/9075f9ff230041c59042130739b92ef1/labels.npz",
+      "camera_mask_voxels": 128672,
+      "miou": 33.434985500326206
+    },
+    {
+      "frame": "frame_000216",
+      "token": "470df44aab6241f4843137efa2e55b85",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0017/470df44aab6241f4843137efa2e55b85/labels.npz",
+      "camera_mask_voxels": 89765,
+      "miou": 47.41132814226572
+    },
+    {
+      "frame": "frame_000217",
+      "token": "6b300f08a5af43d3aebbd3b52afaa324",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0524/6b300f08a5af43d3aebbd3b52afaa324/labels.npz",
+      "camera_mask_voxels": 110793,
+      "miou": 39.26681132384315
+    },
+    {
+      "frame": "frame_000218",
+      "token": "313738dc85e24e3894ae13d0b2c49ea3",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0913/313738dc85e24e3894ae13d0b2c49ea3/labels.npz",
+      "camera_mask_voxels": 78479,
+      "miou": 42.087986660831895
+    },
+    {
+      "frame": "frame_000219",
+      "token": "1102a6f0591d4af0bc6fd1a9bc873945",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0922/1102a6f0591d4af0bc6fd1a9bc873945/labels.npz",
+      "camera_mask_voxels": 99565,
+      "miou": 32.92047305791411
+    },
+    {
+      "frame": "frame_000220",
+      "token": "4ab3ec113eb241d5abc93b2ebe1313df",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1071/4ab3ec113eb241d5abc93b2ebe1313df/labels.npz",
+      "camera_mask_voxels": 96274,
+      "miou": 31.05798704051849
+    },
+    {
+      "frame": "frame_000221",
+      "token": "221c593dff9e429cb5e15139cc829c1c",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0627/221c593dff9e429cb5e15139cc829c1c/labels.npz",
+      "camera_mask_voxels": 81491,
+      "miou": 27.88513121608013
+    },
+    {
+      "frame": "frame_000222",
+      "token": "4df2af10c79949eba536dbbaaa631b33",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0781/4df2af10c79949eba536dbbaaa631b33/labels.npz",
+      "camera_mask_voxels": 23427,
+      "miou": 38.66451041783262
+    },
+    {
+      "frame": "frame_000223",
+      "token": "f177de608c51420c904470e3f7610f0b",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0780/f177de608c51420c904470e3f7610f0b/labels.npz",
+      "camera_mask_voxels": 35913,
+      "miou": 41.74659446091597
+    },
+    {
+      "frame": "frame_000224",
+      "token": "b687fc34af774f64a1d3f91aa486b740",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0096/b687fc34af774f64a1d3f91aa486b740/labels.npz",
+      "camera_mask_voxels": 91071,
+      "miou": 46.458124476631426
+    },
+    {
+      "frame": "frame_000225",
+      "token": "8610dd7c403e48dd91ad1bb1ef77b308",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0018/8610dd7c403e48dd91ad1bb1ef77b308/labels.npz",
+      "camera_mask_voxels": 99144,
+      "miou": 23.248021715241325
+    },
+    {
+      "frame": "frame_000226",
+      "token": "165cc8e66a074fbfb489437c04a7315a",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1067/165cc8e66a074fbfb489437c04a7315a/labels.npz",
+      "camera_mask_voxels": 102378,
+      "miou": 25.99069092607363
+    },
+    {
+      "frame": "frame_000227",
+      "token": "b9db804449d34414ba98868e9034abd3",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0099/b9db804449d34414ba98868e9034abd3/labels.npz",
+      "camera_mask_voxels": 107478,
+      "miou": 33.694250577820895
+    },
+    {
+      "frame": "frame_000228",
+      "token": "45dde1b2e0fd42e08fecb97ed51cb559",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0784/45dde1b2e0fd42e08fecb97ed51cb559/labels.npz",
+      "camera_mask_voxels": 23374,
+      "miou": 43.326744674599176
+    },
+    {
+      "frame": "frame_000229",
+      "token": "4fc4ffd1e7d64d54864252683132aaab",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0770/4fc4ffd1e7d64d54864252683132aaab/labels.npz",
+      "camera_mask_voxels": 15501,
+      "miou": 57.2874441333343
+    },
+    {
+      "frame": "frame_000230",
+      "token": "6a85b1377e5c42dfb6e125b2cb0a4ec8",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0094/6a85b1377e5c42dfb6e125b2cb0a4ec8/labels.npz",
+      "camera_mask_voxels": 134819,
+      "miou": 43.00466276781239
+    },
+    {
+      "frame": "frame_000231",
+      "token": "5fd5c3f8e4c54137a3bbb794ae4dc9e7",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0626/5fd5c3f8e4c54137a3bbb794ae4dc9e7/labels.npz",
+      "camera_mask_voxels": 74525,
+      "miou": 45.99259887841237
+    },
+    {
+      "frame": "frame_000232",
+      "token": "fe068539da6b44c0a8ddfcaebf528d8a",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0795/fe068539da6b44c0a8ddfcaebf528d8a/labels.npz",
+      "camera_mask_voxels": 64959,
+      "miou": 40.61704637461624
+    },
+    {
+      "frame": "frame_000233",
+      "token": "df173ab8d9e848a9865007eaf79f29c6",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0522/df173ab8d9e848a9865007eaf79f29c6/labels.npz",
+      "camera_mask_voxels": 69351,
+      "miou": 44.31874181850826
+    },
+    {
+      "frame": "frame_000234",
+      "token": "7d5b763cacaa4e21949c95eb445adfd8",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0632/7d5b763cacaa4e21949c95eb445adfd8/labels.npz",
+      "camera_mask_voxels": 87634,
+      "miou": 30.987223683146848
+    },
+    {
+      "frame": "frame_000235",
+      "token": "1c7ffbf13c214f45b62d5ad58d939650",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0914/1c7ffbf13c214f45b62d5ad58d939650/labels.npz",
+      "camera_mask_voxels": 114224,
+      "miou": 44.02633195989175
+    },
+    {
+      "frame": "frame_000236",
+      "token": "42b6df359dab44a9942600fbcf14a929",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0278/42b6df359dab44a9942600fbcf14a929/labels.npz",
+      "camera_mask_voxels": 148258,
+      "miou": 30.713335283291737
+    },
+    {
+      "frame": "frame_000237",
+      "token": "3af22799124845adbb36dac464843d09",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1069/3af22799124845adbb36dac464843d09/labels.npz",
+      "camera_mask_voxels": 99780,
+      "miou": 34.6017613859734
+    },
+    {
+      "frame": "frame_000238",
+      "token": "1ceaf1c4fc4b48e49f1399ad1423a00d",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0915/1ceaf1c4fc4b48e49f1399ad1423a00d/labels.npz",
+      "camera_mask_voxels": 88519,
+      "miou": 30.99369808488615
+    },
+    {
+      "frame": "frame_000239",
+      "token": "edde57e6dfeb416e936d9056824b8253",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0272/edde57e6dfeb416e936d9056824b8253/labels.npz",
+      "camera_mask_voxels": 152065,
+      "miou": 24.394606991043254
+    },
+    {
+      "frame": "frame_000240",
+      "token": "4da9b80ea16b44af9b585caddd046072",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0966/4da9b80ea16b44af9b585caddd046072/labels.npz",
+      "camera_mask_voxels": 93800,
+      "miou": 20.607898099657387
+    },
+    {
+      "frame": "frame_000241",
+      "token": "b329401bb40341f9992adf06a74756a6",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0519/b329401bb40341f9992adf06a74756a6/labels.npz",
+      "camera_mask_voxels": 116713,
+      "miou": 43.181927587764086
+    },
+    {
+      "frame": "frame_000242",
+      "token": "1c0f1ed37cd54bf9aad432fc49bb9274",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1073/1c0f1ed37cd54bf9aad432fc49bb9274/labels.npz",
+      "camera_mask_voxels": 76536,
+      "miou": 20.13259752073883
+    },
+    {
+      "frame": "frame_000243",
+      "token": "bf6aeba0f19a46b087916c915f73cf39",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0274/bf6aeba0f19a46b087916c915f73cf39/labels.npz",
+      "camera_mask_voxels": 137813,
+      "miou": 32.8732441145671
+    },
+    {
+      "frame": "frame_000244",
+      "token": "38a28a3aaf2647f2a8c0e90e31267bf8",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0103/38a28a3aaf2647f2a8c0e90e31267bf8/labels.npz",
+      "camera_mask_voxels": 116585,
+      "miou": 37.7223795314514
+    },
+    {
+      "frame": "frame_000245",
+      "token": "28993b0f0b6d417a9132d2ca6f695a9c",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0925/28993b0f0b6d417a9132d2ca6f695a9c/labels.npz",
+      "camera_mask_voxels": 85381,
+      "miou": 30.789017080063243
+    },
+    {
+      "frame": "frame_000246",
+      "token": "33f8c4af7f9f47c29a8ce676c0f3615b",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1066/33f8c4af7f9f47c29a8ce676c0f3615b/labels.npz",
+      "camera_mask_voxels": 93382,
+      "miou": 29.180004271678673
+    },
+    {
+      "frame": "frame_000247",
+      "token": "3f16f295d3e44088aa24a88b740f90bd",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0098/3f16f295d3e44088aa24a88b740f90bd/labels.npz",
+      "camera_mask_voxels": 66064,
+      "miou": 53.13392323344215
+    },
+    {
+      "frame": "frame_000248",
+      "token": "82d9b1119e244445a04d50dca994ed8c",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0924/82d9b1119e244445a04d50dca994ed8c/labels.npz",
+      "camera_mask_voxels": 84803,
+      "miou": 26.668670463015783
+    },
+    {
+      "frame": "frame_000249",
+      "token": "092eac44a74545b39d53c642a06eaa2e",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-1065/092eac44a74545b39d53c642a06eaa2e/labels.npz",
+      "camera_mask_voxels": 92941,
+      "miou": 33.61013736026768
+    },
+    {
+      "frame": "frame_000250",
+      "token": "71be574ac1a04c6f979c29d7c2367fba",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0800/71be574ac1a04c6f979c29d7c2367fba/labels.npz",
+      "camera_mask_voxels": 91101,
+      "miou": 35.19170072214121
+    },
+    {
+      "frame": "frame_000251",
+      "token": "07484c624f14433c9ae39d08d8034b3f",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0911/07484c624f14433c9ae39d08d8034b3f/labels.npz",
+      "camera_mask_voxels": 103857,
+      "miou": 50.26439879891318
+    },
+    {
+      "frame": "frame_000252",
+      "token": "6f114ec641f8426399b69e844c0dfd62",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0553/6f114ec641f8426399b69e844c0dfd62/labels.npz",
+      "camera_mask_voxels": 12634,
+      "miou": 50.39512022741259
+    },
+    {
+      "frame": "frame_000253",
+      "token": "37fbafbd569045729671449fa2e07c85",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0556/37fbafbd569045729671449fa2e07c85/labels.npz",
+      "camera_mask_voxels": 138028,
+      "miou": 37.70460703881015
+    },
+    {
+      "frame": "frame_000254",
+      "token": "eaf13bf6d7f74013bcb871900dfb212c",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0555/eaf13bf6d7f74013bcb871900dfb212c/labels.npz",
+      "camera_mask_voxels": 66576,
+      "miou": 49.13076590738506
+    },
+    {
+      "frame": "frame_000255",
+      "token": "440a528da74b42f19d46b648a3a6eccb",
+      "label": "/home/q/test/OccuDeploy/data/occ3d/trainval/gts/scene-0630/440a528da74b42f19d46b648a3a6eccb/labels.npz",
+      "camera_mask_voxels": 113232,
+      "miou": 18.629637059581267
+    }
+  ],
+  "pass": true
+}

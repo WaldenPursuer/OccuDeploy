@@ -1,0 +1,31 @@
+[engine] wrote /home/q/test/OccuDeploy/export/engines/seg_depthnet_stereo_cnn_fp32.engine (39496924 bytes)
+[engine] wrote /home/q/test/OccuDeploy/export/engines/seg_pre_process_fp32.engine (364788 bytes)
+[frame 0] occ_err=5.326e-02 agree=0.9990 bev_trt=19.53ms hybrid_core≈41.76ms depthnet_pass=True pool_pass=True
+{
+  "stamp": "20260805_153431",
+  "phase": "B_trt_eval",
+  "tensorrt": "11.2.1.2",
+  "num_frames": 1,
+  "e2e_occupancy_approx": true,
+  "e2e_occupancy_full_cpp": false,
+  "chain": "torch(backbone+stereo cost-volume+ranks) -> TRT DepthNet CNN -> TRT VoxelPool -> TRT pre_process+pack -> TRT(bev+occ)",
+  "depthnet_boundary": "host pose/grid_sample cost-volume; TRT CNN after explicit cost-volume input",
+  "depthnet_engine": "/home/q/test/OccuDeploy/export/engines/seg_depthnet_stereo_cnn_fp32.engine",
+  "mean_depthnet_trt_ms": 5.66589749942068,
+  "mean_depthnet_pt_vs_trt_max_abs_err": 0.023664474487304688,
+  "mean_depthnet_pt_vs_trt_relative_rms": 0.0002381590366090346,
+  "mean_occ_logits_max_abs_err": 0.053259849548339844,
+  "mean_argmax_agree": 0.998990625,
+  "mean_bev_occ_trt_ms": 19.532792719546705,
+  "mean_hybrid_core_ms": 41.759372922824696,
+  "all_occ_pass": true,
+  "all_pool_pass": true,
+  "all_depthnet_pass": true,
+  "unique_pool_profiles": 1,
+  "phase_a_mean_torch_e2e_ms": 330.1498287473805
+}
+HYBRID_PHASE_B_DONE /home/q/test/OccuDeploy/evidence/M5/nsys_hybrid_profile.json
+Generating '/tmp/nsys-report-ebb2.qdstrm'
+[1/1] [0%                          ] nsys_hybrid_depthnet_trt.nsys-rep[1/1] [0%                          ] nsys_hybrid_depthnet_trt.nsys-rep[1/1] [0%                          ] nsys_hybrid_depthnet_trt.nsys-rep[1/1] [6%                          ] nsys_hybrid_depthnet_trt.nsys-rep[1/1] [5%                          ] nsys_hybrid_depthnet_trt.nsys-rep[1/1] [=17%                        ] nsys_hybrid_depthnet_trt.nsys-rep[1/1] [=====31%                    ] nsys_hybrid_depthnet_trt.nsys-rep[1/1] [=========46%                ] nsys_hybrid_depthnet_trt.nsys-rep[1/1] [=============58%            ] nsys_hybrid_depthnet_trt.nsys-rep[1/1] [================68%         ] nsys_hybrid_depthnet_trt.nsys-rep[1/1] [===================81%      ] nsys_hybrid_depthnet_trt.nsys-rep[1/1] [======================92%   ] nsys_hybrid_depthnet_trt.nsys-rep[1/1] [=======================94%  ] nsys_hybrid_depthnet_trt.nsys-rep[1/1] [========================100%] nsys_hybrid_depthnet_trt.nsys-rep[1/1] [========================100%] nsys_hybrid_depthnet_trt.nsys-rep
+Generated:
+    /home/q/test/OccuDeploy/evidence/M5/nsys_hybrid_depthnet_trt.nsys-rep

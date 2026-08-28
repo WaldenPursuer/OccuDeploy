@@ -1,0 +1,42 @@
+{
+  "stamp": "2026-08-05T19:33:27.635220",
+  "scope": "BEV/Occ head; QAT final_conv and predictor",
+  "onnx": "/home/q/test/OccuDeploy/export/m6_quant/qat_demo/seg_bev_encoder_occ_qat.onnx",
+  "engine": "/home/q/test/OccuDeploy/export/engines/qat_demo/seg_bev_encoder_occ_fp32.engine",
+  "engine_bytes": 17073548,
+  "latency_ms": {
+    "p50": 17.471487998962402,
+    "p95": 17.838490200042724,
+    "p99": 17.89141019821167,
+    "mean": 17.337643146514893,
+    "iterations": 20
+  },
+  "device_memory_bytes": 1152000000,
+  "io": [
+    {
+      "name": "bev_feat",
+      "mode": "TensorIOMode.INPUT",
+      "dtype": "DataType.FLOAT",
+      "shape": [
+        1,
+        64,
+        16,
+        200,
+        200
+      ]
+    },
+    {
+      "name": "occ_logits",
+      "mode": "TensorIOMode.OUTPUT",
+      "dtype": "DataType.FLOAT",
+      "shape": [
+        1,
+        200,
+        200,
+        16,
+        18
+      ]
+    }
+  ],
+  "pass": true
+}

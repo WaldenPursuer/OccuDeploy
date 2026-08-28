@@ -1,0 +1,8 @@
+{
+  "mode": "quick",
+  "onnx_checker_pass": true,
+  "onnx_count": 9,
+  "deserialize_pass": true,
+  "engine_count": 5,
+  "soft_gate": "M4 ORT-vs-TRT remains a soft gate; use real activations before tightening numerical tolerance."
+}

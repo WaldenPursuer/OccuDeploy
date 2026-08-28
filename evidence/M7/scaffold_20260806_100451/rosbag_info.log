@@ -1,0 +1,15 @@
+
+Files:             hybrid_f1_8_20260806_100451_0.db3
+Bag size:          6.5 MiB
+Storage id:        sqlite3
+Duration:          3.642579000s
+Start:             Jul 11 2018 11:57:19.754844000 (1531281439.754844000)
+End:               Jul 11 2018 11:57:23.397423000 (1531281443.397423000)
+Messages:          48
+Topic information: Topic: /cam_back_right/compressed | Type: sensor_msgs/msg/CompressedImage | Count: 8 | Serialization Format: cdr
+                   Topic: /cam_back_left/compressed | Type: sensor_msgs/msg/CompressedImage | Count: 8 | Serialization Format: cdr
+                   Topic: /cam_front_right/compressed | Type: sensor_msgs/msg/CompressedImage | Count: 8 | Serialization Format: cdr
+                   Topic: /cam_front/compressed | Type: sensor_msgs/msg/CompressedImage | Count: 8 | Serialization Format: cdr
+                   Topic: /cam_back/compressed | Type: sensor_msgs/msg/CompressedImage | Count: 8 | Serialization Format: cdr
+                   Topic: /cam_front_left/compressed | Type: sensor_msgs/msg/CompressedImage | Count: 8 | Serialization Format: cdr
+

@@ -1,0 +1,280 @@
+{
+  "stamp": "2026-08-05T20:15:47.131637",
+  "tensorrt": "11.2.1.2",
+  "onnxruntime": "1.19.2",
+  "calibration_manifest": "export/m6_calib/train_stratified64/manifest.json",
+  "calibration_samples": 64,
+  "quant_base": "fp16",
+  "nodes_config": null,
+  "profile_name": null,
+  "variants": {
+    "fp16": {
+      "segments": {
+        "main_encoder": {
+          "onnx_bytes": 49735766,
+          "qdq_nodes": 0,
+          "reused_onnx": false,
+          "onnx": "export/m6_quant_rework/fp16/seg_img_encoder_stereo_main_fp32_fp16.onnx",
+          "engine": "export/engines_rework/fp16/seg_img_encoder_stereo_main_fp32.engine",
+          "engine_bytes": 112039460,
+          "reused_engine": false,
+          "build_and_benchmark_seconds": 28.5708519279724,
+          "latency_ms": {
+            "p50": 2.0577279329299927,
+            "p95": 2.6166783809661864,
+            "p99": 2.8512562084197994,
+            "mean": 2.158769268989563,
+            "iterations": 50
+          },
+          "device_memory_bytes": 133005312,
+          "io": [
+            {
+              "name": "images",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                3,
+                384,
+                704
+              ]
+            },
+            {
+              "name": "img_feat",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                256,
+                24,
+                44
+              ]
+            },
+            {
+              "name": "stereo_feat",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                256,
+                96,
+                176
+              ]
+            }
+          ]
+        },
+        "stereo_ref": {
+          "onnx_bytes": 451373,
+          "qdq_nodes": 0,
+          "reused_onnx": false,
+          "onnx": "export/m6_quant_rework/fp16/seg_stereo_ref_fp32_fp16.onnx",
+          "engine": "export/engines_rework/fp16/seg_stereo_ref_fp32.engine",
+          "engine_bytes": 62263196,
+          "reused_engine": false,
+          "build_and_benchmark_seconds": 6.089084447012283,
+          "latency_ms": {
+            "p50": 0.7004160284996033,
+            "p95": 0.7810911744832992,
+            "p99": 0.9052467244863509,
+            "mean": 0.7156582415103913,
+            "iterations": 50
+          },
+          "device_memory_bytes": 116785152,
+          "io": [
+            {
+              "name": "images",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                3,
+                384,
+                704
+              ]
+            },
+            {
+              "name": "stereo_feat",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                256,
+                96,
+                176
+              ]
+            }
+          ]
+        },
+        "depthnet": {
+          "onnx_bytes": 11688677,
+          "qdq_nodes": 0,
+          "reused_onnx": false,
+          "onnx": "export/m6_quant_rework/fp16/seg_depthnet_stereo_deploy_fp32_fp16.onnx",
+          "engine": "export/engines_rework/fp16/seg_depthnet_stereo_deploy_fp32.engine",
+          "engine_bytes": 13251252,
+          "reused_engine": false,
+          "build_and_benchmark_seconds": 16.352420958923176,
+          "latency_ms": {
+            "p50": 0.5242879986763,
+            "p95": 0.5412352085113525,
+            "p99": 0.546334707736969,
+            "mean": 0.5262137567996978,
+            "iterations": 50
+          },
+          "device_memory_bytes": 27070464,
+          "io": [
+            {
+              "name": "img_feat",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                256,
+                24,
+                44
+              ]
+            },
+            {
+              "name": "mlp_input",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                27
+              ]
+            },
+            {
+              "name": "cost_volume",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                6,
+                88,
+                96,
+                176
+              ]
+            },
+            {
+              "name": "depth",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                88,
+                24,
+                44
+              ]
+            },
+            {
+              "name": "feat_bnhwc",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                6,
+                24,
+                44,
+                32
+              ]
+            }
+          ]
+        },
+        "preprocess": {
+          "onnx_bytes": 167288,
+          "qdq_nodes": 0,
+          "reused_onnx": false,
+          "onnx": "export/m6_quant_rework/fp16/seg_pre_process_fp32_fp16.onnx",
+          "engine": "export/engines_rework/fp16/seg_pre_process_fp32.engine",
+          "engine_bytes": 200852,
+          "reused_engine": false,
+          "build_and_benchmark_seconds": 3.0207239979645237,
+          "latency_ms": {
+            "p50": 0.8304640054702759,
+            "p95": 0.8376320004463196,
+            "p99": 0.8467695921659469,
+            "mean": 0.8283763206005097,
+            "iterations": 50
+          },
+          "device_memory_bytes": 122880000,
+          "io": [
+            {
+              "name": "bev_pool",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                32,
+                16,
+                200,
+                200
+              ]
+            },
+            {
+              "name": "bev_preprocessed",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                32,
+                16,
+                200,
+                200
+              ]
+            }
+          ]
+        },
+        "bev_occ": {
+          "onnx_bytes": 8325767,
+          "qdq_nodes": 0,
+          "reused_onnx": false,
+          "onnx": "export/m6_quant_rework/fp16/seg_bev_encoder_occ_fp16.onnx",
+          "engine": "export/engines_rework/fp16/seg_bev_encoder_occ_fp32.engine",
+          "engine_bytes": 8647940,
+          "reused_engine": false,
+          "build_and_benchmark_seconds": 8.156188704888336,
+          "latency_ms": {
+            "p50": 5.453312158584595,
+            "p95": 5.821184062957763,
+            "p99": 5.959854040145874,
+            "mean": 5.420730285644531,
+            "iterations": 50
+          },
+          "device_memory_bytes": 576000000,
+          "io": [
+            {
+              "name": "bev_feat",
+              "mode": "TensorIOMode.INPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                64,
+                16,
+                200,
+                200
+              ]
+            },
+            {
+              "name": "occ_logits",
+              "mode": "TensorIOMode.OUTPUT",
+              "dtype": "DataType.FLOAT",
+              "shape": [
+                1,
+                200,
+                200,
+                16,
+                18
+              ]
+            }
+          ]
+        }
+      },
+      "pass": true
+    }
+  },
+  "pass": true
+}

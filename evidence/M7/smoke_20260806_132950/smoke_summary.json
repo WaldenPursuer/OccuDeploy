@@ -1,0 +1,15 @@
+{
+  "milestone": "M7",
+  "mode": "smoke",
+  "evidence_dir": "/home/q/test/OccuDeploy/evidence/M7/smoke_20260806_132950",
+  "gpu_inference": true,
+  "live_smoke": true,
+  "infer_ok_log_lines": 8,
+  "grid_echo_occupied_hits": 128,
+  "grid_echo_free_hits": 0,
+  "grid_echo_unknown_hits": 0,
+  "grid_echo_bytes": 1113,
+  "default_profile": "main_ref_depthnet",
+  "input_mode": "hybrid_io",
+  "hybrid_trigger": "frame_index"
+}

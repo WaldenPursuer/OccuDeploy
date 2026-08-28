@@ -1,0 +1,13 @@
+{
+  "target": "Jetson Orin NX 16GB Super",
+  "code_ready": true,
+  "board_measured": false,
+  "pending_hardware": [
+    "engine rebuild on sm_87",
+    "device FP16/INT8 mIoU",
+    "latency/power matrix",
+    "30 minute soak and thermal throttling",
+    "ROS2 board replay"
+  ],
+  "pass": true
+}

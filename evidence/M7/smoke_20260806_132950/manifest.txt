@@ -1,0 +1,14 @@
+# M7 acceptance manifest
+timestamp: 20260806_132950
+mode: --smoke
+exit_code: 0
+workspace: /home/q/test/OccuDeploy
+
+a60d54743c24b1d1934e340aa79678f5e2369fb4c11761024ff202866ffee151  /home/q/test/OccuDeploy/evidence/M7/smoke_20260806_132950/bag_play.log
+e189bd49570583ef30a04537a6fe869ca29bfdefa5cdb81936d5fb9e65a4436f  /home/q/test/OccuDeploy/evidence/M7/smoke_20260806_132950/colcon_build.log
+1a667f10cbb527d598cc9882347b2638f4b5c8e50e0a193bcdbc65708cc323df  /home/q/test/OccuDeploy/evidence/M7/smoke_20260806_132950/grid_echo.log
+5235e9bf861221f6f824193697980cf42d2a926be31ccafa7349acd96101aa51  /home/q/test/OccuDeploy/evidence/M7/smoke_20260806_132950/layout_check.log
+dda8f7c837db7d1baa1fd02b5e4a195d8b9ba3b918fd5a22bf9ed59d625dc17d  /home/q/test/OccuDeploy/evidence/M7/smoke_20260806_132950/node_infer.log
+83369de95c919adb639e4b2a4bbc3eef5fdf9f7f509bdd793b76eb7f892978c6  /home/q/test/OccuDeploy/evidence/M7/smoke_20260806_132950/rosbag_build.log
+4020e9f2a6b32ef241b85842d7c2acb0ad755566741cd7bb5f793c0efc8fc17b  /home/q/test/OccuDeploy/evidence/M7/smoke_20260806_132950/rosbag_info.log
+054e2bea312977442e095ef701b28067f828e4ae23c76325310735709b817cdf  /home/q/test/OccuDeploy/evidence/M7/smoke_20260806_132950/smoke_summary.json

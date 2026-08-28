@@ -1,0 +1,79 @@
+{
+  "stamp": "20260805_153431",
+  "phase": "B_trt_eval",
+  "tensorrt": "11.2.1.2",
+  "num_frames": 1,
+  "e2e_occupancy_approx": true,
+  "e2e_occupancy_full_cpp": false,
+  "chain": "torch(backbone+stereo cost-volume+ranks) -> TRT DepthNet CNN -> TRT VoxelPool -> TRT pre_process+pack -> TRT(bev+occ)",
+  "depthnet_boundary": "host pose/grid_sample cost-volume; TRT CNN after explicit cost-volume input",
+  "depthnet_engine": "/home/q/test/OccuDeploy/export/engines/seg_depthnet_stereo_cnn_fp32.engine",
+  "mean_depthnet_trt_ms": 5.66589749942068,
+  "mean_depthnet_pt_vs_trt_max_abs_err": 0.023664474487304688,
+  "mean_depthnet_pt_vs_trt_relative_rms": 0.0002381590366090346,
+  "mean_occ_logits_max_abs_err": 0.053259849548339844,
+  "mean_argmax_agree": 0.998990625,
+  "mean_bev_occ_trt_ms": 19.532792719546705,
+  "mean_hybrid_core_ms": 41.759372922824696,
+  "all_occ_pass": true,
+  "all_pool_pass": true,
+  "all_depthnet_pass": true,
+  "unique_pool_profiles": 1,
+  "frames": [
+    {
+      "frame": 0,
+      "token": "30e55a3ec6184d8cb1944b39ba19d622",
+      "bev_occ_trt_ms": 19.532792719546705,
+      "occ_logits_max_abs_err": 0.053259849548339844,
+      "occ_argmax_agree": 0.998990625,
+      "occ_pass": true,
+      "pool": [
+        {
+          "tag": "adj0",
+          "P": 271922,
+          "I": 163626,
+          "pool_trt_ms": 0.2503618481568992,
+          "max_abs_err": 0.0015261173248291016,
+          "pass": true,
+          "preprocess_trt_ms": 5.674698704387993
+        },
+        {
+          "tag": "key",
+          "P": 271922,
+          "I": 163626,
+          "pool_trt_ms": 0.31604545074515045,
+          "max_abs_err": 0.0015261173248291016,
+          "pass": true,
+          "preprocess_trt_ms": 4.653679201146588
+        }
+      ],
+      "depthnet": [
+        {
+          "tag": "adj0",
+          "trt_ms": 5.769514199346304,
+          "pt_vs_trt_max_abs_err": 0.023664474487304688,
+          "pt_vs_trt_relative_rms": 0.0002381590366090346,
+          "pt_vs_ort_max_abs_err": null,
+          "pt_vs_ort_relative_rms": null,
+          "pass": true
+        },
+        {
+          "tag": "key",
+          "trt_ms": 5.562280799495056,
+          "pt_vs_trt_max_abs_err": 0.023664474487304688,
+          "pt_vs_trt_relative_rms": 0.0002381590366090346,
+          "pt_vs_ort_max_abs_err": null,
+          "pt_vs_ort_relative_rms": null,
+          "pass": true
+        }
+      ],
+      "depthnet_all_pass": true,
+      "pool_all_pass": true,
+      "hybrid_core_ms": 41.759372922824696,
+      "torch_e2e_ms": 352.4375199340284,
+      "preprocess_trt_ms_sum": 10.32837790553458,
+      "note": "hybrid_core = sum(depthnet_trt)+sum(pool_trt)+sum(preprocess_trt)+bev_trt; excludes backbone/cost-volume/ranks"
+    }
+  ],
+  "phase_a_mean_torch_e2e_ms": 330.1498287473805
+}

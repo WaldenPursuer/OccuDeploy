@@ -1,0 +1,19 @@
+{
+  "stamp": "2026-08-05T20:36:59.326134",
+  "profile_name": "main_ref_bev_encoder",
+  "profile_config": "/home/q/test/OccuDeploy/quantization/m6_profiles.json",
+  "fp16_source": "fp16",
+  "int8_source": "int8_minmax_n64",
+  "segment_sources": {
+    "bev_occ": "int8_minmax_n64_bev_encoder_rollback"
+  },
+  "precision_by_segment": {
+    "main_encoder": "int8",
+    "stereo_ref": "int8",
+    "depthnet": "fp16",
+    "preprocess": "fp16",
+    "bev_occ": "int8"
+  },
+  "output": "export/engines_rework/main_ref_bev_encoder",
+  "pass": true
+}

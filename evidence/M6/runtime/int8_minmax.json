@@ -1,0 +1,16 @@
+{
+  "e2e_occupancy_full_cpp": true,
+  "frames": 8,
+  "hardware": {"gpu": "NVIDIA GeForce RTX 4090", "compute_capability": "8.9", "cuda_driver": 13000, "cuda_runtime": 12040},
+  "logits_max_abs": 15.9329,
+  "argmax_agreement_mean": 0.507032,
+  "argmax_agreement_min": 0.426344,
+  "max_abs_tolerance": 1e+09,
+  "agreement_tolerance": 0,
+  "prediction_dir": "/home/q/test/OccuDeploy/evidence/M6/predictions/int8_minmax",
+  "l0_ms": {"p50": 29.4533, "p95": 29.6116, "p99": 29.7343},
+  "l1_ms": {"p50": 33.8338, "p95": 33.8338, "p99": 33.8338},
+  "l2_ms": {"p50": 100.719, "p95": 100.719, "p99": 100.719},
+  "soak": {"seconds": 0, "warmup_iterations": 0, "iterations": 0, "p99_ms": 0, "first_p99_ms": 0, "last_p99_ms": 0, "p99_drift_ratio": 0, "free_memory_before": 0, "free_memory_after": 0},
+  "pass": true
+}

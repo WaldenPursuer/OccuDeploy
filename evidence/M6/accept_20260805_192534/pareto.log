@@ -1,0 +1,311 @@
++ /home/q/test/OccuDeploy/build/x86-release/runtime/occu_infer_e2e --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --engines-dir /home/q/test/OccuDeploy/export/engines/m6_profiles/fp32 --plugin /home/q/test/OccuDeploy/build/x86-release/plugins/voxel_pool_v3/libvoxel_pool_v3_plugin.so --json /home/q/test/OccuDeploy/evidence/M6/runtime/fp32.json --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/fp32 --frames 8 --start-frame 1 --iterations 20 --input-iterations 1 --max-abs-tol 1e9 --agreement-tol 0
+[OccPipeline] loaded backbone (/home/q/test/OccuDeploy/export/engines/m6_profiles/fp32/seg_img_encoder_stereo_main_fp32.engine)
+[OccPipeline] loaded stereo_ref (/home/q/test/OccuDeploy/export/engines/m6_profiles/fp32/seg_stereo_ref_fp32.engine)
+[OccPipeline] loaded depthnet_cnn (/home/q/test/OccuDeploy/export/engines/m6_profiles/fp32/seg_depthnet_stereo_deploy_fp32.engine)
+[OccPipeline] loaded voxel_pool (/home/q/test/OccuDeploy/export/engines/m6_profiles/fp32/voxel_pool_dynamic_fp32.engine)
+[OccPipeline] loaded pre_process (/home/q/test/OccuDeploy/export/engines/m6_profiles/fp32/seg_pre_process_fp32.engine)
+[OccPipeline] loaded bev_encoder_occ (/home/q/test/OccuDeploy/export/engines/m6_profiles/fp32/seg_bev_encoder_occ_fp32.engine)
+[frame 0] max_abs=0.072401 frame_max_abs=0.072401 agreement=0.999109
+[frame 1] max_abs=0.072401 frame_max_abs=0.0317883 agreement=0.999145
+[frame 2] max_abs=0.072401 frame_max_abs=0.0315289 agreement=0.999102
+[frame 3] max_abs=0.072401 frame_max_abs=0.0305829 agreement=0.999286
+[frame 4] max_abs=0.072401 frame_max_abs=0.0291414 agreement=0.999261
+[frame 5] max_abs=0.072401 frame_max_abs=0.0303087 agreement=0.999297
+[frame 6] max_abs=0.072401 frame_max_abs=0.0334535 agreement=0.999469
+[frame 7] max_abs=0.072401 frame_max_abs=0.028228 agreement=0.999413
+CPP_E2E_PASS "/home/q/test/OccuDeploy/evidence/M6/runtime/fp32.json"
++ python /home/q/test/OccuDeploy/scripts/m6_eval_precision.py --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/fp32 --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --ann /home/q/test/OccuDeploy/data/nuscenes/bevdetv2-nuscenes_infos_val.pkl --start-frame 1 --frames 8 --variant fp32 --output /home/q/test/OccuDeploy/evidence/M6/precision/fp32.json --max-miou-drop 1.0
+{
+  "variant": "fp32",
+  "samples": 8,
+  "miou": 24.521514729759822,
+  "miou_drop": null,
+  "pass": true,
+  "output": "/home/q/test/OccuDeploy/evidence/M6/precision/fp32.json"
+}
++ /home/q/test/OccuDeploy/build/x86-release/runtime/occu_infer_e2e --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --engines-dir /home/q/test/OccuDeploy/export/engines/m6_profiles/fp16 --plugin /home/q/test/OccuDeploy/build/x86-release/plugins/voxel_pool_v3/libvoxel_pool_v3_plugin.so --json /home/q/test/OccuDeploy/evidence/M6/runtime/fp16.json --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/fp16 --frames 8 --start-frame 1 --iterations 20 --input-iterations 1 --max-abs-tol 1e9 --agreement-tol 0
+[OccPipeline] loaded backbone (/home/q/test/OccuDeploy/export/engines/m6_profiles/fp16/seg_img_encoder_stereo_main_fp32.engine)
+[OccPipeline] loaded stereo_ref (/home/q/test/OccuDeploy/export/engines/m6_profiles/fp16/seg_stereo_ref_fp32.engine)
+[OccPipeline] loaded depthnet_cnn (/home/q/test/OccuDeploy/export/engines/m6_profiles/fp16/seg_depthnet_stereo_deploy_fp32.engine)
+[OccPipeline] loaded voxel_pool (/home/q/test/OccuDeploy/export/engines/m6_profiles/fp16/voxel_pool_dynamic_fp32.engine)
+[OccPipeline] loaded pre_process (/home/q/test/OccuDeploy/export/engines/m6_profiles/fp16/seg_pre_process_fp32.engine)
+[OccPipeline] loaded bev_encoder_occ (/home/q/test/OccuDeploy/export/engines/m6_profiles/fp16/seg_bev_encoder_occ_fp32.engine)
+[frame 0] max_abs=0.596233 frame_max_abs=0.596233 agreement=0.990142
+[frame 1] max_abs=0.596233 frame_max_abs=0.526087 agreement=0.991198
+[frame 2] max_abs=0.66437 frame_max_abs=0.66437 agreement=0.991553
+[frame 3] max_abs=0.66437 frame_max_abs=0.593461 agreement=0.992547
+[frame 4] max_abs=0.66437 frame_max_abs=0.596971 agreement=0.992222
+[frame 5] max_abs=0.66437 frame_max_abs=0.652715 agreement=0.993131
+[frame 6] max_abs=0.66437 frame_max_abs=0.578587 agreement=0.994202
+[frame 7] max_abs=0.66437 frame_max_abs=0.588511 agreement=0.995292
+CPP_E2E_PASS "/home/q/test/OccuDeploy/evidence/M6/runtime/fp16.json"
++ python /home/q/test/OccuDeploy/scripts/m6_eval_precision.py --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/fp16 --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --ann /home/q/test/OccuDeploy/data/nuscenes/bevdetv2-nuscenes_infos_val.pkl --start-frame 1 --frames 8 --variant fp16 --output /home/q/test/OccuDeploy/evidence/M6/precision/fp16.json --max-miou-drop 1.0 --baseline-json /home/q/test/OccuDeploy/evidence/M6/precision/fp32.json
+{
+  "variant": "fp16",
+  "samples": 8,
+  "miou": 24.508861626210944,
+  "miou_drop": 0.012653103548878164,
+  "pass": true,
+  "output": "/home/q/test/OccuDeploy/evidence/M6/precision/fp16.json"
+}
++ /home/q/test/OccuDeploy/build/x86-release/runtime/occu_infer_e2e --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --engines-dir /home/q/test/OccuDeploy/export/engines/m6_profiles/int8_minmax --plugin /home/q/test/OccuDeploy/build/x86-release/plugins/voxel_pool_v3/libvoxel_pool_v3_plugin.so --json /home/q/test/OccuDeploy/evidence/M6/runtime/int8_minmax.json --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/int8_minmax --frames 8 --start-frame 1 --iterations 20 --input-iterations 1 --max-abs-tol 1e9 --agreement-tol 0
+[OccPipeline] loaded backbone (/home/q/test/OccuDeploy/export/engines/m6_profiles/int8_minmax/seg_img_encoder_stereo_main_fp32.engine)
+[OccPipeline] loaded stereo_ref (/home/q/test/OccuDeploy/export/engines/m6_profiles/int8_minmax/seg_stereo_ref_fp32.engine)
+[OccPipeline] loaded depthnet_cnn (/home/q/test/OccuDeploy/export/engines/m6_profiles/int8_minmax/seg_depthnet_stereo_deploy_fp32.engine)
+[OccPipeline] loaded voxel_pool (/home/q/test/OccuDeploy/export/engines/m6_profiles/int8_minmax/voxel_pool_dynamic_fp32.engine)
+[OccPipeline] loaded pre_process (/home/q/test/OccuDeploy/export/engines/m6_profiles/int8_minmax/seg_pre_process_fp32.engine)
+[OccPipeline] loaded bev_encoder_occ (/home/q/test/OccuDeploy/export/engines/m6_profiles/int8_minmax/seg_bev_encoder_occ_fp32.engine)
+[frame 0] max_abs=15.708 frame_max_abs=15.708 agreement=0.426344
+[frame 1] max_abs=15.8231 frame_max_abs=15.8231 agreement=0.43957
+[frame 2] max_abs=15.8231 frame_max_abs=15.6266 agreement=0.44947
+[frame 3] max_abs=15.8231 frame_max_abs=15.2061 agreement=0.466248
+[frame 4] max_abs=15.9329 frame_max_abs=15.9329 agreement=0.509734
+[frame 5] max_abs=15.9329 frame_max_abs=15.035 agreement=0.588092
+[frame 6] max_abs=15.9329 frame_max_abs=15.3021 agreement=0.599489
+[frame 7] max_abs=15.9329 frame_max_abs=15.0477 agreement=0.577311
+CPP_E2E_PASS "/home/q/test/OccuDeploy/evidence/M6/runtime/int8_minmax.json"
++ python /home/q/test/OccuDeploy/scripts/m6_eval_precision.py --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/int8_minmax --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --ann /home/q/test/OccuDeploy/data/nuscenes/bevdetv2-nuscenes_infos_val.pkl --start-frame 1 --frames 8 --variant int8_minmax --output /home/q/test/OccuDeploy/evidence/M6/precision/int8_minmax.json --max-miou-drop 1.0 --baseline-json /home/q/test/OccuDeploy/evidence/M6/precision/fp32.json
+{
+  "variant": "int8_minmax",
+  "samples": 8,
+  "miou": 13.764822196528625,
+  "miou_drop": 10.756692533231197,
+  "pass": false,
+  "output": "/home/q/test/OccuDeploy/evidence/M6/precision/int8_minmax.json"
+}
++ /home/q/test/OccuDeploy/build/x86-release/runtime/occu_infer_e2e --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --engines-dir /home/q/test/OccuDeploy/export/engines/m6_profiles/int8_entropy_mixed --plugin /home/q/test/OccuDeploy/build/x86-release/plugins/voxel_pool_v3/libvoxel_pool_v3_plugin.so --json /home/q/test/OccuDeploy/evidence/M6/runtime/int8_entropy_mixed.json --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/int8_entropy_mixed --frames 8 --start-frame 1 --iterations 20 --input-iterations 1 --max-abs-tol 1e9 --agreement-tol 0
+[OccPipeline] loaded backbone (/home/q/test/OccuDeploy/export/engines/m6_profiles/int8_entropy_mixed/seg_img_encoder_stereo_main_fp32.engine)
+[OccPipeline] loaded stereo_ref (/home/q/test/OccuDeploy/export/engines/m6_profiles/int8_entropy_mixed/seg_stereo_ref_fp32.engine)
+[OccPipeline] loaded depthnet_cnn (/home/q/test/OccuDeploy/export/engines/m6_profiles/int8_entropy_mixed/seg_depthnet_stereo_deploy_fp32.engine)
+[OccPipeline] loaded voxel_pool (/home/q/test/OccuDeploy/export/engines/m6_profiles/int8_entropy_mixed/voxel_pool_dynamic_fp32.engine)
+[OccPipeline] loaded pre_process (/home/q/test/OccuDeploy/export/engines/m6_profiles/int8_entropy_mixed/seg_pre_process_fp32.engine)
+[OccPipeline] loaded bev_encoder_occ (/home/q/test/OccuDeploy/export/engines/m6_profiles/int8_entropy_mixed/seg_bev_encoder_occ_fp32.engine)
+[frame 0] max_abs=15.7024 frame_max_abs=15.7024 agreement=0.425641
+[frame 1] max_abs=16.1826 frame_max_abs=16.1826 agreement=0.43965
+[frame 2] max_abs=16.1826 frame_max_abs=15.6266 agreement=0.449783
+[frame 3] max_abs=16.1826 frame_max_abs=15.2061 agreement=0.466131
+[frame 4] max_abs=16.1826 frame_max_abs=16.0164 agreement=0.509687
+[frame 5] max_abs=16.1826 frame_max_abs=15.035 agreement=0.588538
+[frame 6] max_abs=16.1826 frame_max_abs=15.3021 agreement=0.600069
+[frame 7] max_abs=16.1826 frame_max_abs=15.0477 agreement=0.577311
+CPP_E2E_PASS "/home/q/test/OccuDeploy/evidence/M6/runtime/int8_entropy_mixed.json"
++ python /home/q/test/OccuDeploy/scripts/m6_eval_precision.py --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/int8_entropy_mixed --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --ann /home/q/test/OccuDeploy/data/nuscenes/bevdetv2-nuscenes_infos_val.pkl --start-frame 1 --frames 8 --variant int8_entropy_mixed --output /home/q/test/OccuDeploy/evidence/M6/precision/int8_entropy_mixed.json --max-miou-drop 1.0 --baseline-json /home/q/test/OccuDeploy/evidence/M6/precision/fp32.json
+{
+  "variant": "int8_entropy_mixed",
+  "samples": 8,
+  "miou": 13.79298885864286,
+  "miou_drop": 10.728525871116963,
+  "pass": false,
+  "output": "/home/q/test/OccuDeploy/evidence/M6/precision/int8_entropy_mixed.json"
+}
++ /home/q/test/OccuDeploy/build/x86-release/runtime/occu_infer_e2e --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --engines-dir /home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_main_encoder --plugin /home/q/test/OccuDeploy/build/x86-release/plugins/voxel_pool_v3/libvoxel_pool_v3_plugin.so --json /home/q/test/OccuDeploy/evidence/M6/runtime/sensitivity_main_encoder.json --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/sensitivity_main_encoder --frames 8 --start-frame 1 --iterations 20 --input-iterations 1 --max-abs-tol 1e9 --agreement-tol 0
+[OccPipeline] loaded backbone (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_main_encoder/seg_img_encoder_stereo_main_fp32.engine)
+[OccPipeline] loaded stereo_ref (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_main_encoder/seg_stereo_ref_fp32.engine)
+[OccPipeline] loaded depthnet_cnn (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_main_encoder/seg_depthnet_stereo_deploy_fp32.engine)
+[OccPipeline] loaded voxel_pool (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_main_encoder/voxel_pool_dynamic_fp32.engine)
+[OccPipeline] loaded pre_process (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_main_encoder/seg_pre_process_fp32.engine)
+[OccPipeline] loaded bev_encoder_occ (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_main_encoder/seg_bev_encoder_occ_fp32.engine)
+[frame 0] max_abs=1.37584 frame_max_abs=1.37584 agreement=0.965848
+[frame 1] max_abs=1.48433 frame_max_abs=1.48433 agreement=0.967286
+[frame 2] max_abs=1.48433 frame_max_abs=1.27558 agreement=0.973075
+[frame 3] max_abs=1.67422 frame_max_abs=1.67422 agreement=0.977905
+[frame 4] max_abs=1.67422 frame_max_abs=1.19373 agreement=0.97932
+[frame 5] max_abs=1.67422 frame_max_abs=1.44433 agreement=0.979439
+[frame 6] max_abs=1.67422 frame_max_abs=1.59793 agreement=0.978838
+[frame 7] max_abs=1.79816 frame_max_abs=1.79816 agreement=0.980069
+CPP_E2E_PASS "/home/q/test/OccuDeploy/evidence/M6/runtime/sensitivity_main_encoder.json"
++ python /home/q/test/OccuDeploy/scripts/m6_eval_precision.py --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/sensitivity_main_encoder --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --ann /home/q/test/OccuDeploy/data/nuscenes/bevdetv2-nuscenes_infos_val.pkl --start-frame 1 --frames 8 --variant sensitivity_main_encoder --output /home/q/test/OccuDeploy/evidence/M6/precision/sensitivity_main_encoder.json --max-miou-drop 1.0 --baseline-json /home/q/test/OccuDeploy/evidence/M6/precision/fp32.json
+{
+  "variant": "sensitivity_main_encoder",
+  "samples": 8,
+  "miou": 24.585129621945008,
+  "miou_drop": -0.06361489218518557,
+  "pass": true,
+  "output": "/home/q/test/OccuDeploy/evidence/M6/precision/sensitivity_main_encoder.json"
+}
++ /home/q/test/OccuDeploy/build/x86-release/runtime/occu_infer_e2e --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --engines-dir /home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_stereo_ref --plugin /home/q/test/OccuDeploy/build/x86-release/plugins/voxel_pool_v3/libvoxel_pool_v3_plugin.so --json /home/q/test/OccuDeploy/evidence/M6/runtime/sensitivity_stereo_ref.json --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/sensitivity_stereo_ref --frames 8 --start-frame 1 --iterations 20 --input-iterations 1 --max-abs-tol 1e9 --agreement-tol 0
+[OccPipeline] loaded backbone (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_stereo_ref/seg_img_encoder_stereo_main_fp32.engine)
+[OccPipeline] loaded stereo_ref (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_stereo_ref/seg_stereo_ref_fp32.engine)
+[OccPipeline] loaded depthnet_cnn (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_stereo_ref/seg_depthnet_stereo_deploy_fp32.engine)
+[OccPipeline] loaded voxel_pool (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_stereo_ref/voxel_pool_dynamic_fp32.engine)
+[OccPipeline] loaded pre_process (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_stereo_ref/seg_pre_process_fp32.engine)
+[OccPipeline] loaded bev_encoder_occ (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_stereo_ref/seg_bev_encoder_occ_fp32.engine)
+[frame 0] max_abs=0.596233 frame_max_abs=0.596233 agreement=0.990142
+[frame 1] max_abs=0.596233 frame_max_abs=0.53156 agreement=0.991319
+[frame 2] max_abs=0.676089 frame_max_abs=0.676089 agreement=0.991023
+[frame 3] max_abs=0.676089 frame_max_abs=0.566117 agreement=0.992545
+[frame 4] max_abs=0.676089 frame_max_abs=0.589158 agreement=0.991933
+[frame 5] max_abs=0.676089 frame_max_abs=0.66834 agreement=0.993044
+[frame 6] max_abs=0.676089 frame_max_abs=0.555149 agreement=0.99387
+[frame 7] max_abs=0.691728 frame_max_abs=0.691728 agreement=0.995014
+CPP_E2E_PASS "/home/q/test/OccuDeploy/evidence/M6/runtime/sensitivity_stereo_ref.json"
++ python /home/q/test/OccuDeploy/scripts/m6_eval_precision.py --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/sensitivity_stereo_ref --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --ann /home/q/test/OccuDeploy/data/nuscenes/bevdetv2-nuscenes_infos_val.pkl --start-frame 1 --frames 8 --variant sensitivity_stereo_ref --output /home/q/test/OccuDeploy/evidence/M6/precision/sensitivity_stereo_ref.json --max-miou-drop 1.0 --baseline-json /home/q/test/OccuDeploy/evidence/M6/precision/fp32.json
+{
+  "variant": "sensitivity_stereo_ref",
+  "samples": 8,
+  "miou": 24.493566466079127,
+  "miou_drop": 0.027948263680695362,
+  "pass": true,
+  "output": "/home/q/test/OccuDeploy/evidence/M6/precision/sensitivity_stereo_ref.json"
+}
++ /home/q/test/OccuDeploy/build/x86-release/runtime/occu_infer_e2e --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --engines-dir /home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_depthnet --plugin /home/q/test/OccuDeploy/build/x86-release/plugins/voxel_pool_v3/libvoxel_pool_v3_plugin.so --json /home/q/test/OccuDeploy/evidence/M6/runtime/sensitivity_depthnet.json --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/sensitivity_depthnet --frames 8 --start-frame 1 --iterations 20 --input-iterations 1 --max-abs-tol 1e9 --agreement-tol 0
+[OccPipeline] loaded backbone (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_depthnet/seg_img_encoder_stereo_main_fp32.engine)
+[OccPipeline] loaded stereo_ref (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_depthnet/seg_stereo_ref_fp32.engine)
+[OccPipeline] loaded depthnet_cnn (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_depthnet/seg_depthnet_stereo_deploy_fp32.engine)
+[OccPipeline] loaded voxel_pool (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_depthnet/voxel_pool_dynamic_fp32.engine)
+[OccPipeline] loaded pre_process (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_depthnet/seg_pre_process_fp32.engine)
+[OccPipeline] loaded bev_encoder_occ (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_depthnet/seg_bev_encoder_occ_fp32.engine)
+[frame 0] max_abs=3.20275 frame_max_abs=3.20275 agreement=0.961531
+[frame 1] max_abs=3.66312 frame_max_abs=3.66312 agreement=0.945244
+[frame 2] max_abs=5.01496 frame_max_abs=5.01496 agreement=0.949059
+[frame 3] max_abs=6.24102 frame_max_abs=6.24102 agreement=0.954528
+[frame 4] max_abs=6.24102 frame_max_abs=4.16645 agreement=0.95158
+[frame 5] max_abs=6.24102 frame_max_abs=4.03717 agreement=0.94305
+[frame 6] max_abs=6.24102 frame_max_abs=5.27906 agreement=0.947027
+[frame 7] max_abs=6.24102 frame_max_abs=6.02374 agreement=0.953678
+CPP_E2E_PASS "/home/q/test/OccuDeploy/evidence/M6/runtime/sensitivity_depthnet.json"
++ python /home/q/test/OccuDeploy/scripts/m6_eval_precision.py --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/sensitivity_depthnet --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --ann /home/q/test/OccuDeploy/data/nuscenes/bevdetv2-nuscenes_infos_val.pkl --start-frame 1 --frames 8 --variant sensitivity_depthnet --output /home/q/test/OccuDeploy/evidence/M6/precision/sensitivity_depthnet.json --max-miou-drop 1.0 --baseline-json /home/q/test/OccuDeploy/evidence/M6/precision/fp32.json
+{
+  "variant": "sensitivity_depthnet",
+  "samples": 8,
+  "miou": 22.295431036802565,
+  "miou_drop": 2.226083692957257,
+  "pass": false,
+  "output": "/home/q/test/OccuDeploy/evidence/M6/precision/sensitivity_depthnet.json"
+}
++ /home/q/test/OccuDeploy/build/x86-release/runtime/occu_infer_e2e --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --engines-dir /home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_preprocess --plugin /home/q/test/OccuDeploy/build/x86-release/plugins/voxel_pool_v3/libvoxel_pool_v3_plugin.so --json /home/q/test/OccuDeploy/evidence/M6/runtime/sensitivity_preprocess.json --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/sensitivity_preprocess --frames 8 --start-frame 1 --iterations 20 --input-iterations 1 --max-abs-tol 1e9 --agreement-tol 0
+[OccPipeline] loaded backbone (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_preprocess/seg_img_encoder_stereo_main_fp32.engine)
+[OccPipeline] loaded stereo_ref (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_preprocess/seg_stereo_ref_fp32.engine)
+[OccPipeline] loaded depthnet_cnn (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_preprocess/seg_depthnet_stereo_deploy_fp32.engine)
+[OccPipeline] loaded voxel_pool (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_preprocess/voxel_pool_dynamic_fp32.engine)
+[OccPipeline] loaded pre_process (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_preprocess/seg_pre_process_fp32.engine)
+[OccPipeline] loaded bev_encoder_occ (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_preprocess/seg_bev_encoder_occ_fp32.engine)
+[frame 0] max_abs=16.0335 frame_max_abs=16.0335 agreement=0.439053
+[frame 1] max_abs=16.8431 frame_max_abs=16.8431 agreement=0.453041
+[frame 2] max_abs=16.8431 frame_max_abs=16.2821 agreement=0.461933
+[frame 3] max_abs=16.8431 frame_max_abs=15.4046 agreement=0.483142
+[frame 4] max_abs=16.8431 frame_max_abs=15.7435 agreement=0.527636
+[frame 5] max_abs=16.8431 frame_max_abs=15.4223 agreement=0.606798
+[frame 6] max_abs=16.8431 frame_max_abs=15.6101 agreement=0.620592
+[frame 7] max_abs=16.8431 frame_max_abs=15.674 agreement=0.595483
+CPP_E2E_PASS "/home/q/test/OccuDeploy/evidence/M6/runtime/sensitivity_preprocess.json"
++ python /home/q/test/OccuDeploy/scripts/m6_eval_precision.py --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/sensitivity_preprocess --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --ann /home/q/test/OccuDeploy/data/nuscenes/bevdetv2-nuscenes_infos_val.pkl --start-frame 1 --frames 8 --variant sensitivity_preprocess --output /home/q/test/OccuDeploy/evidence/M6/precision/sensitivity_preprocess.json --max-miou-drop 1.0 --baseline-json /home/q/test/OccuDeploy/evidence/M6/precision/fp32.json
+{
+  "variant": "sensitivity_preprocess",
+  "samples": 8,
+  "miou": 16.022733724550434,
+  "miou_drop": 8.498781005209388,
+  "pass": false,
+  "output": "/home/q/test/OccuDeploy/evidence/M6/precision/sensitivity_preprocess.json"
+}
++ /home/q/test/OccuDeploy/build/x86-release/runtime/occu_infer_e2e --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --engines-dir /home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_bev_occ --plugin /home/q/test/OccuDeploy/build/x86-release/plugins/voxel_pool_v3/libvoxel_pool_v3_plugin.so --json /home/q/test/OccuDeploy/evidence/M6/runtime/sensitivity_bev_occ.json --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/sensitivity_bev_occ --frames 8 --start-frame 1 --iterations 20 --input-iterations 1 --max-abs-tol 1e9 --agreement-tol 0
+[OccPipeline] loaded backbone (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_bev_occ/seg_img_encoder_stereo_main_fp32.engine)
+[OccPipeline] loaded stereo_ref (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_bev_occ/seg_stereo_ref_fp32.engine)
+[OccPipeline] loaded depthnet_cnn (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_bev_occ/seg_depthnet_stereo_deploy_fp32.engine)
+[OccPipeline] loaded voxel_pool (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_bev_occ/voxel_pool_dynamic_fp32.engine)
+[OccPipeline] loaded pre_process (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_bev_occ/seg_pre_process_fp32.engine)
+[OccPipeline] loaded bev_encoder_occ (/home/q/test/OccuDeploy/export/engines/m6_profiles/sensitivity_bev_occ/seg_bev_encoder_occ_fp32.engine)
+[frame 0] max_abs=14.0718 frame_max_abs=14.0718 agreement=0.419944
+[frame 1] max_abs=14.7252 frame_max_abs=14.7252 agreement=0.429848
+[frame 2] max_abs=15.4807 frame_max_abs=15.4807 agreement=0.437714
+[frame 3] max_abs=15.4807 frame_max_abs=14.5296 agreement=0.456703
+[frame 4] max_abs=15.4807 frame_max_abs=14.7369 agreement=0.498541
+[frame 5] max_abs=15.4807 frame_max_abs=14.3451 agreement=0.581498
+[frame 6] max_abs=15.4807 frame_max_abs=14.0768 agreement=0.5965
+[frame 7] max_abs=15.4807 frame_max_abs=14.6771 agreement=0.565925
+CPP_E2E_PASS "/home/q/test/OccuDeploy/evidence/M6/runtime/sensitivity_bev_occ.json"
++ python /home/q/test/OccuDeploy/scripts/m6_eval_precision.py --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/sensitivity_bev_occ --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --ann /home/q/test/OccuDeploy/data/nuscenes/bevdetv2-nuscenes_infos_val.pkl --start-frame 1 --frames 8 --variant sensitivity_bev_occ --output /home/q/test/OccuDeploy/evidence/M6/precision/sensitivity_bev_occ.json --max-miou-drop 1.0 --baseline-json /home/q/test/OccuDeploy/evidence/M6/precision/fp32.json
+{
+  "variant": "sensitivity_bev_occ",
+  "samples": 8,
+  "miou": 15.265257213650843,
+  "miou_drop": 9.25625751610898,
+  "pass": false,
+  "output": "/home/q/test/OccuDeploy/evidence/M6/precision/sensitivity_bev_occ.json"
+}
++ /home/q/test/OccuDeploy/build/x86-release/runtime/occu_infer_e2e --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --engines-dir /home/q/test/OccuDeploy/export/engines/m6_profiles/mixed_safe --plugin /home/q/test/OccuDeploy/build/x86-release/plugins/voxel_pool_v3/libvoxel_pool_v3_plugin.so --json /home/q/test/OccuDeploy/evidence/M6/runtime/mixed_safe.json --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/mixed_safe --frames 8 --start-frame 1 --iterations 20 --input-iterations 1 --max-abs-tol 1e9 --agreement-tol 0
+[OccPipeline] loaded backbone (/home/q/test/OccuDeploy/export/engines/m6_profiles/mixed_safe/seg_img_encoder_stereo_main_fp32.engine)
+[OccPipeline] loaded stereo_ref (/home/q/test/OccuDeploy/export/engines/m6_profiles/mixed_safe/seg_stereo_ref_fp32.engine)
+[OccPipeline] loaded depthnet_cnn (/home/q/test/OccuDeploy/export/engines/m6_profiles/mixed_safe/seg_depthnet_stereo_deploy_fp32.engine)
+[OccPipeline] loaded voxel_pool (/home/q/test/OccuDeploy/export/engines/m6_profiles/mixed_safe/voxel_pool_dynamic_fp32.engine)
+[OccPipeline] loaded pre_process (/home/q/test/OccuDeploy/export/engines/m6_profiles/mixed_safe/seg_pre_process_fp32.engine)
+[OccPipeline] loaded bev_encoder_occ (/home/q/test/OccuDeploy/export/engines/m6_profiles/mixed_safe/seg_bev_encoder_occ_fp32.engine)
+[frame 0] max_abs=1.37584 frame_max_abs=1.37584 agreement=0.965848
+[frame 1] max_abs=1.54209 frame_max_abs=1.54209 agreement=0.967331
+[frame 2] max_abs=1.54209 frame_max_abs=1.24433 agreement=0.97303
+[frame 3] max_abs=1.66641 frame_max_abs=1.66641 agreement=0.977828
+[frame 4] max_abs=1.66641 frame_max_abs=1.15915 agreement=0.97948
+[frame 5] max_abs=1.66641 frame_max_abs=1.42871 agreement=0.979387
+[frame 6] max_abs=1.66641 frame_max_abs=1.57839 agreement=0.978895
+[frame 7] max_abs=1.81379 frame_max_abs=1.81379 agreement=0.980216
+CPP_E2E_PASS "/home/q/test/OccuDeploy/evidence/M6/runtime/mixed_safe.json"
++ python /home/q/test/OccuDeploy/scripts/m6_eval_precision.py --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/mixed_safe --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --ann /home/q/test/OccuDeploy/data/nuscenes/bevdetv2-nuscenes_infos_val.pkl --start-frame 1 --frames 8 --variant mixed_safe --output /home/q/test/OccuDeploy/evidence/M6/precision/mixed_safe.json --max-miou-drop 1.0 --baseline-json /home/q/test/OccuDeploy/evidence/M6/precision/fp32.json
+{
+  "variant": "mixed_safe",
+  "samples": 8,
+  "miou": 24.58228126401344,
+  "miou_drop": -0.060766534253616555,
+  "pass": true,
+  "output": "/home/q/test/OccuDeploy/evidence/M6/precision/mixed_safe.json"
+}
++ /home/q/test/OccuDeploy/build/x86-release/runtime/occu_infer_e2e --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --engines-dir /home/q/test/OccuDeploy/export/engines/m6_profiles/ptq_head_demo --plugin /home/q/test/OccuDeploy/build/x86-release/plugins/voxel_pool_v3/libvoxel_pool_v3_plugin.so --json /home/q/test/OccuDeploy/evidence/M6/runtime/ptq_head_demo.json --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/ptq_head_demo --frames 8 --start-frame 1 --iterations 20 --input-iterations 1 --max-abs-tol 1e9 --agreement-tol 0
+[OccPipeline] loaded backbone (/home/q/test/OccuDeploy/export/engines/m6_profiles/ptq_head_demo/seg_img_encoder_stereo_main_fp32.engine)
+[OccPipeline] loaded stereo_ref (/home/q/test/OccuDeploy/export/engines/m6_profiles/ptq_head_demo/seg_stereo_ref_fp32.engine)
+[OccPipeline] loaded depthnet_cnn (/home/q/test/OccuDeploy/export/engines/m6_profiles/ptq_head_demo/seg_depthnet_stereo_deploy_fp32.engine)
+[OccPipeline] loaded voxel_pool (/home/q/test/OccuDeploy/export/engines/m6_profiles/ptq_head_demo/voxel_pool_dynamic_fp32.engine)
+[OccPipeline] loaded pre_process (/home/q/test/OccuDeploy/export/engines/m6_profiles/ptq_head_demo/seg_pre_process_fp32.engine)
+[OccPipeline] loaded bev_encoder_occ (/home/q/test/OccuDeploy/export/engines/m6_profiles/ptq_head_demo/seg_bev_encoder_occ_fp32.engine)
+[frame 0] max_abs=0.769188 frame_max_abs=0.769188 agreement=0.984947
+[frame 1] max_abs=0.769188 frame_max_abs=0.70057 agreement=0.985761
+[frame 2] max_abs=0.778428 frame_max_abs=0.778428 agreement=0.984933
+[frame 3] max_abs=0.778428 frame_max_abs=0.766496 agreement=0.985519
+[frame 4] max_abs=0.832654 frame_max_abs=0.832654 agreement=0.985273
+[frame 5] max_abs=3.47463 frame_max_abs=3.47463 agreement=0.985498
+[frame 6] max_abs=5.28703 frame_max_abs=5.28703 agreement=0.987078
+[frame 7] max_abs=5.28703 frame_max_abs=3.69879 agreement=0.987741
+CPP_E2E_PASS "/home/q/test/OccuDeploy/evidence/M6/runtime/ptq_head_demo.json"
++ python /home/q/test/OccuDeploy/scripts/m6_eval_precision.py --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/ptq_head_demo --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --ann /home/q/test/OccuDeploy/data/nuscenes/bevdetv2-nuscenes_infos_val.pkl --start-frame 1 --frames 8 --variant ptq_head_demo --output /home/q/test/OccuDeploy/evidence/M6/precision/ptq_head_demo.json --max-miou-drop 1.0 --baseline-json /home/q/test/OccuDeploy/evidence/M6/precision/fp32.json
+{
+  "variant": "ptq_head_demo",
+  "samples": 8,
+  "miou": 24.47542398244358,
+  "miou_drop": 0.04609074731624219,
+  "pass": true,
+  "output": "/home/q/test/OccuDeploy/evidence/M6/precision/ptq_head_demo.json"
+}
++ /home/q/test/OccuDeploy/build/x86-release/runtime/occu_infer_e2e --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --engines-dir /home/q/test/OccuDeploy/export/engines/m6_profiles/qat_demo --plugin /home/q/test/OccuDeploy/build/x86-release/plugins/voxel_pool_v3/libvoxel_pool_v3_plugin.so --json /home/q/test/OccuDeploy/evidence/M6/runtime/qat_demo.json --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/qat_demo --frames 8 --start-frame 1 --iterations 20 --input-iterations 1 --max-abs-tol 1e9 --agreement-tol 0
+[OccPipeline] loaded backbone (/home/q/test/OccuDeploy/export/engines/m6_profiles/qat_demo/seg_img_encoder_stereo_main_fp32.engine)
+[OccPipeline] loaded stereo_ref (/home/q/test/OccuDeploy/export/engines/m6_profiles/qat_demo/seg_stereo_ref_fp32.engine)
+[OccPipeline] loaded depthnet_cnn (/home/q/test/OccuDeploy/export/engines/m6_profiles/qat_demo/seg_depthnet_stereo_deploy_fp32.engine)
+[OccPipeline] loaded voxel_pool (/home/q/test/OccuDeploy/export/engines/m6_profiles/qat_demo/voxel_pool_dynamic_fp32.engine)
+[OccPipeline] loaded pre_process (/home/q/test/OccuDeploy/export/engines/m6_profiles/qat_demo/seg_pre_process_fp32.engine)
+[OccPipeline] loaded bev_encoder_occ (/home/q/test/OccuDeploy/export/engines/m6_profiles/qat_demo/seg_bev_encoder_occ_fp32.engine)
+[frame 0] max_abs=0.803049 frame_max_abs=0.803049 agreement=0.977514
+[frame 1] max_abs=0.803049 frame_max_abs=0.670593 agreement=0.977247
+[frame 2] max_abs=0.803049 frame_max_abs=0.7099 agreement=0.976184
+[frame 3] max_abs=0.803049 frame_max_abs=0.756872 agreement=0.977698
+[frame 4] max_abs=0.803049 frame_max_abs=0.792914 agreement=0.977731
+[frame 5] max_abs=3.39322 frame_max_abs=3.39322 agreement=0.982028
+[frame 6] max_abs=5.33251 frame_max_abs=5.33251 agreement=0.983295
+[frame 7] max_abs=5.33251 frame_max_abs=3.78983 agreement=0.982922
+CPP_E2E_PASS "/home/q/test/OccuDeploy/evidence/M6/runtime/qat_demo.json"
++ python /home/q/test/OccuDeploy/scripts/m6_eval_precision.py --pred-dir /home/q/test/OccuDeploy/evidence/M6/predictions/qat_demo --dump-dir /home/q/test/OccuDeploy/export/hybrid_io --ann /home/q/test/OccuDeploy/data/nuscenes/bevdetv2-nuscenes_infos_val.pkl --start-frame 1 --frames 8 --variant qat_demo --output /home/q/test/OccuDeploy/evidence/M6/precision/qat_demo.json --max-miou-drop 1.0 --baseline-json /home/q/test/OccuDeploy/evidence/M6/precision/fp32.json
+{
+  "variant": "qat_demo",
+  "samples": 8,
+  "miou": 24.564104402454017,
+  "miou_drop": -0.042589672694195,
+  "pass": true,
+  "output": "/home/q/test/OccuDeploy/evidence/M6/precision/qat_demo.json"
+}
+{
+  "safe_int8_segments": [
+    "main_encoder",
+    "stereo_ref"
+  ],
+  "pareto_front": [
+    "sensitivity_main_encoder"
+  ],
+  "pass": true,
+  "output": "/home/q/test/OccuDeploy/evidence/M6/pareto.json"
+}

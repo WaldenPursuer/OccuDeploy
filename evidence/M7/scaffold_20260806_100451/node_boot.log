@@ -1,3 +1,0 @@
-[INFO] [1785981892.841073703] [occu_deploy]: OccuDeploy M7 node up: cams=6 slop=50.0 ms inference=off cloud=on z_slice=-1 frame=base_link (no engine load)
-[INFO] [1785981892.841131664] [occu_deploy]: runtime params (deferred load): engines_dir=export/engines_rework/main_ref_depthnet plugin=build/x86-release/plugins/voxel_pool_v3/libvoxel_pool_v3_plugin.so backbone=seg_img_encoder_stereo_main_fp32.engine stereo_ref=seg_stereo_ref_fp32.engine depthnet=seg_depthnet_stereo_deploy_fp32.engine bev=seg_bev_encoder_occ_fp32.engine voxel_pool=voxel_pool_dynamic_fp32.engine preprocess=seg_pre_process_fp32.engine
-[INFO] [1785981895.748361590] [rclcpp]: signal_handler(signum=15)

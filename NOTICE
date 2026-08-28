@@ -1,16 +1,13 @@
-OccuDeploy 上游项目与数据声明
-================================
+OccuDeploy 上游声明
+====================
 
 算法与算子语义参考（未复制其代码，除非另有标注）：
 - BEVDet / BEVPoolv2 (Apache-2.0): https://github.com/HuangJunJie2017/BEVDet
 - NVIDIA CUDA-BEVFusion (Apache-2.0): https://github.com/NVIDIA-AI-IOT/Lidar_AI_Solution
 - NVIDIA TensorRT OSS headers (Apache-2.0): https://github.com/NVIDIA/TensorRT
 
-数据与权重：
-- nuScenes 数据集：CC BY-NC-SA 4.0（非商业），本仓库不再分发任何数据文件；
-- Occ3D / SurroundOcc occupancy GT：遵循其发布页许可证，本仓库不再分发；
-- BEVDet 官方 checkpoint：遵循上游许可证，本仓库只记录 SHA256 与获取方式，不再分发。
+本仓库不分发数据集、checkpoint 与 TensorRT engine。
 
-固定第三方版本（见 `scripts/fetch_third_party.sh`）：
+固定第三方版本（`scripts/fetch_third_party.sh`）：
 - BEVDet commit `f71858d02eb0fbd09860150ade67558d7984b1be`
 - NVIDIA TensorRT OSS 分支 `release/11.1`（与 pip TensorRT 11.x 头文件对齐）

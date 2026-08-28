@@ -1,3 +1,0 @@
-PASS: required M8 files present
-PASS: git not initialized yet (skip track checks)
-PASS: ci_host_unit

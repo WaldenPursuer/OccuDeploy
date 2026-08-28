@@ -1,9 +1,0 @@
-{
-  "tensorrt": "11.2.1.2",
-  "golden": "/home/q/test/OccuDeploy/tests/golden/bevpool_nusc_like",
-  "fp16": false,
-  "kernel": 1,
-  "max_abs_err": 2.9802322387695312e-08,
-  "tol": 0.0001,
-  "pass": true
-}

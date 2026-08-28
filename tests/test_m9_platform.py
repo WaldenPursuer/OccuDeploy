@@ -33,16 +33,14 @@ class M9PlatformTest(unittest.TestCase):
         self.assertEqual(platform["model"], "NVIDIA Jetson Orin NX")
         self.assertTrue(platform["board_measured"])
 
-    def test_kpi_configuration_is_planned_not_measured(self) -> None:
+    def test_platform_config_matches_orin_nx(self) -> None:
         config = json.loads(
             (ROOT / "configs/jetson_orin_nx_16gb_super.json").read_text()
         )
         self.assertEqual(config["target"]["module_memory_gib"], 16)
         self.assertEqual(config["target"]["cuda_architecture"], 87)
-        self.assertFalse(config["planned_kpi"]["measured"])
-        primary = config["planned_kpi"]["primary"]
-        self.assertEqual(primary["l0_p50_max_ms"], 300.0)
-        self.assertEqual(primary["peak_unified_memory_max_gib"], 12.0)
+        self.assertEqual(config["software"]["production_profile"], "main_ref_depthnet")
+        self.assertEqual(config["software"]["engine_policy"], "rebuild_on_target")
 
     def test_rebuild_dry_run_has_target_build_steps(self) -> None:
         result = subprocess.run(

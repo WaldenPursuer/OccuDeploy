@@ -1,8 +1,0 @@
-stdin is not a terminal device. Keyboard handling disabled.[INFO] [1785994225.372148336] [rosbag2_storage]: Opened database '/home/q/test/OccuDeploy/evidence/M7/bags/hybrid_f1_8_20260806_133014/hybrid_f1_8_20260806_133014_0.db3' for READ_ONLY.
-[INFO] [1785994225.372177406] [rosbag2_player]: Set rate to 2
-[INFO] [1785994225.374261889] [rosbag2_player]: Adding keyboard callbacks.
-[INFO] [1785994225.374276034] [rosbag2_player]: Press SPACE for Pause/Resume
-[INFO] [1785994225.374279785] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message
-[INFO] [1785994225.374282817] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%
-[INFO] [1785994225.374285402] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%
-[INFO] [1785994225.374449244] [rosbag2_storage]: Opened database '/home/q/test/OccuDeploy/evidence/M7/bags/hybrid_f1_8_20260806_133014/hybrid_f1_8_20260806_133014_0.db3' for READ_ONLY.

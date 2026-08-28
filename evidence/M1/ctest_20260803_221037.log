@@ -1,9 +1,0 @@
-Test project /home/q/test/OccuDeploy/build/x86-release
-    Start 1: bevpool_small
-1/2 Test #1: bevpool_small ....................   Passed    0.23 sec
-    Start 2: bevpool_nusc_like
-2/2 Test #2: bevpool_nusc_like ................   Passed    0.21 sec
-
-100% tests passed, 0 tests failed out of 2
-
-Total Test time (real) =   0.44 sec

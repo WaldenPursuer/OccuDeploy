@@ -1,8 +1,0 @@
-[OccPipeline] skip backbone (missing /does/not/exist/seg_img_encoder_stereo_main_fp32.engine)
-[OccPipeline] skip stereo_ref (missing /does/not/exist/seg_stereo_ref_fp32.engine)
-[OccPipeline] skip depthnet_cnn (missing /does/not/exist/seg_depthnet_stereo_deploy_fp32.engine)
-[OccPipeline] skip voxel_pool (missing /does/not/exist/voxel_pool_dynamic_fp32.engine)
-[OccPipeline] skip pre_process (missing /does/not/exist/seg_pre_process_fp32.engine)
-[OccPipeline] skip bev_encoder_occ (missing /does/not/exist/seg_bev_encoder_occ_fp32.engine)
-[OccPipeline] require_voxel_pool but engine missing/failed under /does/not/exist
-CPP_E2E_ERROR: full pipeline load failed: backbone=no stereo_ref=no depthnet_cnn=no voxel_pool=no pre_process=no bev=no e2e_occ=false

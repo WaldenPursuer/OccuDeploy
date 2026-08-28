@@ -28,16 +28,4 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q \
   tests/test_m9_platform.py \
   tests/test_m9_tegrastats_parser.py
 
-echo "== evidence summaries present =="
-for f in \
-  evidence/M3/B6_REAL_GEOMETRY.md \
-  evidence/M5/M5_SUMMARY.md \
-  evidence/M6/M6_SUMMARY.md \
-  evidence/M6/M6_INT8_FINAL.json \
-  evidence/M7/M7_SUMMARY.md \
-  evidence/M9/M9_SUMMARY.md
-do
-  test -f "$f" || { echo "missing $f"; exit 1; }
-done
-
 echo "CI_HOST_UNIT_PASS"

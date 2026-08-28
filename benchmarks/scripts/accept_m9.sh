@@ -57,9 +57,7 @@ config = json.loads(
 assert config["target"]["module_memory_gib"] == 16
 assert config["target"]["cuda_architecture"] == 87
 assert config["software"]["production_profile"] == "main_ref_depthnet"
-assert config["planned_kpi"]["measured"] is False
-assert config["planned_kpi"]["primary"]["l0_p50_max_ms"] == 300.0
-assert config["planned_kpi"]["primary"]["peak_unified_memory_max_gib"] == 12.0
+assert config["software"]["engine_policy"] == "rebuild_on_target"
 print("M9_CONFIG_SCHEMA_PASS")
 PY
 

@@ -1,2 +1,0 @@
-pt_ort_align=present
-segment_align_engines=present

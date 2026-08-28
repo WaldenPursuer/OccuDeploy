@@ -1,6 +1,0 @@
-{
-  "engine": "/home/q/test/OccuDeploy/export/engines/qat_demo/seg_bev_encoder_occ_fp32.engine",
-  "engine_bytes": 17073548,
-  "p50_ms": 17.471487998962402,
-  "pass": true
-}

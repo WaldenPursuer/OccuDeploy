@@ -22,8 +22,11 @@ __pycache__/
 *.swp
 .DS_Store
 
-# Datasets, checkpoints, raw downloads (license + size)
+# Datasets, checkpoints, engines, and evaluation records (not in public tree)
 data/
+evidence/
+docs/reproduce.md
+benchmarks/raw/
 
 # TensorRT serialized engines/plans (must rebuild per device)
 *.plan
@@ -47,17 +50,6 @@ third_party/trt_libs/
 
 # Golden binaries (rebuild with gen_golden.py); keep meta/manifest
 tests/golden/*/*.bin
-
-# Evidence: keep text/JSON summaries; drop bulky binaries
-evidence/**/*.db3
-evidence/**/*.ncu-rep
-evidence/**/*.nsys-rep
-evidence/**/*.sqlite
-evidence/M6/predictions/
-evidence/M6/**/predictions/
-evidence/M6/full6019/predictions/
-evidence/M6/dev256/predictions/
-evidence/M7/bags/**/*.db3
 
 # Local agent / editor scratch
 *.log.swp

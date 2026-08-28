@@ -1,3 +1,0 @@
-# checkpoint SHA256 2026-08-05T09:28:39+08:00
-260d44a0f5cca22428598904fd5a01428aa18860a0aa8e5ef9147432fb440986  /home/q/test/OccuDeploy/data/downloads/bevdet-dev2.1/bevdet-occ-r50-4d-stereo_384704-24e.pth
-1a59ede2e114681017d80a01d4e544d1a1708d46b57bab91a75a8208f6764f04  /home/q/test/OccuDeploy/data/downloads/bevdet-dev2.1/bevdet-r50-4d-stereo-cbgs.pth

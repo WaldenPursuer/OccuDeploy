@@ -1,7 +1,0 @@
-[OccPipeline] loaded backbone (export/engines/seg_img_backbone_neck_fp32.engine)
-[OccPipeline] loaded bev_encoder_occ (export/engines/seg_bev_encoder_occ_fp32.engine)
-device=NVIDIA GeForce RTX 4090 sm_89
-pipeline: backbone=yes bev=yes voxel_pool=no (D1 not wired) e2e_occ=false
-[img_backbone_neck] L0 p50/p95/p99 = 6.510 / 6.970 / 7.048 ms | L1 p50/p95/p99 = 8.135 / 8.418 / 8.665 ms
-[bev_encoder_occ] L0 p50/p95/p99 = 11.270 / 11.779 / 11.905 ms | L1 p50/p95/p99 = 23.367 / 24.044 / 24.582 ms
-wrote evidence/M5/runtime_bench_iters500.json

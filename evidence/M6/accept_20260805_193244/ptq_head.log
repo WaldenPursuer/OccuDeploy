@@ -1,8 +1,0 @@
-WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
-WARNING:root:Please consider pre-processing before quantization. See https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
-{
-  "engine": "/home/q/test/OccuDeploy/export/engines/ptq_head_demo/seg_bev_encoder_occ_fp32.engine",
-  "p50_ms": 15.423600196838379,
-  "qdq_nodes": 15,
-  "pass": true
-}

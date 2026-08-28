@@ -1,36 +1,7 @@
-# Upstream note: camera-only Occ3D occupancy eval (BEVDet)
+# Upstream: camera-only occupancy 配置
 
-## Problem
+官方 BEVDet Occupancy 测试流水线包含 `LoadPointsFromFile`。Occupancy 评分不依赖 LiDAR 点云文件；camera-only 配置从 `test_pipeline` 中去掉该加载器，GT 仍由 `NuScenesDatasetOccpancy.evaluate()` 计算。
 
-Official `bevdet-occ-r50-4d-stereo-24e_384704` test pipelines call
-`LoadPointsFromFile`. Reproducing occupancy mIoU with **Occ3D images +
-nuScenes trainval meta only** (without ~400GB LiDAR File blobs) fails at
-dataset construction even though occupancy scoring does not need LiDAR.
+本仓库副本：`configs/bevdet-occ-r50-4d-stereo-24e_384704_camonly.py`（放入 BEVDet `configs/bevdet_occ/` 时需修正 `_base_` 相对路径）。
 
-## Minimal fix
-
-Add a camera-only config that removes `LoadPointsFromFile` from
-`test_pipeline` / related loaders. Occupancy GT remains scored by
-`NuScenesDatasetOccpancy.evaluate()`.
-
-Suggested path in BEVDet:
-
-`configs/bevdet_occ/bevdet-occ-r50-4d-stereo-24e_384704_camonly.py`
-
-Canonical copy in this repo: `configs/bevdet-occ-r50-4d-stereo-24e_384704_camonly.py`
-(drop into BEVDet `configs/bevdet_occ/` and fix `_base_` relative import).
-
-## Evidence
-
-OccuDeploy on RTX 4090 with BEVDet `f71858d` + official Occ checkpoint:
-
-- camera-only val **6019** frames
-- mIoU **37.28** (vs paper table 37.3)
-- log: `evidence/M3/val_miou_camonly.log`
-
-## Extra export pitfall (DepthNet)
-
-Passing `stereo_metas=None` when exporting Stereo DepthNet yields a
-256-channel graph while trained weights expect `256+88=344` channels. This is
-an **export shape mistake**, not “TensorRT cannot run DepthNet”. Correct path:
-host cost-volume + TRT DepthNet CNN (see OccuDeploy M4/M5 docs).
+DepthNet 导出须保留立体代价体通道，见 [`operators.md`](operators.md)。

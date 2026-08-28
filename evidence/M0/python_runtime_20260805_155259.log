@@ -1,8 +1,0 @@
-{
-  "torch": "2.6.0+cu124",
-  "torch_cuda": "12.4",
-  "cuda_available": true,
-  "gpu": "NVIDIA GeForce RTX 4090",
-  "tensorrt": "11.2.1.2",
-  "onnx": "1.19.1"
-}

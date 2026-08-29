@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Apply full-6019 accuracy/performance gates and write final M6 result."""
+"""Apply full-validation accuracy/performance gates and write the M6 result.
+
+The PyTorch FP32 baseline mIoU is a local evaluation record. Pass it with
+`--m3-miou` from evidence on the machine that ran M3; do not hard-code it.
+"""
 
 import argparse
 import json
@@ -14,7 +18,12 @@ def main() -> int:
     parser.add_argument("--fp16-runtime", required=True)
     parser.add_argument("--int8-precision", required=True)
     parser.add_argument("--int8-runtime", required=True)
-    parser.add_argument("--m3-miou", type=float, default=37.28)
+    parser.add_argument(
+        "--m3-miou",
+        type=float,
+        required=True,
+        help="Local PyTorch FP32 mIoU from evidence/M3; not stored in this repo.",
+    )
     parser.add_argument("--max-miou-drop", type=float, default=1.0)
     parser.add_argument("--min-latency-gain", type=float, default=3.0)
     parser.add_argument("--min-memory-gain", type=float, default=10.0)

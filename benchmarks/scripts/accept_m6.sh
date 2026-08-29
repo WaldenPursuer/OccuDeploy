@@ -178,12 +178,17 @@ if [[ "$MODE" == --full ]]; then
       --profile fp16="$EROOT/fp16" \
       --profile "$WINNER=$EROOT/$WINNER" \
     2>&1 | tee "$EV/full6019.log"
+  if [[ -z "${M3_MIOU:-}" ]]; then
+    echo "FAIL: set M3_MIOU from local evidence/M3 (not stored in the public repo)" | tee -a "$EV/gates.log"
+    exit 1
+  fi
   python scripts/m6_closeout.py \
     --dev-pareto "$DEV_EV/pareto_rework.json" \
     --fp16-precision "$FULL_EV/precision/fp16.json" \
     --fp16-runtime "$FULL_EV/runtime/fp16.json" \
     --int8-precision "$FULL_EV/precision/$WINNER.json" \
     --int8-runtime "$FULL_EV/runtime/$WINNER.json" \
+    --m3-miou "$M3_MIOU" \
     --output "$ROOT/evidence/M6/M6_INT8_FINAL.json" \
     2>&1 | tee "$EV/closeout.log"
 fi
